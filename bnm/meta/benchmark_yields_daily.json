@@ -1,0 +1,138 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Daily Benchmark Government Securities Yields",
+  "url": "https://data.bnm.gov.my/data-catalogue/benchmark_yields_daily",
+  "year": "2026"
+ },
+ "coverage": null,
+ "data_as_of": "2026-11-27T00:00:00+08:00",
+ "definitions": null,
+ "description": "Daily traded yields and volumes of the benchmark Malaysian Government Securities (MGS) and Government Investment Issues (GII), by tenure.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "close": 2,
+    "coupon": 3,
+    "daily_change": 2,
+    "high": 2,
+    "low": 2,
+    "volume": 0
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/benchmark_yields_daily.csv",
+   "n_cols": 10,
+   "n_rows": 35124,
+   "size_bytes": 2069645,
+   "url": "https://data.bnm.gov.my/dataset/benchmark_yields_daily.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/benchmark_yields_daily.parquet",
+   "n_cols": 10,
+   "n_rows": 35124,
+   "size_bytes": 390925,
+   "url": "https://data.bnm.gov.my/dataset/benchmark_yields_daily.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The reference date of the observation, recorded as a complete calendar date in the ISO 8601-1:2019 extended format (yyyy-mm-dd).",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "MGS or GII.",
+   "name": "instrument",
+   "title": "Instrument",
+   "type": "String",
+   "values": {
+    "gii": "Government Investment Issues (GII)",
+    "mgs": "Malaysian Government Securities (MGS)"
+   }
+  },
+  {
+   "description": "Tenure of the benchmark issue.",
+   "name": "tenure",
+   "title": "Tenure",
+   "type": "String",
+   "values": {
+    "10y": "10 Years",
+    "15y": "15 Years",
+    "20y": "20 Years",
+    "30y": "30 Years",
+    "3y": "3 Years",
+    "5y": "5 Years",
+    "7y": "7 Years"
+   }
+  },
+  {
+   "description": "Maturity of the benchmark issue, as year and month in YYYY-MM format.",
+   "name": "maturity",
+   "title": "Maturity",
+   "type": "String"
+  },
+  {
+   "description": "Coupon rate of the MGS issue; blank for GII. In percent per annum, as published. It is a ratio or rate, so never sum it across rows.",
+   "name": "coupon",
+   "precision": 3,
+   "title": "Coupon",
+   "type": "Float"
+  },
+  {
+   "description": "Lowest yield at which the issue traded on the day, as published. In percent per annum, as published. It is a ratio or rate, so never sum it across rows.",
+   "name": "low",
+   "precision": 2,
+   "title": "Low",
+   "type": "Float"
+  },
+  {
+   "description": "Highest yield at which the issue traded on the day, as published. In percent per annum, as published. It is a ratio or rate, so never sum it across rows.",
+   "name": "high",
+   "precision": 2,
+   "title": "High",
+   "type": "Float"
+  },
+  {
+   "description": "Closing yield of the issue on the day, as published. In percent per annum, as published. It is a ratio or rate, so never sum it across rows.",
+   "name": "close",
+   "precision": 2,
+   "title": "Close",
+   "type": "Float"
+  },
+  {
+   "description": "Value of the benchmark issue traded on the day. In ringgit (RM); values are not scaled to thousands or millions.",
+   "name": "volume",
+   "precision": 0,
+   "title": "Volume",
+   "type": "Float"
+  },
+  {
+   "description": "Change in the closing yield on the day, as published. In percentage points. It is a change in a rate, so never sum it across rows.",
+   "name": "daily_change",
+   "precision": 2,
+   "title": "Daily Change",
+   "type": "Float"
+  }
+ ],
+ "first_obs": "29 Sep 2006",
+ "frequency": "DAILY",
+ "last_obs": "27 Nov 2026",
+ "last_updated": "2026-11-27T18:30:04+08:00",
+ "methodology": null,
+ "methodology_pending": true,
+ "next_update": "2026-11-30T20:00:00+08:00",
+ "notes": null,
+ "partial_note": null,
+ "status": "active",
+ "title": "Daily Benchmark Government Securities Yields"
+}

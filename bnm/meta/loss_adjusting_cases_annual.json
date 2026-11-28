@@ -1,0 +1,93 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Annual Cases Handled by Adjusters",
+  "url": "https://data.bnm.gov.my/data-catalogue/loss_adjusting_cases_annual",
+  "year": "2026"
+ },
+ "coverage": "Approved adjusters",
+ "data_as_of": "2025-01-01T00:00:00+08:00",
+ "definitions": [
+  {
+   "definition": "Includes motor own damage, motor third party property damage, motor third party bodily injury and motor miscellaneous.",
+   "term": "Motor"
+  },
+  {
+   "definition": "Includes fire, marine, aviation & transit as well as miscellaneous.",
+   "term": "Non-motor"
+  }
+ ],
+ "description": "Annual number of claim cases handled by loss adjusters in Malaysia, motor and non-motor.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "claim_class_level": 0,
+    "value": 0
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/loss_adjusting_cases_annual.csv",
+   "n_cols": 4,
+   "n_rows": 39,
+   "size_bytes": 1094,
+   "url": "https://data.bnm.gov.my/dataset/loss_adjusting_cases_annual.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/loss_adjusting_cases_annual.parquet",
+   "n_cols": 4,
+   "n_rows": 39,
+   "size_bytes": 3222,
+   "url": "https://data.bnm.gov.my/dataset/loss_adjusting_cases_annual.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The reference year of the observation, recorded as a complete calendar date in the ISO 8601-1:2019 extended format (yyyy-mm-dd). By convention, each year is represented by its first day.",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "Type of claim handled: `motor` or `non_motor`; `total` is the sum of the two. Codes are hierarchical. Totals and subtotals are stored alongside their parts, so filter on `claim_class_level` to avoid double counting: `claim_class_level == 1` gives the parts that add up to `total`.",
+   "name": "claim_class",
+   "title": "Claim Class",
+   "type": "String",
+   "values": {
+    "motor": "Motor",
+    "non_motor": "Non-motor",
+    "total": "Total"
+   }
+  },
+  {
+   "description": "Depth of `claim_class` in its hierarchy (levels 0–1 in this dataset): 0 is a total, 1 the parts of that total, 2 the parts of those, and so on. Summing across levels double counts; the description of `claim_class` says which rows add up.",
+   "name": "claim_class_level",
+   "title": "Claim Class Level",
+   "type": "Integer"
+  },
+  {
+   "description": "Number of claim cases handled in the calendar year. A count, in whole numbers.",
+   "name": "value",
+   "title": "Cases Handled",
+   "type": "Integer"
+  }
+ ],
+ "first_obs": "2013",
+ "frequency": "YEARLY",
+ "last_obs": "2025",
+ "last_updated": "2026-02-27T16:00:00+08:00",
+ "methodology": "This dataset includes the number of claim cases handled by adjusters in each calendar year, for motor and non-motor. Statistics on loss adjusting are compiled from returns submitted by adjusters approved by BNM under the Financial Services Act 2013 (FSA).",
+ "methodology_pending": false,
+ "next_update": "2027-02-26T16:00:00+08:00",
+ "notes": "1. Figures for the last two preceding years are subject to revision.",
+ "partial_note": null,
+ "status": "active",
+ "title": "Annual Cases Handled by Adjusters"
+}

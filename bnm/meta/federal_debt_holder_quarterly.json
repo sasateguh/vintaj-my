@@ -1,0 +1,125 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Quarterly Federal Government Domestic Debt by Holder",
+  "url": "https://data.bnm.gov.my/data-catalogue/federal_debt_holder_quarterly",
+  "year": "2026"
+ },
+ "coverage": "Federal Government",
+ "data_as_of": "2026-04-01T00:00:00+08:00",
+ "definitions": [
+  {
+   "definition": "Long-term bonds issued by the Government of Malaysia for financing developmental expenditure.",
+   "term": "Malaysian Government Securities (MGS)"
+  },
+  {
+   "definition": "Long-term Government securities based on Islamic principles issued by the Government of Malaysia for funding developmental expenditure.",
+   "term": "Malaysian Government Investment Issues (MGII)"
+  },
+  {
+   "definition": "Short-term securities issued by the Government of Malaysia to raise short-term funds for Government's working capital.",
+   "term": "Treasury Bills"
+  }
+ ],
+ "description": "Federal Government domestic debt outstanding at the end of each quarter, by instrument and holder.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "holder_level": 0,
+    "instrument_level": 0,
+    "value": 2
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/federal_debt_holder_quarterly.csv",
+   "n_cols": 6,
+   "n_rows": 1958,
+   "size_bytes": 95816,
+   "url": "https://data.bnm.gov.my/dataset/federal_debt_holder_quarterly.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/federal_debt_holder_quarterly.parquet",
+   "n_cols": 6,
+   "n_rows": 1958,
+   "size_bytes": 19698,
+   "url": "https://data.bnm.gov.my/dataset/federal_debt_holder_quarterly.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The reference quarter of the observation, recorded as a complete calendar date in the ISO 8601-1:2019 extended format (yyyy-mm-dd). By convention, each quarter is represented by its first day.",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "Type of debt instrument: Treasury bills, Malaysian Government Investment Issues (`mgii`), Malaysian Government Securities (`mgs`) and others. `total` is all domestic debt. Codes are hierarchical. Totals and subtotals are stored alongside their parts, so filter on `instrument_level` to avoid double counting: `instrument_level == 1` gives the parts that add up to `total`.",
+   "name": "instrument",
+   "title": "Instrument",
+   "type": "String",
+   "values": {
+    "mgii": "Malaysian Government Investment Issues",
+    "mgs": "Malaysian Government Securities",
+    "others": "Others",
+    "total": "Total",
+    "treasury_bills": "Treasury bills"
+   }
+  },
+  {
+   "description": "Depth of `instrument` in its hierarchy (levels 0–1 in this dataset): 0 is a total, 1 the parts of that total, 2 the parts of those, and so on. Summing across levels double counts; the description of `instrument` says which rows add up.",
+   "name": "instrument_level",
+   "title": "Instrument Level",
+   "type": "Integer"
+  },
+  {
+   "description": "`total` is all holders. Not every holder appears for every instrument or quarter (see methodology). Codes are hierarchical. Totals and subtotals are stored alongside their parts, so filter on `holder_level` to avoid double counting: `holder_level == 1` gives the parts that add up to `total`.",
+   "name": "holder",
+   "title": "Holder",
+   "type": "String",
+   "values": {
+    "banking_institutions": "Banking institutions",
+    "central_bank": "Central Bank of Malaysia",
+    "development_financial_institutions": "Development financial institutions",
+    "employees_provident_fund": "Social security institutions: Employees Provident Fund",
+    "foreign_holders": "Foreign holders",
+    "insurance_companies": "Insurance companies",
+    "kwap": "Social security institutions: KWAP",
+    "non_bank_financial_institutions": "Non-bank financial institutions",
+    "others": "Other",
+    "total": "Total"
+   }
+  },
+  {
+   "description": "Depth of `holder` in its hierarchy (levels 0–1 in this dataset): 0 is a total, 1 the parts of that total, 2 the parts of those, and so on. Summing across levels double counts; the description of `holder` says which rows add up.",
+   "name": "holder_level",
+   "title": "Holder Level",
+   "type": "Integer"
+  },
+  {
+   "description": "Domestic debt outstanding at the end of the quarter. In ringgit (RM), to the sen; values are not scaled to thousands or millions. It is a level at a point in time (a stock), so do not sum it across dates.",
+   "name": "value",
+   "precision": 2,
+   "title": "Debt Outstanding",
+   "type": "Float"
+  }
+ ],
+ "first_obs": "1Q 2008",
+ "frequency": "QUARTERLY",
+ "last_obs": "2Q 2026",
+ "last_updated": "2026-08-28T16:00:00+08:00",
+ "methodology": "BNM compiles, from its internal systems, the Federal Government debt issued domestically by instrument and by holder, from Q1 2008.",
+ "methodology_pending": false,
+ "next_update": "2026-11-30T16:00:00+08:00",
+ "notes": "1. Prior to first quarter 2011, amount for KWAP was included in \"Other\" categories.\n2. \"Other\" category under the Malaysian Government Investment Issues (MGII) instrument includes statutory bodies, nominees and trustee companies and co-operatives and unclassified items.\n3. \"Other\" category under the Malaysian Government Securities (MGS) instrument includes securities placed by institutional investors at the central bank.\n4. \"Other loans\" are mainly loans to the Housing Loans Fund (including the Sukuk Pinjaman Perumahan Kerajaan beginning March 2013), market loans (market loans begin from first quarter 2008), issuance of Sukuk Simpanan Rakyat in May 2009 that has matured in 2012 and Sukuk 1 Malaysia in May 2010 that has matured in 2013.\n5. Effective from the second quarter of 2026, holdings of Malaysia Government Investment Issues (GII) and Malaysian Government Securities (MGS) by insurance companies and other sectors are not directly comparable with earlier periods due to a change in the data source.\n6. Numbers may not add up to total due to rounding.\n7. An advance release calendar for this data category is published on the IMF's [Dissemination Standards Bulletin Board](https://dsbb.imf.org).\n8. Figures for the latest two years are subject to revision.",
+ "partial_note": null,
+ "status": "active",
+ "title": "Quarterly Federal Government Domestic Debt by Holder"
+}

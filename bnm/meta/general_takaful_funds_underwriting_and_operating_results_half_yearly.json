@@ -1,0 +1,144 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Half-Yearly General Takaful: Underwriting and Operating Results",
+  "url": "https://data.bnm.gov.my/data-catalogue/general_takaful_funds_underwriting_and_operating_results_half_yearly",
+  "year": "2026"
+ },
+ "coverage": "Direct takaful operators",
+ "data_as_of": "2025-07-01T00:00:00+08:00",
+ "definitions": [
+  {
+   "definition": "Earned contributions less net claims incurred, net commissions and management expenses.",
+   "term": "Underwriting surplus"
+  },
+  {
+   "definition": "Net contributions less the change in contribution liabilities over the period.",
+   "term": "Earned contributions"
+  },
+  {
+   "definition": "Claims paid plus increase/less decrease in provisions for outstanding claims liabilities during the year, net of retakaful recoveries.",
+   "term": "Net claims incurred"
+  },
+  {
+   "definition": "The commissions and profit commissions and brokerages paid or payable on direct business and on retakaful accepted business less commissions and profit commissions earned on retakaful ceded.",
+   "term": "Net commissions"
+  },
+  {
+   "definition": "All expenses relating to takaful business other than claims and commission.",
+   "term": "Management expenses"
+  },
+  {
+   "definition": "Amount of interest, dividends, rents and other net investment income earned after deduction of investment expenses.",
+   "term": "Net investment income"
+  },
+  {
+   "definition": "Profits received and receivable from disposal or realisation of investment in Government Islamic Papers, Islamic debt securities, Shariah-approved shares, properties and other property, plant and equipment after deduction of expenses relating to such disposal.",
+   "term": "Capital gains"
+  },
+  {
+   "definition": "Includes other income, accretion of discount on securities, write-back of diminution in value and unrealised capital gain.",
+   "term": "Other income"
+  },
+  {
+   "definition": "Losses incurred on disposal or realisation of investment in Government Islamic Papers, Islamic debt securities, Shariah-approved shares, properties, other property, plant and equipment after taking into account expenses relating to such disposal.",
+   "term": "Capital losses"
+  },
+  {
+   "definition": "Includes other outgo, diminution in value, finance cost, amortisation of premium on securities, taxation, unrealised capital loss, provision for tax on unrealised capital gains and investment charge.",
+   "term": "Other outgo"
+  }
+ ],
+ "description": "Half-yearly underwriting and operating results of general takaful funds in Malaysia.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "item_level": 0,
+    "value": 2
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/general_takaful_funds_underwriting_and_operating_results_half_yearly.csv",
+   "n_cols": 5,
+   "n_rows": 748,
+   "size_bytes": 48502,
+   "url": "https://data.bnm.gov.my/dataset/general_takaful_funds_underwriting_and_operating_results_half_yearly.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/general_takaful_funds_underwriting_and_operating_results_half_yearly.parquet",
+   "n_cols": 5,
+   "n_rows": 748,
+   "size_bytes": 7043,
+   "url": "https://data.bnm.gov.my/dataset/general_takaful_funds_underwriting_and_operating_results_half_yearly.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The reference half-year of the observation, recorded as a complete calendar date in the ISO 8601-1:2019 extended format (yyyy-mm-dd). By convention, each half-year is represented by its first day.",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "Geographical scope of the figures: `malaysia` is business relating to the register of Malaysian takaful certificates as defined in the Islamic Financial Services Act 2013 (IFSA), and `global` is the total business within and outside Malaysia. For licensed foreign takaful operators, business outside Malaysia is included only where it is administered and controlled in Malaysia. Business within Malaysia forms part of global business, so the two should not be added together.",
+   "name": "business",
+   "title": "Business",
+   "type": "String",
+   "values": {
+    "global": "Global Business",
+    "malaysia": "Business within Malaysia"
+   }
+  },
+  {
+   "description": "Line of the revenue account. `operating_profit` is the level-0 total. Deductions are stored as negative values: `operating_profit_underwriting_net_claims`, `operating_profit_underwriting_net_commissions`, `operating_profit_underwriting_expenses`, `operating_profit_capital_losses` and `operating_profit_other_outgo`. Codes are hierarchical: a child's code is usually its parent's code plus a suffix (e.g. `operating_profit` > `operating_profit_underwriting`). Totals and subtotals are stored alongside their parts, so filter on `item_level` to avoid double counting: `item_level == 1` gives the parts that add up to `operating_profit`.",
+   "name": "item",
+   "title": "Item",
+   "type": "String",
+   "values": {
+    "operating_profit": "Operating Profit",
+    "operating_profit_capital_gains": "Capital Gains",
+    "operating_profit_capital_losses": "Capital Losses",
+    "operating_profit_investment_income": "Investment Income",
+    "operating_profit_other_income": "Other Income",
+    "operating_profit_other_outgo": "Other Outgo",
+    "operating_profit_underwriting": "Underwriting Surplus",
+    "operating_profit_underwriting_contributions": "Earned Contributions",
+    "operating_profit_underwriting_expenses": "Management Expenses",
+    "operating_profit_underwriting_net_claims": "Net Claims Incurred",
+    "operating_profit_underwriting_net_commissions": "Net Commissions"
+   }
+  },
+  {
+   "description": "Depth of `item` in its hierarchy (levels 0–2 in this dataset): 0 is a total, 1 the parts of that total, 2 the parts of those, and so on. Summing across levels double counts; the description of `item` says which rows add up.",
+   "name": "item_level",
+   "title": "Item Level",
+   "type": "Integer"
+  },
+  {
+   "description": "Amount year to date (the H2 value covers the whole year); deductions are negative. In ringgit (RM), to the sen; values are not scaled to thousands or millions.",
+   "name": "value",
+   "precision": 2,
+   "title": "Value",
+   "type": "Float"
+  }
+ ],
+ "first_obs": "1H 2009",
+ "frequency": "HALF_YEARLY",
+ "last_obs": "2H 2025",
+ "last_updated": "2026-03-31T16:00:00+08:00",
+ "methodology": "This dataset includes the underwriting and operating results of the general takaful funds of direct takaful operators.\n\nTakaful statistics are compiled from statistical returns submitted by licensed takaful operators. The data are compiled and valued in line with the approved accounting standards issued by the Malaysian Accounting Standards Board (MASB) and other standards specified by BNM.",
+ "methodology_pending": false,
+ "next_update": "2027-03-31T16:00:00+08:00",
+ "notes": "1. From September 2026, publication of these statistics is deferred to as early as March 2027, following the adoption of Malaysian Financial Reporting Standard 17 (MFRS 17) Insurance Contracts by insurers and takaful operators from January 2026, in line with requirements issued by the Malaysian Accounting Standards Board (MASB). The deferral allows time to ensure the consistency and stability of the statistics compiled under MFRS 17. Statistics compiled under MFRS 17 are not directly comparable with those compiled under MFRS 4, because of significant changes in measurement and presentation requirements under the new standard.\n2. General takaful refers to general takaful business undertaken by composite and general takaful operators.\n3. Management expenses are those borne by the general takaful funds, including net bad and doubtful debts.\n4. Figures for the last two preceding years are subject to revision.",
+ "partial_note": null,
+ "status": "active",
+ "title": "Half-Yearly General Takaful: Underwriting and Operating Results"
+}

@@ -1,0 +1,183 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Annual Sources and Uses of Funds of the Financial System",
+  "url": "https://data.bnm.gov.my/data-catalogue/sources_uses_funds_annual",
+  "year": "2026"
+ },
+ "coverage": "Bank Negara Malaysia (BNM), commercial banks, Islamic banks, development financial institutions, insurance companies and takaful operators, provident and pension funds, Suruhanjaya Koperasi Malaysia, leasing and factoring companies, and other non-bank financial intermediaries",
+ "data_as_of": "2025-01-01T00:00:00+08:00",
+ "definitions": [
+  {
+   "definition": "Total components of equity, comprising capital, reserves, retained earnings and other equity interests, including profit or loss.",
+   "term": "Capital, reserves and profit"
+  },
+  {
+   "definition": "All notes and coins issued by BNM, including those held by financial institutions.",
+   "term": "Sources of Funds - Currency"
+  },
+  {
+   "definition": "Deposits accepted that are withdrawable on demand without prior notice.",
+   "term": "Demand deposits"
+  },
+  {
+   "definition": "Deposits other than demand deposits, including savings deposits, fixed deposits, negotiable instruments of deposit (NIDs), repurchase agreements (repos) and other deposits.",
+   "term": "Other deposits"
+  },
+  {
+   "definition": "Funds received from another entity with an undertaking to repay the funds at a future date.",
+   "term": "Borrowings"
+  },
+  {
+   "definition": "Funds received from other financial institutions.",
+   "term": "Funds from other financial institutions"
+  },
+  {
+   "definition": "Funds accumulated for insurance, provident and pension purposes.",
+   "term": "Insurance, provident and pension funds"
+  },
+  {
+   "definition": "Other liabilities not classified elsewhere.",
+   "term": "Other liabilities"
+  },
+  {
+   "definition": "Total sources of funds, comprising capital and liabilities of financial institutions.",
+   "term": "Total liabilities"
+  },
+  {
+   "definition": "Notes and coins held including proof coins stated at face value, including funds maintained with financial institutions.",
+   "term": "Uses of Funds - Currency"
+  },
+  {
+   "definition": "Funds placed with financial institutions.",
+   "term": "Deposits with other financial institutions"
+  },
+  {
+   "definition": "Loans and advances extended to customers, reported net of impairment provisions.",
+   "term": "Loans and advances"
+  },
+  {
+   "definition": "Holding of tradable financial instruments comprising debt securities and equities, including treasury bills, commercial bills, government securities, corporate debt securities and equities.",
+   "term": "Securities"
+  },
+  {
+   "definition": "Monetary gold and foreign exchange reserves held by BNM to meet foreign currency demand.",
+   "term": "Gold and forex reserves"
+  },
+  {
+   "definition": "Other assets not classified elsewhere.",
+   "term": "Other assets"
+  },
+  {
+   "definition": "Total uses of funds, comprising assets held by financial institutions.",
+   "term": "Total assets"
+  }
+ ],
+ "description": "Annual Sources and uses of funds of Malaysia's financial system, by balance sheet item.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "item_level": 0,
+    "value": 2
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/sources_uses_funds_annual.csv",
+   "n_cols": 4,
+   "n_rows": 720,
+   "size_bytes": 40668,
+   "url": "https://data.bnm.gov.my/dataset/sources_uses_funds_annual.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/sources_uses_funds_annual.parquet",
+   "n_cols": 4,
+   "n_rows": 720,
+   "size_bytes": 10017,
+   "url": "https://data.bnm.gov.my/dataset/sources_uses_funds_annual.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The reference year of the observation, recorded as a complete calendar date in the ISO 8601-1:2019 extended format (yyyy-mm-dd). By convention, each year is represented by its first day.",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "Item of the financial system's balance sheet. There are two totals at level 0: `sources` (total liabilities, the sources of funds) and `uses` (total assets, the uses of funds); each has its own items below it. No items are stored as negatives. Codes are hierarchical: a child's code is its parent's code plus a suffix (e.g. `uses_securities` > `uses_securities_mgs`). Codes ending in `_others` (e.g. `uses_others`) are the remainder of their parent. Totals and subtotals are stored alongside their parts, so filter on `item_level` to avoid double counting: `item_level == 1` gives the parts that add up to their level-0 totals.",
+   "name": "item",
+   "title": "Item",
+   "type": "String",
+   "values": {
+    "sources": "Total Liabilities",
+    "sources_borrowings": "Borrowings",
+    "sources_capital_reserves_profit": "Capital, Reserves and Profit",
+    "sources_currency": "Currency",
+    "sources_demand_deposits": "Demand Deposits",
+    "sources_funds_financial_institutions": "Funds from Other Financial Institutions",
+    "sources_funds_financial_institutions_domestic": "Funds from Other Financial Institutions: Domestic",
+    "sources_funds_financial_institutions_foreign": "Funds from Other Financial Institutions: Foreign",
+    "sources_insurance_provident_pension_funds": "Insurance, Provident and Pension Funds",
+    "sources_other_deposits": "Other Deposits",
+    "sources_other_deposits_financial_institutions": "Other Deposits: Banking and Financial Institutions",
+    "sources_other_deposits_foreign": "Other Deposits: Foreign",
+    "sources_other_deposits_private_sector": "Other Deposits: Private Sector",
+    "sources_other_deposits_public_sector": "Other Deposits: Public Sector",
+    "sources_others": "Other Liabilities",
+    "uses": "Total Assets",
+    "uses_currency": "Currency",
+    "uses_deposits_financial_institutions": "Deposits with Other Financial Institutions",
+    "uses_deposits_financial_institutions_domestic": "Deposits with Other Financial Institutions: Domestic",
+    "uses_deposits_financial_institutions_foreign": "Deposits with Other Financial Institutions: Foreign",
+    "uses_gold_fx_reserves": "Gold and Forex Reserves",
+    "uses_loans_advances": "Loans and Advances",
+    "uses_loans_advances_financial_institutions": "Loans and Advances: Banking and Financial Institutions",
+    "uses_loans_advances_foreign": "Loans and Advances: Foreign",
+    "uses_loans_advances_private_sector": "Loans and Advances: Private Sector",
+    "uses_loans_advances_public_sector": "Loans and Advances: Public Sector",
+    "uses_others": "Other Assets",
+    "uses_securities": "Securities",
+    "uses_securities_commercial_bills": "Securities: Commercial Bills",
+    "uses_securities_corporate": "Securities: Corporate",
+    "uses_securities_corporate_equities": "Corporate Securities: Equities",
+    "uses_securities_corporate_pds": "Corporate Securities: Private Debt Securities (PDS)",
+    "uses_securities_foreign": "Securities: Foreign",
+    "uses_securities_mgs": "Securities: Malaysian Government Securities (MGS)",
+    "uses_securities_others": "Securities: Others",
+    "uses_securities_treasury_bills": "Securities: Treasury Bills"
+   }
+  },
+  {
+   "description": "Depth of `item` in its hierarchy (levels 0–3 in this dataset): 0 is a total, 1 the parts of that total, 2 the parts of those, and so on. Summing across levels double counts; the description of `item` says which rows add up.",
+   "name": "item_level",
+   "title": "Item Level",
+   "type": "Integer"
+  },
+  {
+   "description": "Outstanding amount at the end of the period. In ringgit (RM), to the sen; values are not scaled to thousands or millions.",
+   "name": "value",
+   "precision": 2,
+   "title": "Value",
+   "type": "Float"
+  }
+ ],
+ "first_obs": "2006",
+ "frequency": "YEARLY",
+ "last_obs": "2025",
+ "last_updated": "2026-10-27T07:57:08+08:00",
+ "methodology": null,
+ "methodology_pending": false,
+ "next_update": null,
+ "notes": "1. Domestic funds from other financial institutions includes statutory reserves of banking institutions.\n2. From year 2011 onwards, the respondents in the survey on Sources and Uses of Fund in the financial system include leasing and factoring companies; and credit companies that provide hire purchase financing.\n3. Numbers may not necessarily add up due to rounding.\n4. Figures for the latest two years are subject to revision.",
+ "partial_note": null,
+ "status": "active",
+ "title": "Annual Sources and Uses of Funds of the Financial System"
+}

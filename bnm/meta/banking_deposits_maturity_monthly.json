@@ -1,0 +1,122 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Monthly Banking Deposits by Original Maturity",
+  "url": "https://data.bnm.gov.my/data-catalogue/banking_deposits_maturity_monthly",
+  "year": "2026"
+ },
+ "coverage": "Commercial banks, Islamic banks and investment banks",
+ "data_as_of": "2026-09-01T00:00:00+08:00",
+ "definitions": [
+  {
+   "definition": "Investment deposits accepted by Islamic banking institutions before 1 July 2015. Those deemed Islamic deposits under section 288 of the IFSA are reported here until they mature.",
+   "term": "Special and general investment deposits"
+  },
+  {
+   "definition": "Islamic fixed-term deposit structured as a tawarruq (commodity murabahah) arrangement.",
+   "term": "Tawarruq fixed deposit"
+  }
+ ],
+ "description": "Month-end fixed deposits, special investment deposits and general investment deposits of the Malaysian banking system, by original maturity and type of bank.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "institution_level": 0,
+    "maturity_level": 0,
+    "value": 2
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/banking_deposits_maturity_monthly.csv",
+   "n_cols": 6,
+   "n_rows": 11376,
+   "size_bytes": 668908,
+   "url": "https://data.bnm.gov.my/dataset/banking_deposits_maturity_monthly.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/banking_deposits_maturity_monthly.parquet",
+   "n_cols": 6,
+   "n_rows": 11376,
+   "size_bytes": 98578,
+   "url": "https://data.bnm.gov.my/dataset/banking_deposits_maturity_monthly.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The reference month of the observation, recorded as a complete calendar date in the ISO 8601-1:2019 extended format (yyyy-mm-dd). By convention, each month is represented by its first day.",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "Type of banking institution. `banking_system` is the total of commercial banks, Islamic banks and investment banks. Codes are hierarchical. Totals and subtotals are stored alongside their parts, so filter on `institution_level` to avoid double counting: `institution_level == 1` gives the parts that add up to `banking_system`.",
+   "name": "institution",
+   "title": "Institution",
+   "type": "String",
+   "values": {
+    "banking_system": "Banking System",
+    "commercial_banks": "Commercial Banks",
+    "investment_banks": "Investment Banks",
+    "islamic_banks": "Islamic Banks"
+   }
+  },
+  {
+   "description": "Depth of `institution` in its hierarchy (levels 0–1 in this dataset): 0 is a total, 1 the parts of that total, 2 the parts of those, and so on. Summing across levels double counts; the description of `institution` says which rows add up.",
+   "name": "institution_level",
+   "title": "Institution Level",
+   "type": "Integer"
+  },
+  {
+   "description": "Original maturity of the deposit, i.e. the term agreed when it was placed, not the time remaining. `up_to_1y` and `over_1y` add up to `total`, and each splits into finer maturity bands. Codes are hierarchical: a child's code is usually its parent's code plus a suffix (e.g. `up_to_1y` > `up_to_1y_up_to_1m`); children of a single total have no prefix. Totals and subtotals are stored alongside their parts, so filter on `maturity_level` to avoid double counting: `maturity_level == 1` gives the parts that add up to `total`.",
+   "name": "maturity",
+   "title": "Original Maturity",
+   "type": "String",
+   "values": {
+    "over_1y": "Exceeding 1 Year",
+    "over_1y_over_3y_to_4y": "GT 3 Years to 4 Years",
+    "over_1y_over_4y_to_5y": "GT 4 Years to 5 Years",
+    "over_1y_over_5y": "GT 5 Years",
+    "over_1y_to_3y": "GT 1 Year to 3 Years",
+    "total": "Total",
+    "up_to_1y": "Up to 1 Year",
+    "up_to_1y_over_1m_to_3m": "GT 1 Month to 3 Months",
+    "up_to_1y_over_3m_to_6m": "GT 3 Months to 6 Months",
+    "up_to_1y_over_6m_to_9m": "GT 6 Months to 9 Months",
+    "up_to_1y_over_9m_to_12m": "GT 9 Months to 12 Months",
+    "up_to_1y_up_to_1m": "LE 1 Month"
+   }
+  },
+  {
+   "description": "Depth of `maturity` in its hierarchy (levels 0–2 in this dataset): 0 is a total, 1 the parts of that total, 2 the parts of those, and so on. Summing across levels double counts; the description of `maturity` says which rows add up.",
+   "name": "maturity_level",
+   "title": "Original Maturity Level",
+   "type": "Integer"
+  },
+  {
+   "description": "Outstanding deposits at the end of the month. In ringgit (RM), to the sen; values are not scaled to thousands or millions.",
+   "name": "value",
+   "precision": 2,
+   "title": "Value",
+   "type": "Float"
+  }
+ ],
+ "first_obs": "Jan 2007",
+ "frequency": "MONTHLY",
+ "last_obs": "Sep 2026",
+ "last_updated": "2026-10-30T16:00:00+08:00",
+ "methodology": "This dataset contains fixed deposits and special and general investment deposits of the banking system at the end of each month from January 2007, by original maturity and type of bank. Tawarruq fixed deposits are not included.\n\nDeposits are recorded on an outstanding-position basis as at the reporting date and are classified by original maturity rather than residual maturity.\n\nAggregates for the banking system are the sum of positions reported by commercial banks, Islamic banks and investment banks.",
+ "methodology_pending": false,
+ "next_update": "2026-11-30T16:00:00+08:00",
+ "notes": "1. From 1 July 2015, under the Islamic Financial Services Act 2013 (IFSA), licensed Islamic banks, and licensed banks and investment banks approved to carry on Islamic banking business, present Islamic deposits and investment accounts separately, and deposits exclude investment accounts. Investment deposits deemed Islamic deposits under section 288 of the IFSA continue to be reported as special and general investment deposits until they mature.\n2. In December 2013, balance sheet data from January 2007 were revised to a new statistical taxonomy aligned with International Financial Reporting Standards (IFRS). Data for January 2007 to December 2012 are mapped from the old taxonomy and data from January 2013 are reported on the new one, so the series break between December 2012 and January 2013, especially in granular components. The new taxonomy also reclassified some deposit components.\n3. In June 2019, data from April 2018 onwards were revised due to the acquisition of Asian Finance Bank Berhad by Malaysia Building Society Berhad to form MBSB Bank Berhad.\n4. Figures for the latest two years are subject to revision.",
+ "partial_note": null,
+ "status": "active",
+ "title": "Monthly Banking Deposits by Original Maturity"
+}

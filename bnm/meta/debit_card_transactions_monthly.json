@@ -1,0 +1,137 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Monthly Debit Card Transactions",
+  "url": "https://data.bnm.gov.my/data-catalogue/debit_card_transactions_monthly",
+  "year": "2026"
+ },
+ "coverage": "Reporting entities as per methodology section",
+ "data_as_of": "2026-09-01T00:00:00+08:00",
+ "definitions": [
+  {
+   "definition": "Payment card linked to the cardholder’s account at a financial institution that enables funds to be debited directly from the account to pay for goods and services, withdraw cash or transfer funds.",
+   "term": "Debit card"
+  },
+  {
+   "definition": "An electronic device located at a merchant’s premise that enables a cardholder to make a transaction for the purchase of goods or services or withdraw cash using a payment instrument.",
+   "term": "Point-of-sale (POS) terminal"
+  },
+  {
+   "definition": "A self-service electronic terminal that enables customers to perform banking transactions such as cash withdrawals, fund transfers and other payment transactions using a card or cardless method.",
+   "term": "Automated teller machine (ATM)"
+  },
+  {
+   "definition": "Transactions made either at (i) merchants based in Malaysia (online & offline) or (ii) ATMs in Malaysia.",
+   "term": "Transactions In Malaysia"
+  },
+  {
+   "definition": "Transactions made either at (i) merchants outside Malaysia (online & offline) or (ii) ATMs outside Malaysia.",
+   "term": "Transactions Abroad"
+  }
+ ],
+ "description": "Monthly value and volume of debit card transactions.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "atm_cash_withdrawals": 2,
+    "fund_transfers": 2,
+    "location_level": 0,
+    "pos_cash_withdrawals": 2,
+    "purchases": 2,
+    "transactions": 0
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/debit_card_transactions_monthly.csv",
+   "n_cols": 8,
+   "n_rows": 243,
+   "size_bytes": 11640,
+   "url": "https://data.bnm.gov.my/dataset/debit_card_transactions_monthly.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/debit_card_transactions_monthly.parquet",
+   "n_cols": 8,
+   "n_rows": 243,
+   "size_bytes": 10646,
+   "url": "https://data.bnm.gov.my/dataset/debit_card_transactions_monthly.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The reference month of the observation, recorded as a complete calendar date in the ISO 8601-1:2019 extended format (yyyy-mm-dd). By convention, each month is represented by its first day.",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "Where the card was used: in Malaysia or abroad. The `total` row carries only the number of transactions. Codes are hierarchical. Totals and subtotals are stored alongside their parts, so filter on `location_level` to avoid double counting: `location_level == 1` gives the parts that add up to `total`.",
+   "name": "location",
+   "title": "Location",
+   "type": "String",
+   "values": {
+    "abroad": "Abroad",
+    "malaysia": "In Malaysia",
+    "total": "Total"
+   }
+  },
+  {
+   "description": "Depth of `location` in its hierarchy (levels 0–1 in this dataset): 0 is a total, 1 the parts of that total, 2 the parts of those, and so on. Summing across levels double counts; the description of `location` says which rows add up.",
+   "name": "location_level",
+   "title": "Location Level",
+   "type": "Integer"
+  },
+  {
+   "description": "Value of debit card transactions involving the acquisition of goods and services in exchange for payment during the reporting month. In ringgit (RM), to the sen; values are not scaled to thousands or millions.",
+   "name": "purchases",
+   "precision": 2,
+   "title": "Purchases",
+   "type": "Float"
+  },
+  {
+   "description": "Value of cash withdrawals made at point-of-sale (POS) terminals using debit cards during the reporting month. In ringgit (RM), to the sen; values are not scaled to thousands or millions.",
+   "name": "pos_cash_withdrawals",
+   "precision": 2,
+   "title": "Cash Withdrawals at POS Terminals",
+   "type": "Float"
+  },
+  {
+   "description": "Value of fund transfers from debit cardholder's account to another party through automated teller machines (ATMs) during the reporting month. Published for Malaysia only. In ringgit (RM), to the sen; values are not scaled to thousands or millions.",
+   "name": "fund_transfers",
+   "precision": 2,
+   "title": "Fund Transfers",
+   "type": "Float"
+  },
+  {
+   "description": "Value of cash withdrawals made through automated teller machines (ATMs) using any payment cards issued or cardless methods provisioned by the reporting institution during the reporting month. In ringgit (RM), to the sen; values are not scaled to thousands or millions.",
+   "name": "atm_cash_withdrawals",
+   "precision": 2,
+   "title": "Cash Withdrawals at ATMs",
+   "type": "Float"
+  },
+  {
+   "description": "Total number of debit card purchases and cash withdrawals at POS terminals in the reporting month. Published as a total only, so it appears only on the `total` row. A count, in whole numbers.",
+   "name": "transactions",
+   "title": "Number of Transactions",
+   "type": "Integer"
+  }
+ ],
+ "first_obs": "Jan 2020",
+ "frequency": "MONTHLY",
+ "last_obs": "Sep 2026",
+ "last_updated": "2026-10-30T16:00:00+08:00",
+ "methodology": "BNM compiles statistics on debit card transactions based on data reported by debit card issuers, comprising commercial banks, Islamic banks and development financial institutions.\n\nThe dataset covers debit card transaction values for purchases, cash withdrawals and fund transfers in Malaysia and abroad, as well as the total number of transactions during the reporting month.",
+ "methodology_pending": false,
+ "next_update": "2026-11-30T16:00:00+08:00",
+ "notes": "1. The number of card transactions covers purchases and cash withdrawals at POS terminals, in Malaysia and abroad. It excludes fund transfers and cash withdrawals at ATMs.\n2. Fund transfers through ATMs include transactions performed using debit cards and cardless methods provisioned by domestic financial institutions. This includes interbank transfers between accounts held by the same account holder.\n3. Cash withdrawals at ATMs include transactions performed using debit cards and cardless methods provisioned by domestic financial institutions.\n4. Figures for the latest two years are subject to revision.",
+ "partial_note": null,
+ "status": "active",
+ "title": "Monthly Debit Card Transactions"
+}

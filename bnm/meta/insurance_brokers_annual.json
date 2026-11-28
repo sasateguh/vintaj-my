@@ -1,0 +1,103 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Annual Operating Results of Insurance Brokers",
+  "url": "https://data.bnm.gov.my/data-catalogue/insurance_brokers_annual",
+  "year": "2026"
+ },
+ "coverage": "Approved insurance brokers",
+ "data_as_of": "2025-01-01T00:00:00+08:00",
+ "definitions": [
+  {
+   "definition": "Fees or commissions earned from insurance broking business. It should be recognised as revenue based on debit note issued (in the case of direct insurance brokerage) or on receipt of quarterly treaty account or facultative closing particulars or upon issue of debit notes on due dates of excess of loss deposit premium (in the case of reinsurance brokerage) or on due dates for the respective amounts payable (in the case of brokerage on a fee basis). The brokerage earned should be net of discounts and sub-brokerage.",
+   "term": "Brokerage Fees"
+  },
+  {
+   "definition": "Fees, commissions and other similar income earned by the reporting institution that are not classified elsewhere under fee and commission income.",
+   "term": "Other Fees and Commission Income"
+  },
+  {
+   "definition": "Fees, commissions and other similar expenses incurred by the reporting institution that are not classified elsewhere under fee and commission expenses.",
+   "term": "Other Fee and Commissions Expenses"
+  },
+  {
+   "definition": "Net fees and commission earned by the reporting institution. It includes acquisition costs incurred (Commissions, profit commissions and brokerages) on direct business and on reinsurances accepted business less commissions and profit commissions earned on reinsurance ceded for insurance business.",
+   "term": "Net Fee and Commission"
+  }
+ ],
+ "description": "Annual operating results of insurance brokers in Malaysia: brokerage earned, other income, expenses and operating profit.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "item_level": 0,
+    "value": 2
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/insurance_brokers_annual.csv",
+   "n_cols": 4,
+   "n_rows": 52,
+   "size_bytes": 1948,
+   "url": "https://data.bnm.gov.my/dataset/insurance_brokers_annual.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/insurance_brokers_annual.parquet",
+   "n_cols": 4,
+   "n_rows": 52,
+   "size_bytes": 3342,
+   "url": "https://data.bnm.gov.my/dataset/insurance_brokers_annual.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The reference year of the observation, recorded as a complete calendar date in the ISO 8601-1:2019 extended format (yyyy-mm-dd). By convention, each year is represented by its first day.",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "Line of the brokers' operating results. `operating_profit` is the total; `expenses` is stored as a negative value. Codes are hierarchical. Totals and subtotals are stored alongside their parts, so filter on `item_level` to avoid double counting: `item_level == 1` gives the parts that add up to `operating_profit`.",
+   "name": "item",
+   "title": "Item",
+   "type": "String",
+   "values": {
+    "brokerage_earned": "Brokerage Earned",
+    "expenses": "Expenses",
+    "operating_profit": "Operating Profit",
+    "other_income": "Other Income"
+   }
+  },
+  {
+   "description": "Depth of `item` in its hierarchy (levels 0–1 in this dataset): 0 is a total, 1 the parts of that total, 2 the parts of those, and so on. Summing across levels double counts; the description of `item` says which rows add up.",
+   "name": "item_level",
+   "title": "Item Level",
+   "type": "Integer"
+  },
+  {
+   "description": "Amount for the calendar year; expenses are negative. In ringgit (RM), to the sen; values are not scaled to thousands or millions.",
+   "name": "value",
+   "precision": 2,
+   "title": "Value",
+   "type": "Float"
+  }
+ ],
+ "first_obs": "2013",
+ "frequency": "YEARLY",
+ "last_obs": "2025",
+ "last_updated": "2026-08-28T16:00:00+08:00",
+ "methodology": "This dataset holds the combined operating results of insurance brokers for each calendar year. Statistics on insurance broking are compiled from returns submitted by insurance brokers approved by BNM under the Financial Services Act 2013 (FSA).",
+ "methodology_pending": false,
+ "next_update": "2027-08-30T16:00:00+08:00",
+ "notes": "1. Figures for the last two preceding years are subject to revision.",
+ "partial_note": null,
+ "status": "active",
+ "title": "Annual Operating Results of Insurance Brokers"
+}

@@ -1,0 +1,172 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Half-Yearly Life Insurance Policies: Terminated",
+  "url": "https://data.bnm.gov.my/data-catalogue/life_insurance_policies_terminated_half_yearly",
+  "year": "2026"
+ },
+ "coverage": "Direct insurers carrying on life insurance business",
+ "data_as_of": "2026-01-01T00:00:00+08:00",
+ "definitions": [
+  {
+   "definition": "Number of policy contracts falling within specified item of classification. In the case of group life insurance, it refers to the number of group life contracts.",
+   "term": "No. of Policies"
+  },
+  {
+   "definition": "Insurance policies terminated due to death, maturity, surrender, forfeiture or other causes (including expiry).",
+   "term": "Terminations"
+  },
+  {
+   "definition": "The full single premium for single premium contracts including 12-month contracts or the \"annualised\" premiums in other cases. For policies with monthly premium payments, the annualised premium is calculated as 12 times the monthly premium.",
+   "term": "Premiums"
+  },
+  {
+   "definition": "Life policy which covers a single life or a joint life.",
+   "term": "Individual"
+  },
+  {
+   "definition": "Life policy which covers three or more lives under a single contract and where withdrawal from the group automatically terminates the insurance contract. A group life policy will continue to be classified as group life policy even if the number of lives insured is less than three due to withdrawal of the lives insured from the group after the policy was issued.",
+   "term": "Group"
+  },
+  {
+   "definition": "Policies terminated by the death of the assured. In the case of group life policies, the number of policies would not reduce but only the number of lives insured would reduce in case of death of a person covered.",
+   "term": "Death"
+  },
+  {
+   "definition": "Policies terminated by payment of amount due upon maturity of the contract.",
+   "term": "Maturity"
+  },
+  {
+   "definition": "The termination of contract by surrendering the benefits due in return for a cash consideration. Policies which expire under the automatic non-forfeiture clause following the surrender value being fully exhausted in financing premiums not paid, should also be reported under this item.",
+   "term": "Surrender"
+  },
+  {
+   "definition": "Policies which are terminated before they acquire a surrender value.",
+   "term": "Forfeiture"
+  },
+  {
+   "definition": "Policies which have already been forfeited that are revived by policy owners after paying premiums and other amounts due.",
+   "term": "Revivals"
+  },
+  {
+   "definition": "Forfeiture minus revivals.",
+   "term": "Forfeiture less Revivals"
+  },
+  {
+   "definition": "Other causes of policy terminations or changes not included in the specified classifications, including expiry of the policy.",
+   "term": "Other Causes (including expiry)"
+  }
+ ],
+ "description": "Half-yearly number of terminated life insurance policies and their premiums, by cause and by individual or group policy.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "holder_level": 0,
+    "policies": 0,
+    "premiums": 2,
+    "status_level": 0
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/life_insurance_policies_terminated_half_yearly.csv",
+   "n_cols": 8,
+   "n_rows": 1260,
+   "size_bytes": 80594,
+   "url": "https://data.bnm.gov.my/dataset/life_insurance_policies_terminated_half_yearly.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/life_insurance_policies_terminated_half_yearly.parquet",
+   "n_cols": 8,
+   "n_rows": 1260,
+   "size_bytes": 14276,
+   "url": "https://data.bnm.gov.my/dataset/life_insurance_policies_terminated_half_yearly.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The reference half-year of the observation, recorded as a complete calendar date in the ISO 8601-1:2019 extended format (yyyy-mm-dd). By convention, each half-year is represented by its first day.",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "Geographical scope of the figures: `malaysia` is business relating to the register of Malaysian policies as defined in the Financial Services Act 2013 (FSA), and `global` is the total business within and outside Malaysia. For licensed foreign insurers, business outside Malaysia is included only where it is administered and controlled in Malaysia. Business within Malaysia forms part of global business, so the two should not be added together.",
+   "name": "business",
+   "title": "Business",
+   "type": "String",
+   "values": {
+    "global": "Global Business",
+    "malaysia": "Malaysian Business"
+   }
+  },
+  {
+   "description": "Cause of termination. `terminated` is the total of policies terminated during the year to date, and its parts are the causes. Codes are hierarchical: a child's code is its parent's code plus a suffix (e.g. `terminated` > `terminated_death`). `terminated_others` is the remainder of its parent. Totals are stored alongside their parts, so filter on `status_level` to avoid double counting: `status_level == 1` gives the parts that add up to `terminated`.",
+   "name": "status",
+   "title": "Cause",
+   "type": "String",
+   "values": {
+    "terminated": "Terminated",
+    "terminated_death": "Death",
+    "terminated_forfeiture": "Forfeiture less Revivals",
+    "terminated_maturity": "Maturity",
+    "terminated_others": "Others",
+    "terminated_surrender": "Surrender"
+   }
+  },
+  {
+   "description": "Depth of `status` in its hierarchy (levels 0–1 in this dataset): 0 is a total, 1 the parts of that total, 2 the parts of those, and so on. Summing across levels double counts; the description of `status` says which rows add up.",
+   "name": "status_level",
+   "title": "Cause Level",
+   "type": "Integer"
+  },
+  {
+   "description": "Whether the policies are individual or group policies. Codes are hierarchical. Totals and subtotals are stored alongside their parts, so filter on `holder_level` to avoid double counting: `holder_level == 1` gives the parts that add up to `total`.",
+   "name": "holder",
+   "title": "Policyholder",
+   "type": "String",
+   "values": {
+    "group": "Group",
+    "individual": "Individual",
+    "total": "Total"
+   }
+  },
+  {
+   "description": "Depth of `holder` in its hierarchy (levels 0–1 in this dataset): 0 is a total, 1 the parts of that total, 2 the parts of those, and so on. Summing across levels double counts; the description of `holder` says which rows add up.",
+   "name": "holder_level",
+   "title": "Policyholder Level",
+   "type": "Integer"
+  },
+  {
+   "description": "Number of policies terminated, year to date (the H2 value covers the whole year). A count, in whole numbers.",
+   "name": "policies",
+   "title": "Policies",
+   "type": "Integer"
+  },
+  {
+   "description": "Annual premiums of the policies terminated, year to date (the H2 value covers the whole year). In ringgit (RM), to the sen; values are not scaled to thousands or millions.",
+   "name": "premiums",
+   "precision": 2,
+   "title": "Premiums",
+   "type": "Float"
+  }
+ ],
+ "first_obs": "1H 2009",
+ "frequency": "HALF_YEARLY",
+ "last_obs": "1H 2026",
+ "last_updated": "2026-08-28T16:00:00+08:00",
+ "methodology": "This dataset includes terminations of life insurance policies of direct insurers: number of policies and premiums, by cause and by individual or group policy.\n\nBNM compiles insurance statistics from statistical returns submitted by licensed insurers.",
+ "methodology_pending": false,
+ "next_update": "2027-02-26T16:00:00+08:00",
+ "notes": "1. Figures for the last two preceding years are subject to revision.\n2. Life insurance refers to life insurance business undertaken by composite and life insurers.",
+ "partial_note": null,
+ "status": "active",
+ "title": "Half-Yearly Life Insurance Policies: Terminated"
+}

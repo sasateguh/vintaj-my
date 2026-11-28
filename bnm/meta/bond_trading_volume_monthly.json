@@ -1,0 +1,101 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Monthly Bond Trading Volume",
+  "url": "https://data.bnm.gov.my/data-catalogue/bond_trading_volume_monthly",
+  "year": "2026"
+ },
+ "coverage": null,
+ "data_as_of": "2026-11-01T00:00:00+08:00",
+ "definitions": null,
+ "description": "Monthly volume traded in outright sales and purchases in the ringgit bond and sukuk market, by instrument, with the total.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "instrument_level": 0,
+    "volume": 0
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/bond_trading_volume_monthly.csv",
+   "n_cols": 4,
+   "n_rows": 6650,
+   "size_bytes": 160664,
+   "url": "https://data.bnm.gov.my/dataset/bond_trading_volume_monthly.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/bond_trading_volume_monthly.parquet",
+   "n_cols": 4,
+   "n_rows": 6650,
+   "size_bytes": 25602,
+   "url": "https://data.bnm.gov.my/dataset/bond_trading_volume_monthly.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The reference month of the observation, recorded as a complete calendar date in the ISO 8601-1:2019 extended format (yyyy-mm-dd). By convention, each month is represented by its first day.",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "Type of security traded; `total` covers all instruments, and `others` all instruments not listed separately. Totals are stored alongside their parts, so filter on `instrument_level` to avoid double counting: `instrument_level == 1` gives the parts that add up to `total`.",
+   "name": "instrument",
+   "title": "Instrument",
+   "type": "String",
+   "values": {
+    "bnmncb": "Bank Negara Monetary Notes, Coupon-Based (BNMN-CB)",
+    "bnmndb": "Bank Negara Monetary Notes, Discount-Based (BNMN-DB)",
+    "bnmnf": "Bank Negara Monetary Notes (BNMNF)",
+    "bnmnidb": "Bank Negara Monetary Notes-Islamic, Discount-Based (BNMN-IDB)",
+    "bnmnipb": "Bank Negara Monetary Notes-Islamic, Profit-Based (BNMN-IPB)",
+    "bnmnmu": "BNMNMU",
+    "cagabais": "Cagamas Bai Bithaman Ajil Islamic Securities (CAGABAIS)",
+    "cagb": "Cagamas Bonds (CAGB)",
+    "cagn": "Cagamas Notes (CAGN)",
+    "cagncpn": "CAGN-CPN",
+    "gii": "Government Investment Issues (GII)",
+    "icagn": "ICAGN",
+    "mgs": "Malaysian Government Securities (MGS)",
+    "mitb": "Malaysian Islamic Treasury Bills (MITB)",
+    "mtb": "Malaysian Treasury Bills (MTB)",
+    "others": "Others",
+    "sac": "Sanadat ABBA Cagamas (SAC)",
+    "smc": "Sanadat Mudharabah Cagamas (SMC)",
+    "total": "Total"
+   }
+  },
+  {
+   "description": "Depth of `instrument` in its hierarchy (levels 0–1 in this dataset): 0 is the total, 1 its parts. Summing across levels double counts.",
+   "name": "instrument_level",
+   "title": "Instrument Level",
+   "type": "Integer"
+  },
+  {
+   "description": "Volume traded in outright sales and purchases in the month. In ringgit (RM); values are not scaled to thousands or millions.",
+   "name": "volume",
+   "precision": 0,
+   "title": "Volume",
+   "type": "Float"
+  }
+ ],
+ "first_obs": "Oct 1997",
+ "frequency": "MONTHLY",
+ "last_obs": "Nov 2026",
+ "last_updated": "2026-11-27T21:00:39+08:00",
+ "methodology": "This dataset holds each month's volume traded in outright sales and purchases in the ringgit bond and sukuk market from October 1997, by instrument: government securities and bills, BNM papers, Cagamas papers and others, with their total, as published. These are the monthly volumes as published, not sums of the daily trading volume by instrument.\n\nThe volumes are published on the Bond Info Hub in RM million, to two decimals; they are given here in ringgit.",
+ "methodology_pending": false,
+ "next_update": "2026-11-30T22:00:00+08:00",
+ "notes": "1. Every instrument has a row for every month; an instrument with no trading in a month is given as 0.\n2. The current month's figures are month to date and are revised each business day until the month ends.",
+ "partial_note": null,
+ "status": "active",
+ "title": "Monthly Bond Trading Volume"
+}

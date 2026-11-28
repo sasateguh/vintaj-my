@@ -1,0 +1,122 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Monthly Payment Cards in Circulation and E-Money Users",
+  "url": "https://data.bnm.gov.my/data-catalogue/payment_cards_users_monthly",
+  "year": "2026"
+ },
+ "coverage": "Reporting entities as per methodology section",
+ "data_as_of": "2026-09-01T00:00:00+08:00",
+ "definitions": [
+  {
+   "definition": "Payment card issued with a line of credit or financing, including financing based on Shariah principles, that enables the cardholder to make purchases or other transactions. Any amount utilised but not fully settled by the specified payment date may be subject to interest, profit or other charges.",
+   "term": "Credit card"
+  },
+  {
+   "definition": "Payment card linked to the cardholder’s account at a financial institution that enables funds to be debited directly from the account to pay for goods and services, withdraw cash or transfer funds.",
+   "term": "Debit card"
+  },
+  {
+   "definition": "Debit card carrying a single payment card network application or brand.",
+   "term": "Standalone debit card"
+  },
+  {
+   "definition": "Debit card carrying two or more unaffiliated payment card network applications or brands.",
+   "term": "Co-badged debit card"
+  },
+  {
+   "definition": "Payment card whose outstanding balance must be settled in full by the due date, with no revolving credit.",
+   "term": "Charge card"
+  },
+  {
+   "definition": "Payment instrument that stores funds electronically in exchange for funds paid to the issuer, and can be used as a means of making payment to any person other than the issuer.",
+   "term": "E-money"
+  },
+  {
+   "definition": "E-money stored on a physical card.",
+   "term": "Card-based e-money"
+  },
+  {
+   "definition": "E-money held in an account on the issuer's system and accessed through a network, such as a mobile e-wallet.",
+   "term": "Network-based e-money"
+  }
+ ],
+ "description": "Monthly number of credit cards, charge cards, debit cards in circulation and e-money instruments held by users in Malaysia.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "instrument_level": 0,
+    "volume": 0
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/payment_cards_users_monthly.csv",
+   "n_cols": 4,
+   "n_rows": 744,
+   "size_bytes": 27595,
+   "url": "https://data.bnm.gov.my/dataset/payment_cards_users_monthly.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/payment_cards_users_monthly.parquet",
+   "n_cols": 4,
+   "n_rows": 744,
+   "size_bytes": 8701,
+   "url": "https://data.bnm.gov.my/dataset/payment_cards_users_monthly.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The reference month of the observation, recorded as a complete calendar date in the ISO 8601-1:2019 extended format (yyyy-mm-dd). By convention, each month is represented by its first day.",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "Payment instrument: credit card, charge card, debit card (standalone or co-badged) or e-money (card-based or network-based). The four level-0 instruments are separate totals, not parts of one total. Codes are hierarchical: a child's code is usually its parent's code plus a suffix (e.g. `debit_card` > `debit_card_standalone`); children of a single total have no prefix. Totals and subtotals are stored alongside their parts, so filter on `instrument_level` to avoid double counting: `instrument_level == 1` gives the parts that add up to their level-0 totals.",
+   "name": "instrument",
+   "title": "Instrument",
+   "type": "String",
+   "values": {
+    "charge_card": "Charge Card",
+    "credit_card": "Credit Card",
+    "debit_card": "Debit Card",
+    "debit_card_co_badged": "Debit Card (Co-badged)",
+    "debit_card_standalone": "Debit Card (Standalone)",
+    "emoney": "E-Money",
+    "emoney_card_based": "E-Money (Card-based)",
+    "emoney_network_based": "E-Money (Network-based)"
+   }
+  },
+  {
+   "description": "Depth of `instrument` in its hierarchy (levels 0–1 in this dataset): 0 is a total, 1 the parts of that total, 2 the parts of those, and so on. Summing across levels double counts; the description of `instrument` says which rows add up.",
+   "name": "instrument_level",
+   "title": "Instrument Level",
+   "type": "Integer"
+  },
+  {
+   "description": "Number of cards or e-money instruments held by users at end of month. A count, in whole numbers.",
+   "name": "volume",
+   "title": "Number of Users",
+   "type": "Integer"
+  }
+ ],
+ "first_obs": "Jan 2019",
+ "frequency": "MONTHLY",
+ "last_obs": "Sep 2026",
+ "last_updated": "2026-10-30T16:00:00+08:00",
+ "methodology": "BNM compiles statistics on payment cards in circulation and e-money users based on data reported by payment card and e-money issuers, comprising commercial banks, Islamic banks, development financial institutions and non-bank issuers.\n\nThe dataset includes the segmentation of debit cards into standalone and co-badged debit cards, as well as the segmentation of e-money into card-based and network-based e-money.",
+ "methodology_pending": false,
+ "next_update": "2026-11-30T16:00:00+08:00",
+ "notes": "1. E-money users are counted by e-money instrument or account, not by person, so one person holding several instruments is counted more than once.\n2. Figures for the latest two years are subject to revision.",
+ "partial_note": null,
+ "status": "active",
+ "title": "Monthly Payment Cards in Circulation and E-Money Users"
+}

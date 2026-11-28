@@ -1,0 +1,100 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Monthly Short-Term Bill Yields",
+  "url": "https://data.bnm.gov.my/data-catalogue/short_term_bill_yields_monthly",
+  "year": "2026"
+ },
+ "coverage": null,
+ "data_as_of": "2026-10-01T00:00:00+08:00",
+ "definitions": null,
+ "description": "Monthly yields of Malaysian Treasury bills and Bank Negara bills and notes, conventional and Islamic, by remaining tenure, at the end of each month and as the month's average.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "average": 3,
+    "end_of_period": 2
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/short_term_bill_yields_monthly.csv",
+   "n_cols": 5,
+   "n_rows": 2910,
+   "size_bytes": 162442,
+   "url": "https://data.bnm.gov.my/dataset/short_term_bill_yields_monthly.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/short_term_bill_yields_monthly.parquet",
+   "n_cols": 5,
+   "n_rows": 2910,
+   "size_bytes": 17442,
+   "url": "https://data.bnm.gov.my/dataset/short_term_bill_yields_monthly.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The reference month of the observation, recorded as a complete calendar date in the ISO 8601-1:2019 extended format (yyyy-mm-dd). By convention, each month is represented by its first day.",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "Type of short-term bill.",
+   "name": "bill",
+   "title": "Bill",
+   "type": "String",
+   "values": {
+    "bnm_bills": "Bank Negara Bills",
+    "bnm_monetary_notes": "Bank Negara Monetary Notes",
+    "bnm_monetary_notes_(islamic)": "Bank Negara Monetary Notes - Islamic",
+    "bnm_negotiable_notes": "Bank Negara Negotiable Notes",
+    "m'sian_islamic_treasury_bills": "Malaysian Islamic Treasury Bills",
+    "m'sian_treasury_bills": "Malaysian Treasury Bills"
+   }
+  },
+  {
+   "description": "Remaining tenure of the bill.",
+   "name": "tenure",
+   "title": "Tenure",
+   "type": "String",
+   "values": {
+    "3m_to_6m": "Above 3 to 6 Months",
+    "6m_to_12m": "Above 6 to 12 Months",
+    "up_to_3m": "Up to 3 Months"
+   }
+  },
+  {
+   "description": "The mean of the month's daily yields. In percent per annum, as published. It is a ratio or rate, so never sum it across rows.",
+   "name": "average",
+   "precision": 3,
+   "title": "Yield, Average",
+   "type": "Float"
+  },
+  {
+   "description": "The last recorded yield of the month. In percent per annum, as published. It is a ratio or rate, so never sum it across rows.",
+   "name": "end_of_period",
+   "precision": 2,
+   "title": "Yield, End of Period",
+   "type": "Float"
+  }
+ ],
+ "first_obs": "Sep 2006",
+ "frequency": "MONTHLY",
+ "last_obs": "Oct 2026",
+ "last_updated": "2026-11-02T18:40:12+08:00",
+ "methodology": null,
+ "methodology_pending": true,
+ "next_update": "2026-12-01T12:00:00+08:00",
+ "notes": null,
+ "partial_note": null,
+ "status": "active",
+ "title": "Monthly Short-Term Bill Yields"
+}

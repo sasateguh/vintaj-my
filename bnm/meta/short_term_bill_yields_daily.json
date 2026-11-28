@@ -1,0 +1,92 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Daily Short-Term Bill Yields",
+  "url": "https://data.bnm.gov.my/data-catalogue/short_term_bill_yields_daily",
+  "year": "2026"
+ },
+ "coverage": null,
+ "data_as_of": "2026-11-27T00:00:00+08:00",
+ "definitions": null,
+ "description": "Daily yields of Malaysian Treasury bills and Bank Negara bills and notes, conventional and Islamic, by remaining tenure.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "yield": 2
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/short_term_bill_yields_daily.csv",
+   "n_cols": 4,
+   "n_rows": 58812,
+   "size_bytes": 2942884,
+   "url": "https://data.bnm.gov.my/dataset/short_term_bill_yields_daily.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/short_term_bill_yields_daily.parquet",
+   "n_cols": 4,
+   "n_rows": 58812,
+   "size_bytes": 74473,
+   "url": "https://data.bnm.gov.my/dataset/short_term_bill_yields_daily.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The reference date of the observation, recorded as a complete calendar date in the ISO 8601-1:2019 extended format (yyyy-mm-dd).",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "Type of short-term bill.",
+   "name": "bill",
+   "title": "Bill",
+   "type": "String",
+   "values": {
+    "bnm_bills": "Bank Negara Bills",
+    "bnm_monetary_notes": "Bank Negara Monetary Notes",
+    "bnm_monetary_notes_(islamic)": "Bank Negara Monetary Notes - Islamic",
+    "bnm_negotiable_notes": "Bank Negara Negotiable Notes",
+    "m'sian_islamic_treasury_bills": "Malaysian Islamic Treasury Bills",
+    "m'sian_treasury_bills": "Malaysian Treasury Bills"
+   }
+  },
+  {
+   "description": "Remaining tenure of the bill.",
+   "name": "tenure",
+   "title": "Tenure",
+   "type": "String",
+   "values": {
+    "3m_to_6m": "Above 3 to 6 Months",
+    "6m_to_12m": "Above 6 to 12 Months",
+    "up_to_3m": "Up to 3 Months"
+   }
+  },
+  {
+   "description": "Yield of the bill at the tenure, as published. In percent per annum, as published. It is a ratio or rate, so never sum it across rows.",
+   "name": "yield",
+   "precision": 2,
+   "title": "Yield",
+   "type": "Float"
+  }
+ ],
+ "first_obs": "29 Sep 2006",
+ "frequency": "DAILY",
+ "last_obs": "27 Nov 2026",
+ "last_updated": "2026-11-27T18:30:05+08:00",
+ "methodology": null,
+ "methodology_pending": true,
+ "next_update": "2026-11-30T20:00:00+08:00",
+ "notes": null,
+ "partial_note": null,
+ "status": "active",
+ "title": "Daily Short-Term Bill Yields"
+}

@@ -1,0 +1,247 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Monthly Loans/Financing by Type",
+  "url": "https://data.bnm.gov.my/data-catalogue/loans_type_monthly",
+  "year": "2026"
+ },
+ "coverage": "Commercial banks, Islamic banks and investment banks",
+ "data_as_of": "2026-09-01T00:00:00+08:00",
+ "definitions": [
+  {
+   "definition": "Outstanding receivables from block discounting facilities, normally to equipment dealers that have extended hire purchase or lease financing facilities to their customers.",
+   "term": "Block discounting receivables"
+  },
+  {
+   "definition": "Loans/financing granted by banks as a participating lender under syndicated or consortium loan agreements.",
+   "term": "Bridging loans/financing"
+  },
+  {
+   "definition": "Claims of the reporting institution on holders of credit and charge cards issued by the reporting institution, arising from purchases made by the cardholders and cash borrowings made through such cards.",
+   "term": "Credit Card and Charge Card"
+  },
+  {
+   "definition": "Outstanding receivables arising from purchases of book debts, normally trade receivables.",
+   "term": "Factoring receivables"
+  },
+  {
+   "definition": "All foreign currency-denominated loans/financing granted by a bank to its customers.",
+   "term": "Foreign currency loans/financing"
+  },
+  {
+   "definition": "Outstanding receivables from hire purchase facilities, usually granted to firms and individuals for the purchase of capital assets, particularly motor vehicles, machinery and equipment, and consumer durables.",
+   "term": "Hire purchase receivables"
+  },
+  {
+   "definition": "Loans/financing for the purchase of motor vehicles used primarily to carry a limited number of people, including multipurpose vehicles fitted to carry passengers, but excluding buses and minibuses.",
+   "term": "Hire purchase receivables: purchase of passenger cars"
+  },
+  {
+   "definition": "Loans/financing granted to individuals for the purchase of residential property.",
+   "term": "Housing loans/financing"
+  },
+  {
+   "definition": "Outstanding receivables from leasing facilities (lease rental). The assets leased are usually equipment and machinery.",
+   "term": "Leasing receivables"
+  },
+  {
+   "definition": "Staff loans/financing, floor stocking loans/financing, share margin loans/financing, SPI loans/financing and other loans/financing. Skim Perbankan Islam (SPI), or Islamic Banking Scheme (IBS), loans refer to all financing granted to customers by the Islamic banking operations of SPI-licensed institutions. From December 2008, SPI/IBS data cover the SPI/IBS operations of both commercial and investment banks.",
+   "term": "Other facility types"
+  },
+  {
+   "definition": "Hire purchase facilities not classified elsewhere in the sub-classes of hire purchase receivables.",
+   "term": "Other hire purchase receivables"
+  },
+  {
+   "definition": "Term loans/financing not classified elsewhere in the sub-classes of term loans/financing.",
+   "term": "Other term loans/financing"
+  },
+  {
+   "definition": "Debit balances on customers' current accounts.",
+   "term": "Overdraft facilities"
+  },
+  {
+   "definition": "Loans/financing granted to individuals for unspecified personal purposes, for a fixed period with a fixed repayment schedule.",
+   "term": "Personal loans/financing"
+  },
+  {
+   "definition": "Advances extended to customers under loan agreements that allow the customer to borrow money and make repayments at any time during the tenor of the agreement.",
+   "term": "Revolving credit"
+  },
+  {
+   "definition": "Loans/financing extended to all customers on terms that include the following: - the loans/financing have a fixed period to maturity, normally more than one year; - the loans/financing are granted for a specified purpose stipulated in the loan/financing agreement; and - the loans/financing are repayable on fixed schedules, either by instalments or as a bullet repayment.",
+   "term": "Term loans/financing"
+  },
+  {
+   "definition": "Term loans/financing with an original maturity of more than one year.",
+   "term": "Term loans/financing with maturity of more than one year"
+  },
+  {
+   "definition": "Term loans/financing with an original maturity of up to one year.",
+   "term": "Term loans/financing with maturity of up to one year"
+  },
+  {
+   "definition": "Gross loans/financing outstanding, including housing loans/financing sold to Cagamas.",
+   "term": "Total loans/financing"
+  },
+  {
+   "definition": "Trade bills, being bills of exchange (including the reporting institution's own bankers' acceptances) discounted or purchased by the reporting institution (including customers' liabilities on bankers' acceptances, own bankers' acceptance bills discounted and other trade bills discounted), together with export credit refinancing and other trade facilities.",
+   "term": "Trade bills/bill financing"
+  },
+  {
+   "definition": "Outstanding advances granted to customers against letters of trust, generally for the settlement of sight bills drawn on the customers by their suppliers.",
+   "term": "Trust receipts"
+  }
+ ],
+ "description": "Monthly statistics on loans/financing applied, approved, disbursed, repaid, outstanding and impaired in the banking system, by type of facility.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "applied": 2,
+    "approved": 2,
+    "disbursed": 2,
+    "impaired": 2,
+    "institution_level": 0,
+    "outstanding": 2,
+    "repaid": 2,
+    "type_level": 0
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/loans_type_monthly.csv",
+   "n_cols": 11,
+   "n_rows": 5292,
+   "size_bytes": 586737,
+   "url": "https://data.bnm.gov.my/dataset/loans_type_monthly.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/loans_type_monthly.parquet",
+   "n_cols": 11,
+   "n_rows": 5292,
+   "size_bytes": 219003,
+   "url": "https://data.bnm.gov.my/dataset/loans_type_monthly.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The reference month of the observation, recorded as a complete calendar date in the ISO 8601-1:2019 extended format (yyyy-mm-dd). By convention, each month is represented by its first day.",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "Type of banking institution: the banking system as a whole (`banking_system`) and its parts, commercial banks, Islamic banks and investment banks. Codes are hierarchical. Totals and subtotals are stored alongside their parts, so filter on `institution_level` to avoid double counting: `institution_level == 1` gives the parts that add up to `banking_system`.",
+   "name": "institution",
+   "title": "Institution",
+   "type": "String",
+   "values": {
+    "banking_system": "Banking System",
+    "commercial_banks": "Commercial Banks",
+    "investment_banks": "Investment Banks",
+    "islamic_banks": "Islamic Banks"
+   }
+  },
+  {
+   "description": "Depth of `institution` in its hierarchy (levels 0–1 in this dataset): 0 is a total, 1 the parts of that total, 2 the parts of those, and so on. Summing across levels double counts; the description of `institution` says which rows add up.",
+   "name": "institution_level",
+   "title": "Institution Level",
+   "type": "Integer"
+  },
+  {
+   "description": "Type of loan/financing facility. Term loans (`term_loans`) are split by type, and hire purchase further into passenger cars and others. `term_loans_of_which_up_to_1y` and `term_loans_of_which_over_1y` split term loans by maturity instead. Codes are hierarchical: a child's code is usually its parent's code plus a suffix (e.g. `term_loans` > `term_loans_hire_purchase`); children of a single total have no prefix. Codes ending in `_others` (e.g. `term_loans_hire_purchase_others`) are the remainder of their parent. Totals and subtotals are stored alongside their parts, so filter on `type_level` to avoid double counting: `type_level == 1` gives the parts that add up to `total`. Codes containing `_of_which_` (e.g. `term_loans_of_which_up_to_1y`) are memo ('of which') items: a subset of their parent shown for information. They have no level (`type_level` is empty) and are not part of any sum.",
+   "name": "type",
+   "title": "Type",
+   "type": "String",
+   "values": {
+    "credit_card": "Credit/Charge Card",
+    "foreign_currency": "Foreign Currency Loans/Financing",
+    "other_types": "Others",
+    "overdraft": "Overdraft Facilities",
+    "revolving_credit": "Revolving Credit",
+    "term_loans": "Term Loans/Financing",
+    "term_loans_block_discounting": "Block Discounting Receivables",
+    "term_loans_bridging": "Bridging Loans/Financing",
+    "term_loans_factoring": "Factoring Receivables",
+    "term_loans_hire_purchase": "Hire Purchase Receivables",
+    "term_loans_hire_purchase_others": "Others (Hire Purchase Receivables)",
+    "term_loans_hire_purchase_passenger_cars": "Purchase of Passenger Cars",
+    "term_loans_housing": "Housing Loans/Financing",
+    "term_loans_leasing": "Leasing Receivables",
+    "term_loans_of_which_over_1y": "of which the maturity was: More than One Year",
+    "term_loans_of_which_up_to_1y": "of which the maturity was: Up to One Year",
+    "term_loans_others": "Other Term Loans/Financing",
+    "term_loans_personal": "Personal Loans/Financing",
+    "total": "Total",
+    "trade_bills": "Trade Bills/Bill Financing",
+    "trust_receipts": "Trust Receipts"
+   }
+  },
+  {
+   "description": "Depth of `type` in its hierarchy (levels 0–3 in this dataset): 0 is a total, 1 the parts of that total, 2 the parts of those, and so on. Summing across levels double counts; the description of `type` says which rows add up. Memo ('of which') items have no level: the value is empty.",
+   "name": "type_level",
+   "title": "Type Level",
+   "type": "Integer"
+  },
+  {
+   "description": "Value of loan/financing applications received during the month (a flow). Empty for types for which this flow is not published. In ringgit (RM), to the sen; values are not scaled to thousands or millions.",
+   "name": "applied",
+   "precision": 2,
+   "title": "Loans Applied",
+   "type": "Float"
+  },
+  {
+   "description": "Value of loans/financing approved during the month (a flow). Empty for types for which this flow is not published. In ringgit (RM), to the sen; values are not scaled to thousands or millions.",
+   "name": "approved",
+   "precision": 2,
+   "title": "Loans Approved",
+   "type": "Float"
+  },
+  {
+   "description": "Value of loans/financing disbursed to borrowers during the month (a flow). Empty for types for which this flow is not published. In ringgit (RM), to the sen; values are not scaled to thousands or millions.",
+   "name": "disbursed",
+   "precision": 2,
+   "title": "Loans Disbursed",
+   "type": "Float"
+  },
+  {
+   "description": "Value of loans/financing repaid by borrowers during the month (a flow). Empty for types for which this flow is not published. In ringgit (RM), to the sen; values are not scaled to thousands or millions.",
+   "name": "repaid",
+   "precision": 2,
+   "title": "Loans Repaid",
+   "type": "Float"
+  },
+  {
+   "description": "Loans/financing outstanding at the end of the month (a stock, not a flow). In ringgit (RM), to the sen; values are not scaled to thousands or millions.",
+   "name": "outstanding",
+   "precision": 2,
+   "title": "Loans Outstanding",
+   "type": "Float"
+  },
+  {
+   "description": "Impaired loans/financing outstanding at the end of the month (a stock, not a flow). Empty for the maturity split (`term_loans_of_which_up_to_1y` and `term_loans_of_which_over_1y`). In ringgit (RM), to the sen; values are not scaled to thousands or millions.",
+   "name": "impaired",
+   "precision": 2,
+   "title": "Impaired Loans",
+   "type": "Float"
+  }
+ ],
+ "first_obs": "Jul 2021",
+ "frequency": "MONTHLY",
+ "last_obs": "Sep 2026",
+ "last_updated": "2026-10-30T16:00:00+08:00",
+ "methodology": "This dataset covers the banking system, consisting of commercial banks, Islamic banks and investment banks. It provides monthly statistics on loans/financing applied, approved, disbursed and repaid during the month, as well as total loans/financing outstanding and impaired at the end of the month, by type of facility. The compilation and interpretation of impaired loans/financing are aligned with the classification of exposures under Malaysian Financial Reporting Standard 9 (MFRS 9).\n\nThe statistics are compiled in accordance with the reporting requirements introduced in August 2022, which revised and expanded the coverage of loan/financing statistics to better reflect developments in the financial sector. The requirements set out more accurate data definitions and reporting methodologies, which enhance data quality, granularity and comparability to support data analysis and informed decision-making. The revised series has been extended back to July 2021 to provide a reasonable time series for the analysis of historical trends.",
+ "methodology_pending": false,
+ "next_update": "2026-11-30T16:00:00+08:00",
+ "notes": "1. Series begin in July 2021, the earliest month compiled under the reporting requirements introduced in August 2022. Most loan/financing series show a level shift against data before July 2021 owing to changes in data definitions and reporting methodology, although underlying growth trends remain largely consistent.\n2. Subtotals may not add up to the grand total due to rounding.\n3. Data in Ringgit Malaysia (RM) as reported by reporting institutions.\n4. From January 2026 issue, credit impaired loans/financing (Stage 3) includes purchased or originated credit impaired financial asset (POCI). This refers to the financial asset that was purchased or originated with evidence of credit deterioration prior to acquisition or origination, and was credit impaired upon initial recognition.\n5. Disbursements and repayments are standardised on a gross basis instead of net basis adopted by a few banks previously, contributing to a sizable level shift, so any direct comparisons of monthly or annual growth rates between data before July 2021 and data from July 2021 onwards may not provide useful inference.\n6. From July 2021, application and approval data are based on real-time applications received and approvals granted during the month, irrespective of processing time lags or applications withdrawn by customers in the same month. Data from July 2021 may therefore show higher levels than data before July 2021, although underlying growth trends remain broadly similar.\n7. All foreign currency-denominated loans/financing are classified under the category of Foreign Currency Loans/Financing, irrespective of their facility type. Accordingly, all other loan/financing categories and facility types in this dataset comprise Ringgit-denominated loans/financing only.\n8. Latest 6-month data are refreshed monthly, and 12-month data are refreshed on an annual basis in January publication (December data) in order to take into account any historical resubmission performed by reporting institutions.",
+ "partial_note": null,
+ "status": "active",
+ "title": "Monthly Loans/Financing by Type"
+}

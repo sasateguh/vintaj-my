@@ -1,0 +1,103 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Monthly Islamic Investment Accounts by Original Maturity",
+  "url": "https://data.bnm.gov.my/data-catalogue/islamic_investment_accounts_maturity_monthly",
+  "year": "2026"
+ },
+ "coverage": "Islamic banks and the Islamic Banking Scheme of commercial and investment banks",
+ "data_as_of": "2026-09-01T00:00:00+08:00",
+ "definitions": [
+  {
+   "definition": "Funds accepted under Shariah contracts in which the investment account holder assumes the investment risk and returns depend on the performance of the underlying assets.",
+   "term": "Investment account"
+  },
+  {
+   "definition": "Act governing Islamic financial institutions, in force from 30 June 2013. Requires Islamic deposits, which are principal-guaranteed, to be distinguished from investment accounts.",
+   "term": "Islamic Financial Services Act 2013 (IFSA)"
+  }
+ ],
+ "description": "Outstanding investment accounts in the Islamic banking system by original maturity. Investment accounts are grouped into maturities of up to one year and exceeding one year, with further breakdowns by maturity band.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "maturity_level": 0,
+    "value": 2
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/islamic_investment_accounts_maturity_monthly.csv",
+   "n_cols": 4,
+   "n_rows": 1620,
+   "size_bytes": 69377,
+   "url": "https://data.bnm.gov.my/dataset/islamic_investment_accounts_maturity_monthly.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/islamic_investment_accounts_maturity_monthly.parquet",
+   "n_cols": 4,
+   "n_rows": 1620,
+   "size_bytes": 18215,
+   "url": "https://data.bnm.gov.my/dataset/islamic_investment_accounts_maturity_monthly.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The reference month of the observation, recorded as a complete calendar date in the ISO 8601-1:2019 extended format (yyyy-mm-dd). By convention, each month is represented by its first day.",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "Original maturity of the investment account, i.e. the term agreed when it was placed, not the time remaining. `up_to_1y` and `over_1y` add up to `total`, and each splits into finer maturity bands. Codes are hierarchical: a child's code is usually its parent's code plus a suffix (e.g. `up_to_1y` > `up_to_1y_up_to_1m`); children of a single total have no prefix. Totals and subtotals are stored alongside their parts, so filter on `maturity_level` to avoid double counting: `maturity_level == 1` gives the parts that add up to `total`.",
+   "name": "maturity",
+   "title": "Original Maturity",
+   "type": "String",
+   "values": {
+    "over_1y": "Exceeding 1 Year",
+    "over_1y_over_3y_to_4y": "GT 3 Years to 4 Years",
+    "over_1y_over_4y_to_5y": "GT 4 Years to 5 Years",
+    "over_1y_over_5y": "GT 5 Years",
+    "over_1y_to_3y": "GT 1 Year to 3 Years",
+    "total": "Total",
+    "up_to_1y": "Up to 1 Year",
+    "up_to_1y_over_1m_to_3m": "GT 1 Month to 3 Months",
+    "up_to_1y_over_3m_to_6m": "GT 3 Months to 6 Months",
+    "up_to_1y_over_6m_to_9m": "GT 6 Months to 9 Months",
+    "up_to_1y_over_9m_to_12m": "GT 9 Months to 12 Months",
+    "up_to_1y_up_to_1m": "LE 1 Month"
+   }
+  },
+  {
+   "description": "Depth of `maturity` in its hierarchy (levels 0–2 in this dataset): 0 is a total, 1 the parts of that total, 2 the parts of those, and so on. Summing across levels double counts; the description of `maturity` says which rows add up.",
+   "name": "maturity_level",
+   "title": "Original Maturity Level",
+   "type": "Integer"
+  },
+  {
+   "description": "Outstanding investment accounts at the end of the month. In ringgit (RM), to the sen; values are not scaled to thousands or millions.",
+   "name": "value",
+   "precision": 2,
+   "title": "Value",
+   "type": "Float"
+  }
+ ],
+ "first_obs": "Jul 2015",
+ "frequency": "MONTHLY",
+ "last_obs": "Sep 2026",
+ "last_updated": "2026-10-30T16:00:00+08:00",
+ "methodology": "This dataset contains Islamic investment accounts at the end of each month from July 2015, by original maturity. Investment accounts are presented separately from Islamic deposits from 1 July 2015 under the Islamic Financial Services Act 2013 (IFSA), and were first published in May 2016. Investment accounts recognised both on and off the balance sheet are included.",
+ "methodology_pending": false,
+ "next_update": "2026-11-30T16:00:00+08:00",
+ "notes": "1. The total by original maturity is smaller than the total by type in Monthly Islamic Investment Accounts by Type and Holder.\n2. Investment deposits deemed Islamic deposits under section 288 of the IFSA remain in the deposit statistics until they mature, and are not investment accounts.\n3. In July 2022, restricted profit-sharing investment accounts (RPSIA) were reclassified off the balance sheet in the balance sheet statistics, in line with BNM's Investment Account policy document and MFRS 9. The investment account statistics include accounts recognised both on and off the balance sheet.\n4. In June 2019, data from April 2018 onwards were revised due to the acquisition of Asian Finance Bank Berhad by Malaysia Building Society Berhad to form MBSB Bank Berhad.\n5. Figures for the latest two years are subject to revision.",
+ "partial_note": null,
+ "status": "active",
+ "title": "Monthly Islamic Investment Accounts by Original Maturity"
+}

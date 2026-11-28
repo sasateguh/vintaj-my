@@ -1,0 +1,129 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Quarterly Cross-Border Positions of the Banking System",
+  "url": "https://data.bnm.gov.my/data-catalogue/cross_border_positions_quarterly",
+  "year": "2026"
+ },
+ "coverage": "Commercial banks, Islamic banks and investment banks",
+ "data_as_of": "2026-04-01T00:00:00+08:00",
+ "definitions": [
+  {
+   "definition": "Central banks, related bank offices and unrelated banks abroad.",
+   "term": "Non-resident banking sector"
+  },
+  {
+   "definition": "Non-bank financial institutions, non-financial corporations, general government, households and non-profit institutions serving households abroad.",
+   "term": "Non-resident non-bank sector"
+  },
+  {
+   "definition": "Include equity capital, retained earnings, equity securities, financial derivatives and miscellaneous.",
+   "term": "Others"
+  },
+  {
+   "definition": "Include all loans and advances (except account receivable/payable). It also covers the treatment of financial leases and repurchase agreements.",
+   "term": "Loans"
+  },
+  {
+   "definition": "Include all types of deposits in banks such as saving accounts, current accounts, fixed deposits and other time deposits.",
+   "term": "Deposits"
+  },
+  {
+   "definition": "Include bonds, debentures, commercial paper, promissory notes and other tradable non equity securities, and are usually traded in organised financial markets.",
+   "term": "Debt Securities"
+  }
+ ],
+ "description": "The banking system's cross-border assets and liabilities vis-à-vis non-residents at the end of each quarter, by non-resident counterparty sector and instrument, with Labuan treated as resident.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "assets": 2,
+    "instrument_level": 0,
+    "liabilities": 2
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/cross_border_positions_quarterly.csv",
+   "n_cols": 6,
+   "n_rows": 288,
+   "size_bytes": 16533,
+   "url": "https://data.bnm.gov.my/dataset/cross_border_positions_quarterly.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/cross_border_positions_quarterly.parquet",
+   "n_cols": 6,
+   "n_rows": 288,
+   "size_bytes": 9279,
+   "url": "https://data.bnm.gov.my/dataset/cross_border_positions_quarterly.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The reference quarter of the observation, recorded as a complete calendar date in the ISO 8601-1:2019 extended format (yyyy-mm-dd). By convention, each quarter is represented by its first day.",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "Sector of the non-resident counterparty: the non-resident banking sector (`banks`) or the non-resident non-bank sector (`non_banks`). There is no row for both sectors together; add the two for all non-residents.",
+   "name": "counterparty_sector",
+   "title": "Counterparty Sector",
+   "type": "String",
+   "values": {
+    "banks": "Non-resident banking sector",
+    "non_banks": "Non-resident non-bank sector"
+   }
+  },
+  {
+   "description": "Type of instrument. `total` is all instruments with the counterparty sector. Totals are stored alongside their parts, so filter on `instrument_level` to avoid double counting: `instrument_level == 1` gives the parts that add up to `total`.",
+   "name": "instrument",
+   "title": "Instrument",
+   "type": "String",
+   "values": {
+    "debt_securities": "Debt securities",
+    "loans_deposits": "Loans and deposits",
+    "others": "Others",
+    "total": "Total"
+   }
+  },
+  {
+   "description": "Depth of `instrument` in its hierarchy (levels 0 and 1 in this dataset): 0 is a total, while 1 represents the parts of that total. Summing across levels results in double counting; the description of instrument specifies which rows should be summed.",
+   "name": "instrument_level",
+   "title": "Instrument Level",
+   "type": "Integer"
+  },
+  {
+   "description": "The banking system's cross-border assets to the counterparty sector at the end of the quarter. In ringgit (RM); values are not scaled to thousands or millions. The value refers to a position at a certain point in time (a stock), so do not sum it across dates.",
+   "name": "assets",
+   "precision": 2,
+   "title": "Assets",
+   "type": "Float"
+  },
+  {
+   "description": "The banking system's cross-border liabilities to the counterparty sector at the end of the quarter. In ringgit (RM); values are not scaled to thousands or millions. The value refers to a position at a certain point in time (a stock), so do not sum it across dates.",
+   "name": "liabilities",
+   "precision": 2,
+   "title": "Liabilities",
+   "type": "Float"
+  }
+ ],
+ "first_obs": "3Q 2017",
+ "frequency": "QUARTERLY",
+ "last_obs": "2Q 2026",
+ "last_updated": "2026-08-28T16:00:00+08:00",
+ "methodology": "Compilation follows the International Monetary Fund (IMF)'s Balance of Payments and International Investment Position Manual, sixth edition (BPM6), and the Bank for International Settlements (BIS) reporting guidelines for the international banking statistics.\n\nPositions are reported in their original currencies, converted to ringgit at the end-quarter exchange rate.",
+ "methodology_pending": false,
+ "next_update": "2026-11-30T16:00:00+08:00",
+ "notes": "1. Figures for the latest two years are subject to revision.",
+ "partial_note": null,
+ "status": "active",
+ "title": "Quarterly Cross-Border Positions of the Banking System"
+}

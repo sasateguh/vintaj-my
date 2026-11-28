@@ -1,0 +1,101 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Monthly Government Securities Issuance and Redemption",
+  "url": "https://data.bnm.gov.my/data-catalogue/gov_securities_issuance_monthly",
+  "year": "2026"
+ },
+ "coverage": null,
+ "data_as_of": "2026-11-01T00:00:00+08:00",
+ "definitions": null,
+ "description": "Monthly issuance and redemption of ringgit government securities, and the amount outstanding at the end of each month, in total and for conventional and Islamic securities.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "issued": 0,
+    "outstanding": 0,
+    "principle_level": 0,
+    "redeemed": 0
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/gov_securities_issuance_monthly.csv",
+   "n_cols": 6,
+   "n_rows": 1138,
+   "size_bytes": 55419,
+   "url": "https://data.bnm.gov.my/dataset/gov_securities_issuance_monthly.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/gov_securities_issuance_monthly.parquet",
+   "n_cols": 6,
+   "n_rows": 1138,
+   "size_bytes": 17464,
+   "url": "https://data.bnm.gov.my/dataset/gov_securities_issuance_monthly.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The reference month of the observation, recorded as a complete calendar date in the ISO 8601-1:2019 extended format (yyyy-mm-dd). By convention, each month is represented by its first day.",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "Conventional or Islamic securities, or their total. Totals are stored alongside their parts, so filter on `principle_level` to avoid double counting: `principle_level == 1` gives the parts that add up to `total`.",
+   "name": "principle",
+   "title": "Principle",
+   "type": "String",
+   "values": {
+    "conventional": "Conventional",
+    "islamic": "Islamic",
+    "total": "Total"
+   }
+  },
+  {
+   "description": "Depth of `principle` in its hierarchy (levels 0–1 in this dataset): 0 is the total, 1 its parts. Summing across levels double counts; the description of `principle` says which rows add up.",
+   "name": "principle_level",
+   "title": "Principle Level",
+   "type": "Integer"
+  },
+  {
+   "description": "Amount of securities issued in the month. In ringgit (RM); values are not scaled to thousands or millions.",
+   "name": "issued",
+   "precision": 0,
+   "title": "Issued",
+   "type": "Float"
+  },
+  {
+   "description": "Amount of securities redeemed in the month. In ringgit (RM); values are not scaled to thousands or millions.",
+   "name": "redeemed",
+   "precision": 0,
+   "title": "Redeemed",
+   "type": "Float"
+  },
+  {
+   "description": "Amount of securities outstanding at the end of the month. In ringgit (RM); values are not scaled to thousands or millions.",
+   "name": "outstanding",
+   "precision": 0,
+   "title": "Outstanding",
+   "type": "Float"
+  }
+ ],
+ "first_obs": "Dec 1987",
+ "frequency": "MONTHLY",
+ "last_obs": "Nov 2026",
+ "last_updated": "2026-11-27T21:00:03+08:00",
+ "methodology": "This dataset holds the ringgit government securities issued and redeemed in each month from December 1987, and the amount outstanding at the end of the month, in total and split into conventional and Islamic securities; the total is the sum of the two.\n\nThe figures are published on the Bond Info Hub in RM million; they are given here in ringgit.",
+ "methodology_pending": false,
+ "next_update": "2026-11-30T22:00:00+08:00",
+ "notes": "1. Until 1992, only December is given, with the amount outstanding at the end of the year and issuance and redemption shown as zero. Every month is given from January 1993.\n2. Islamic securities are given from December 2000; until then, the total is conventional securities alone.\n3. The current month's figures are month to date and are revised each business day until the month ends.",
+ "partial_note": null,
+ "status": "active",
+ "title": "Monthly Government Securities Issuance and Redemption"
+}

@@ -1,0 +1,171 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Half-Yearly Family Takaful Certificates: Terminated",
+  "url": "https://data.bnm.gov.my/data-catalogue/family_takaful_certificates_terminated_half_yearly",
+  "year": "2026"
+ },
+ "coverage": "Direct takaful operators",
+ "data_as_of": "2026-01-01T00:00:00+08:00",
+ "definitions": [
+  {
+   "definition": "Takaful certificates which are terminated due to death, maturity, surrender, forfeiture and other causes (including expiry)",
+   "term": "Terminations"
+  },
+  {
+   "definition": "Number of certificates falling within the specified item of classification.",
+   "term": "No. of Certificates"
+  },
+  {
+   "definition": "The full contribution for single-contribution contracts, including 12-month contracts, or the annualised contribution for other contracts.",
+   "term": "Contribution"
+  },
+  {
+   "definition": "The sum participated under the takaful certificate.",
+   "term": "Sum participated"
+  },
+  {
+   "definition": "A family takaful certificate which provides cover on death and total permanent disability on a single person or joint persons.",
+   "term": "Individual"
+  },
+  {
+   "definition": "A family takaful certificate which provides cover on death and total permanent disability on a group of three or more participants under a master certificate. A group family takaful certificate will continue to be classified as group family takaful certificate even if the number of participants is less than three due to withdrawal of the person covered from the group after the certificate was issued.",
+   "term": "Group"
+  },
+  {
+   "definition": "Certificates terminated by the death of the participant. In the case of group family takaful certificates, the number of certificates would not reduce but only the number of persons covered would reduce in case of death of a person covered.",
+   "term": "Death"
+  },
+  {
+   "definition": "Certificates terminated by payment of amount due upon maturity of the contract.",
+   "term": "Maturity"
+  },
+  {
+   "definition": "Termination of a certificate by surrendering the benefits due in return for a cash consideration.",
+   "term": "Surrender"
+  },
+  {
+   "definition": "Policies which have already been forfeited that are revived by policy owners after paying premiums and other amounts due.",
+   "term": "Revivals"
+  },
+  {
+   "definition": "Forfeiture minus revivals.",
+   "term": "Forfeiture less Revivals"
+  },
+  {
+   "definition": "Other causes of certificate terminations or changes not included in the specified classifications, including expiry of the certificate.",
+   "term": "Other causes (including expiry)"
+  }
+ ],
+ "description": "Half-yearly number of terminated family takaful certificates and their contributions, by cause and by individual or group certificate.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "certificates": 0,
+    "contributions": 2,
+    "holder_level": 0,
+    "status_level": 0
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/family_takaful_certificates_terminated_half_yearly.csv",
+   "n_cols": 8,
+   "n_rows": 1050,
+   "size_bytes": 65927,
+   "url": "https://data.bnm.gov.my/dataset/family_takaful_certificates_terminated_half_yearly.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/family_takaful_certificates_terminated_half_yearly.parquet",
+   "n_cols": 8,
+   "n_rows": 1050,
+   "size_bytes": 12848,
+   "url": "https://data.bnm.gov.my/dataset/family_takaful_certificates_terminated_half_yearly.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The reference half-year of the observation, recorded as a complete calendar date in the ISO 8601-1:2019 extended format (yyyy-mm-dd). By convention, each half-year is represented by its first day.",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "Geographical scope of the figures: `malaysia` is business relating to the register of Malaysian takaful certificates as defined in the Islamic Financial Services Act 2013 (IFSA), and `global` is the total business within and outside Malaysia. For licensed foreign takaful operators, business outside Malaysia is included only where it is administered and controlled in Malaysia. Business within Malaysia forms part of global business, so the two should not be added together.",
+   "name": "business",
+   "title": "Business",
+   "type": "String",
+   "values": {
+    "global": "Global Business",
+    "malaysia": "Malaysian Business"
+   }
+  },
+  {
+   "description": "Cause of termination. `terminated` is the total of certificates terminated during the year to date, and its parts are the causes. Codes are hierarchical: a child's code is its parent's code plus a suffix (e.g. `terminated` > `terminated_death`). `terminated_others` is the remainder of its parent. Totals are stored alongside their parts, so filter on `status_level` to avoid double counting: `status_level == 1` gives the parts that add up to `terminated`.",
+   "name": "status",
+   "title": "Cause",
+   "type": "String",
+   "values": {
+    "terminated": "Terminated",
+    "terminated_death": "Death",
+    "terminated_maturity": "Maturity",
+    "terminated_others": "Others",
+    "terminated_surrender": "Surrender"
+   }
+  },
+  {
+   "description": "Depth of `status` in its hierarchy (levels 0–1 in this dataset): 0 is a total, 1 the parts of that total, 2 the parts of those, and so on. Summing across levels double counts; the description of `status` says which rows add up.",
+   "name": "status_level",
+   "title": "Cause Level",
+   "type": "Integer"
+  },
+  {
+   "description": "Whether the certificates are individual or group certificates. Codes are hierarchical. Totals and subtotals are stored alongside their parts, so filter on `holder_level` to avoid double counting: `holder_level == 1` gives the parts that add up to `total`.",
+   "name": "holder",
+   "title": "Participant",
+   "type": "String",
+   "values": {
+    "group": "Group",
+    "individual": "Individual",
+    "total": "Total"
+   }
+  },
+  {
+   "description": "Depth of `holder` in its hierarchy (levels 0–1 in this dataset): 0 is a total, 1 the parts of that total, 2 the parts of those, and so on. Summing across levels double counts; the description of `holder` says which rows add up.",
+   "name": "holder_level",
+   "title": "Participant Level",
+   "type": "Integer"
+  },
+  {
+   "description": "Number of certificates terminated, year to date (the H2 value covers the whole year). A count, in whole numbers.",
+   "name": "certificates",
+   "title": "Certificates",
+   "type": "Integer"
+  },
+  {
+   "description": "Contributions of the certificates terminated, year to date (the H2 value covers the whole year). In ringgit (RM), to the sen; values are not scaled to thousands or millions.",
+   "name": "contributions",
+   "precision": 2,
+   "title": "Contributions",
+   "type": "Float"
+  }
+ ],
+ "first_obs": "1H 2009",
+ "frequency": "HALF_YEARLY",
+ "last_obs": "1H 2026",
+ "last_updated": "2026-08-28T16:00:00+08:00",
+ "methodology": "This dataset includes terminations of family takaful certificates of direct takaful operators: number of certificates and contributions, by cause and by individual or group certificate.\n\nBNM compiles takaful statistics from statistical returns submitted by licensed takaful operators.",
+ "methodology_pending": false,
+ "next_update": "2027-02-26T16:00:00+08:00",
+ "notes": "1. Figures for the last two preceding years are subject to revision.\n2. Family takaful refers to family takaful business undertaken by composite and family takaful operators.",
+ "partial_note": null,
+ "status": "active",
+ "title": "Half-Yearly Family Takaful Certificates: Terminated"
+}

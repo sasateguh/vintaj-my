@@ -1,0 +1,122 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Quarterly Insurance Capital Adequacy Ratio",
+  "url": "https://data.bnm.gov.my/data-catalogue/insurance_car_quarterly",
+  "year": "2026"
+ },
+ "coverage": "Licensed insurers, including professional reinsurers",
+ "data_as_of": "2026-04-01T00:00:00+08:00",
+ "definitions": [
+  {
+   "definition": "Licensed insurer that underwrites life or general insurance policies and assumes risks directly from the policy owners.",
+   "term": "Direct insurer"
+  },
+  {
+   "definition": "Licensed insurer that underwrites both life and general insurance policies and assumes risks directly from the policy owners.",
+   "term": "Composite insurer"
+  },
+  {
+   "definition": "Capital Adequacy Ratio (CAR) is computed based on (TCA/TCR)*100. It measures the adequacy of capital available in the insurance and shareholders’ funds of a licensed insurer to support the Total Capital Required (TCR).",
+   "term": "Capital Adequacy Ratio"
+  },
+  {
+   "definition": "Tier 1 and Tier 2 capital, less goodwill and other intangible assets, deferred tax, assets pledged, investments in subsidiaries, and credit facilities secured by the insurer's own shares.",
+   "term": "Total capital available (TCA)"
+  },
+  {
+   "definition": "Aggregate of total capital charges for each insurance fund and, the total capital charges for all assets in its shareholders’ fund or in the case of a branch of a foreign insurer, its working fund.",
+   "term": "Total capital required (TCR)"
+  }
+ ],
+ "description": "Quarterly capital adequacy ratio of Malaysia's insurance industry and of life and general insurers, with the capital available and capital required behind it.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "capital_adequacy_ratio": 1,
+    "capital_available": 2,
+    "capital_required": 2,
+    "insurer_level": 0
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/insurance_car_quarterly.csv",
+   "n_cols": 6,
+   "n_rows": 66,
+   "size_bytes": 3767,
+   "url": "https://data.bnm.gov.my/dataset/insurance_car_quarterly.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/insurance_car_quarterly.parquet",
+   "n_cols": 6,
+   "n_rows": 66,
+   "size_bytes": 5867,
+   "url": "https://data.bnm.gov.my/dataset/insurance_car_quarterly.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The reference quarter of the observation, recorded as a complete calendar date in the ISO 8601-1:2019 extended format (yyyy-mm-dd). By convention, each quarter is represented by its first day.",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "The insurance industry (`industry`) and its breakdown by type of insurer. Codes are hierarchical. Totals and subtotals are stored alongside their parts, so filter on `insurer_level` to avoid double counting: `insurer_level == 1` gives the parts that add up to `industry`.",
+   "name": "insurer",
+   "title": "Type of Insurer",
+   "type": "String",
+   "values": {
+    "general_insurers": "General Insurers",
+    "industry": "Insurance Industry",
+    "life_insurers": "Life Insurers"
+   }
+  },
+  {
+   "description": "Depth of `insurer` in its hierarchy (levels 0–1 in this dataset): 0 is a total, 1 the parts of that total, 2 the parts of those, and so on. Summing across levels double counts; the description of `insurer` says which rows add up.",
+   "name": "insurer_level",
+   "title": "Type of Insurer Level",
+   "type": "Integer"
+  },
+  {
+   "description": "Total capital available at the end of the period. In ringgit (RM), to the sen; values are not scaled to thousands or millions.",
+   "name": "capital_available",
+   "precision": 2,
+   "title": "Capital Available",
+   "type": "Float"
+  },
+  {
+   "description": "Total capital required at the end of the period. In ringgit (RM), to the sen; values are not scaled to thousands or millions.",
+   "name": "capital_required",
+   "precision": 2,
+   "title": "Capital Required",
+   "type": "Float"
+  },
+  {
+   "description": "Capital adequacy ratio at the end of the period: capital available as a percentage of capital required. In percent, as published (12.5 means 12.5%). It is a ratio or rate, so never sum it across rows.",
+   "name": "capital_adequacy_ratio",
+   "precision": 1,
+   "title": "Capital Adequacy Ratio",
+   "type": "Float"
+  }
+ ],
+ "first_obs": "1Q 2021",
+ "frequency": "QUARTERLY",
+ "last_obs": "2Q 2026",
+ "last_updated": "2026-08-28T16:00:00+08:00",
+ "methodology": "This dataset includes total capital available, total capital required and the capital adequacy ratio for the insurance industry and by type of insurer.\n\nThe dataset is compiled using Risk-Based Capital Framework for Insurers (RBC).",
+ "methodology_pending": false,
+ "next_update": "2026-11-30T16:00:00+08:00",
+ "notes": "1. Figures for the last two preceding years are subject to revision.\n2. Capital Adequacy Ratio: Based on consolidated data including reinsurers.\n3. Total Capital Available and Total Capital Required: Data are based on All Fund since 1H 2018.\n4. Composite Insurance Companies: Data on composite insurance companies is reclassified to life insurance companies and general insurance companies since 1H 2018.",
+ "partial_note": null,
+ "status": "active",
+ "title": "Quarterly Insurance Capital Adequacy Ratio"
+}

@@ -1,0 +1,173 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Monthly Financing Funded by Islamic Investment Accounts",
+  "url": "https://data.bnm.gov.my/data-catalogue/investment_account_financing_monthly",
+  "year": "2026"
+ },
+ "coverage": "Islamic banks and the Islamic Banking Scheme of commercial and investment banks",
+ "data_as_of": "2026-09-01T00:00:00+08:00",
+ "definitions": [
+  {
+   "definition": "Shariah-compliant account in which funds are placed with an Islamic banking institution for investment. Principal and returns are not guaranteed.",
+   "term": "Investment account"
+  },
+  {
+   "definition": "Sale of an asset on deferred payment, at cost plus an agreed profit, repaid in instalments.",
+   "term": "Bai Bithaman Ajil"
+  },
+  {
+   "definition": "Sale of an asset at cost plus a disclosed profit margin, usually on deferred payment.",
+   "term": "Murabahah"
+  }
+ ],
+ "description": "Monthly financing funded through Islamic investment accounts, broken down separately by type, Shariah concept, purpose and economic sector.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "concept_level": 0,
+    "outstanding": 2,
+    "purpose_level": 0,
+    "sector_level": 0,
+    "type_level": 0
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/investment_account_financing_monthly.csv",
+   "n_cols": 10,
+   "n_rows": 4050,
+   "size_bytes": 272978,
+   "url": "https://data.bnm.gov.my/dataset/investment_account_financing_monthly.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/investment_account_financing_monthly.parquet",
+   "n_cols": 10,
+   "n_rows": 4050,
+   "size_bytes": 46651,
+   "url": "https://data.bnm.gov.my/dataset/investment_account_financing_monthly.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The reference month of the observation, recorded as a complete calendar date in the ISO 8601-1:2019 extended format (yyyy-mm-dd). By convention, each month is represented by its first day.",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "Type of financing. Only some term financing categories (syndicated, housing and other) are published, without a term financing subtotal, so they sit directly under the total. `total` on rows that break down another dimension. Codes are hierarchical. Codes ending in `_others` (e.g. `term_loans_others`) are the remainder of their parent. Totals and subtotals are stored alongside their parts, so filter on `type_level` to avoid double counting: `type_level == 1` gives the parts that add up to `total`.",
+   "name": "type",
+   "title": "Type",
+   "type": "String",
+   "values": {
+    "other_types": "Others",
+    "term_loans_housing": "Housing Loans/Financing",
+    "term_loans_others": "Other Term Loans/Financing",
+    "term_loans_syndicated": "Syndicated Term Loans/Financing",
+    "total": "Total"
+   }
+  },
+  {
+   "description": "Depth of `type` in its hierarchy (levels 0–1 in this dataset): 0 is a total, 1 the parts of that total, 2 the parts of those, and so on. Summing across levels double counts; the description of `type` says which rows add up.",
+   "name": "type_level",
+   "title": "Type Level",
+   "type": "Integer"
+  },
+  {
+   "description": "Shariah concept of the financing: Bai Bithaman Ajil, Murabahah and others. `total` on rows that break down another dimension. Codes are hierarchical. Totals and subtotals are stored alongside their parts, so filter on `concept_level` to avoid double counting: `concept_level == 1` gives the parts that add up to `total`.",
+   "name": "concept",
+   "title": "Shariah Concept",
+   "type": "String",
+   "values": {
+    "bai_bithaman_ajil": "Bai Bithaman Ajil",
+    "murabahah": "Murabahah",
+    "other_concepts": "Others",
+    "total": "Total Financing"
+   }
+  },
+  {
+   "description": "Depth of `concept` in its hierarchy (levels 0–1 in this dataset): 0 is a total, 1 the parts of that total, 2 the parts of those, and so on. Summing across levels double counts; the description of `concept` says which rows add up.",
+   "name": "concept_level",
+   "title": "Shariah Concept Level",
+   "type": "Integer"
+  },
+  {
+   "description": "Purpose of the financing. Transport vehicles and other fixed assets are published without the fixed assets subtotal used in other tables, so they sit directly under the total; passenger cars (`fixed_assets_vehicles_of_which_cars`) are a memo item under transport vehicles. `total` on rows that break down another dimension. Codes are hierarchical. Codes ending in `_others` (e.g. `fixed_assets_others`) are the remainder of their parent. Totals and subtotals are stored alongside their parts, so filter on `purpose_level` to avoid double counting: `purpose_level == 1` gives the parts that add up to `total`. Codes containing `_of_which_` (e.g. `fixed_assets_vehicles_of_which_cars`) are memo ('of which') items: a subset of their parent shown for information. They have no level (`purpose_level` is empty) and are not part of any sum.",
+   "name": "purpose",
+   "title": "Purpose",
+   "type": "String",
+   "values": {
+    "construction": "Construction",
+    "fixed_assets_others": "Others (Fixed Assets)",
+    "fixed_assets_vehicles": "Purchase of Transport Vehicles",
+    "fixed_assets_vehicles_of_which_cars": "of which: Purchase of Passenger Cars",
+    "non_residential_property": "Purchase of Non-Residential Property",
+    "other_purposes": "Other Purposes",
+    "personal_uses": "Personal Uses",
+    "residential_property": "Purchase of Residential Property",
+    "securities": "Purchase of Securities",
+    "total": "Total",
+    "working_capital": "Working Capital"
+   }
+  },
+  {
+   "description": "Depth of `purpose` in its hierarchy (levels 0–1 in this dataset): 0 is a total, 1 the parts of that total, 2 the parts of those, and so on. Summing across levels double counts; the description of `purpose` says which rows add up. Memo ('of which') items have no level: the value is empty.",
+   "name": "purpose_level",
+   "title": "Purpose Level",
+   "type": "Integer"
+  },
+  {
+   "description": "Economic sector of the customer, using the broader sector groups published in this table (for example `electricity_gas_water` and `transport_storage_communications`), which differ from the sector codes in other loan datasets. `household` is the household sector. `total` on rows that break down another dimension. Codes are hierarchical. Codes ending in `_others` (e.g. `education_health_others`) are the remainder of their parent. Totals and subtotals are stored alongside their parts, so filter on `sector_level` to avoid double counting: `sector_level == 1` gives the parts that add up to `total`.",
+   "name": "sector",
+   "title": "Sector",
+   "type": "String",
+   "values": {
+    "construction": "Construction",
+    "education_health_others": "Education, Health and Others",
+    "electricity_gas_water": "Electricity, Gas and Water",
+    "finance_insurance_business": "Finance, Insurance and Business Activities",
+    "household": "Household Sector",
+    "manufacturing": "Manufacturing (including Agro-based)",
+    "mining": "Mining and Quarrying",
+    "other_sectors": "Other Sector n.e.c.",
+    "primary_agriculture": "Primary Agriculture",
+    "real_estate": "Real Estate",
+    "total": "Total Financing",
+    "transport_storage_communications": "Transport, Storage and Communications",
+    "wholesale_retail_hotels_restaurants": "Wholesale and Retail Trade, Restaurants and Hotels"
+   }
+  },
+  {
+   "description": "Depth of `sector` in its hierarchy (levels 0–1 in this dataset): 0 is a total, 1 the parts of that total, 2 the parts of those, and so on. Summing across levels double counts; the description of `sector` says which rows add up.",
+   "name": "sector_level",
+   "title": "Sector Level",
+   "type": "Integer"
+  },
+  {
+   "description": "Financing outstanding at the end of the month. In ringgit (RM), to the sen; values are not scaled to thousands or millions.",
+   "name": "outstanding",
+   "precision": 2,
+   "title": "Financing Outstanding",
+   "type": "Float"
+  }
+ ],
+ "first_obs": "Jul 2015",
+ "frequency": "MONTHLY",
+ "last_obs": "Sep 2026",
+ "last_updated": "2026-10-30T16:00:00+08:00",
+ "methodology": "This dataset contains financing funded through Islamic investment accounts at the end of each month from July 2015, broken down separately by type, Shariah concept, purpose and economic sector. Investment accounts are presented separately from Islamic deposits from 1 July 2015 under the Islamic Financial Services Act 2013 (IFSA), and were first published in May 2016. Investment accounts recognised both on and off the balance sheet are included.",
+ "methodology_pending": false,
+ "next_update": "2026-11-30T16:00:00+08:00",
+ "notes": "1. Sectors are broad groups, which differ from the sector classification in the loans and financing datasets.\n2. In July 2022, restricted profit-sharing investment accounts (RPSIA) were reclassified off the balance sheet in the balance sheet statistics, in line with BNM's Investment Account policy document and MFRS 9. The investment account statistics include accounts recognised both on and off the balance sheet.\n3. In June 2019, data from April 2018 onwards were revised for the acquisition of Asian Finance Bank Berhad by Malaysia Building Society Berhad to form MBSB Bank Berhad.\n4. Figures for the latest two years are subject to revision.",
+ "partial_note": null,
+ "status": "active",
+ "title": "Monthly Financing Funded by Islamic Investment Accounts"
+}

@@ -1,0 +1,87 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Money Market Liquidity Position Updates",
+  "url": "https://data.bnm.gov.my/data-catalogue/liquidity_position_updates",
+  "year": "2026"
+ },
+ "coverage": null,
+ "data_as_of": "2026-11-27T00:00:00+08:00",
+ "definitions": [
+  {
+   "definition": "BNM's borrowing and lending in the money market to manage liquidity in the banking system.",
+   "term": "Money market operations"
+  }
+ ],
+ "description": "Description and remarks of each update of BNM's money market liquidity position, including the day's money market operations announced with it.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {}
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/liquidity_position_updates.csv",
+   "n_cols": 5,
+   "n_rows": 21153,
+   "size_bytes": 7099570,
+   "url": "https://data.bnm.gov.my/dataset/liquidity_position_updates.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/liquidity_position_updates.parquet",
+   "n_cols": 5,
+   "n_rows": 21153,
+   "size_bytes": 1103733,
+   "url": "https://data.bnm.gov.my/dataset/liquidity_position_updates.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The date in YYYY-MM-DD format",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "Number of the update. It is the same in Daily Money Market Liquidity Position, so `update` joins the two.",
+   "name": "update",
+   "title": "Update",
+   "type": "String"
+  },
+  {
+   "description": "Time the update was published, in HH:MM:SS format (Malaysia time).",
+   "name": "time",
+   "title": "Time",
+   "type": "String"
+  },
+  {
+   "description": "Description of the update, as published.",
+   "name": "description",
+   "title": "Description",
+   "type": "String"
+  },
+  {
+   "description": "Remarks published with the update, mostly announcing the day's money market operations; empty where none were published.",
+   "name": "remarks",
+   "title": "Remarks",
+   "type": "String"
+  }
+ ],
+ "first_obs": "20 Jun 2005",
+ "frequency": "EVENT",
+ "last_obs": "27 Nov 2026",
+ "last_updated": "2026-11-27T20:05:13+08:00",
+ "methodology": "This dataset holds every update of the money market liquidity position from 20 June 2005, one row per update, identified by its update number and the time it was published: the update's description and the remarks published with it.\n\nThe remarks announce the day's money market operations, such as conventional and Murabahah money market tenders and reverse repos, with their amounts, tenors and closing times. The figures of each update are in Daily Money Market Liquidity Position, under the same update number.",
+ "methodology_pending": false,
+ "next_update": null,
+ "notes": "1. Remarks are published with only some updates; they are empty otherwise.\n2. The description and remarks are given as published, including their line breaks.",
+ "partial_note": null,
+ "status": "active",
+ "title": "Money Market Liquidity Position Updates"
+}

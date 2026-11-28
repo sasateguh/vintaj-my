@@ -1,0 +1,172 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Monthly Loan to Fund Ratios",
+  "url": "https://data.bnm.gov.my/data-catalogue/banking_loan_fund_ratios_monthly",
+  "year": "2026"
+ },
+ "coverage": "Commercial banks, Islamic banks and investment banks",
+ "data_as_of": "2026-09-01T00:00:00+08:00",
+ "definitions": [
+  {
+   "definition": "Loans as a percentage of funds, which are deposits plus debt funding.",
+   "term": "Loan to fund ratio"
+  },
+  {
+   "definition": "Loans as a percentage of deposits, debt funding and equity.",
+   "term": "Loan to fund and equity ratio"
+  },
+  {
+   "definition": "Ringgit liquidity that banking institutions hold with BNM through money market borrowings by BNM, repurchase agreements, BNM debt securities, SRR balances and other placements.",
+   "term": "Outstanding ringgit liquidity placed with BNM"
+  },
+  {
+   "definition": "Monetary policy instrument requiring banking institutions to hold cash reserves with BNM equal to a set percentage of their eligible liabilities.",
+   "term": "Statutory Reserve Requirement (SRR)"
+  }
+ ],
+ "description": "Monthly loan to fund ratios of the banking system, with the underlying deposits, debt, equity and loans, outstanding ringgit liquidity placed with Bank Negara Malaysia by instrument.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "bnm_debt_securities": 2,
+    "bnm_money_market_borrowings": 2,
+    "bnm_others": 2,
+    "bnm_repo": 2,
+    "bnm_srr": 2,
+    "bnm_total": 2,
+    "debt": 2,
+    "deposits": 2,
+    "equity": 2,
+    "loan_to_fund_and_equity_ratio": 1,
+    "loan_to_fund_ratio": 1,
+    "loans": 2
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/banking_loan_fund_ratios_monthly.csv",
+   "n_cols": 13,
+   "n_rows": 237,
+   "size_bytes": 38096,
+   "url": "https://data.bnm.gov.my/dataset/banking_loan_fund_ratios_monthly.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/banking_loan_fund_ratios_monthly.parquet",
+   "n_cols": 13,
+   "n_rows": 237,
+   "size_bytes": 30839,
+   "url": "https://data.bnm.gov.my/dataset/banking_loan_fund_ratios_monthly.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The reference month of the observation, recorded as a complete calendar date in the ISO 8601-1:2019 extended format (yyyy-mm-dd). By convention, each month is represented by its first day.",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "Deposits of the banking system used in the loan to fund ratio, at the end of the month. In ringgit (RM), to the sen; values are not scaled to thousands or millions.",
+   "name": "deposits",
+   "precision": 2,
+   "title": "Deposits",
+   "type": "Float"
+  },
+  {
+   "description": "Debt funding of the banking system used in the loan to fund ratio, at the end of the month. In ringgit (RM), to the sen; values are not scaled to thousands or millions.",
+   "name": "debt",
+   "precision": 2,
+   "title": "Debt",
+   "type": "Float"
+  },
+  {
+   "description": "Equity of the banking system used in the loan to fund and equity ratio, at the end of the month. In ringgit (RM), to the sen; values are not scaled to thousands or millions.",
+   "name": "equity",
+   "precision": 2,
+   "title": "Equity",
+   "type": "Float"
+  },
+  {
+   "description": "Loans of the banking system used in both ratios, at the end of the month. In ringgit (RM), to the sen; values are not scaled to thousands or millions.",
+   "name": "loans",
+   "precision": 2,
+   "title": "Loans",
+   "type": "Float"
+  },
+  {
+   "description": "Loans as a percentage of deposits plus debt. In percent, as published (12.5 means 12.5%). It is a ratio or rate, so never sum it across rows.",
+   "name": "loan_to_fund_ratio",
+   "precision": 1,
+   "title": "Loan to Fund Ratio",
+   "type": "Float"
+  },
+  {
+   "description": "Loans as a percentage of deposits plus debt plus equity. In percent, as published (12.5 means 12.5%). It is a ratio or rate, so never sum it across rows.",
+   "name": "loan_to_fund_and_equity_ratio",
+   "precision": 1,
+   "title": "Loan to Fund and Equity Ratio",
+   "type": "Float"
+  },
+  {
+   "description": "Amount with Bank Negara Malaysia through money market borrowings, excluding repos, at the end of the month. In ringgit (RM), to the sen; values are not scaled to thousands or millions.",
+   "name": "bnm_money_market_borrowings",
+   "precision": 2,
+   "title": "BNM: Money Market Borrowings",
+   "type": "Float"
+  },
+  {
+   "description": "Amount with Bank Negara Malaysia through repurchase agreements, at the end of the month. In ringgit (RM), to the sen; values are not scaled to thousands or millions.",
+   "name": "bnm_repo",
+   "precision": 2,
+   "title": "BNM: Repo",
+   "type": "Float"
+  },
+  {
+   "description": "Amount with Bank Negara Malaysia through BNM debt securities, at the end of the month. In ringgit (RM), to the sen; values are not scaled to thousands or millions.",
+   "name": "bnm_debt_securities",
+   "precision": 2,
+   "title": "BNM: Debt Securities",
+   "type": "Float"
+  },
+  {
+   "description": "Amount with Bank Negara Malaysia under the Statutory Reserve Requirement (SRR), at the end of the month. In ringgit (RM), to the sen; values are not scaled to thousands or millions.",
+   "name": "bnm_srr",
+   "precision": 2,
+   "title": "BNM: Statutory Reserve Requirement",
+   "type": "Float"
+  },
+  {
+   "description": "Other amounts with Bank Negara Malaysia, at the end of the month. In ringgit (RM), to the sen; values are not scaled to thousands or millions.",
+   "name": "bnm_others",
+   "precision": 2,
+   "title": "BNM: Others",
+   "type": "Float"
+  },
+  {
+   "description": "Total amount with Bank Negara Malaysia: the sum of the five `bnm_` components, at the end of the month. In ringgit (RM), to the sen; values are not scaled to thousands or millions.",
+   "name": "bnm_total",
+   "precision": 2,
+   "title": "BNM: Total",
+   "type": "Float"
+  }
+ ],
+ "first_obs": "Jan 2007",
+ "frequency": "MONTHLY",
+ "last_obs": "Sep 2026",
+ "last_updated": "2026-10-30T16:00:00+08:00",
+ "methodology": "This dataset holds the loan to fund ratio and the loan to fund and equity ratio of the banking system at the end of each month from January 2007, with the deposits, debt, equity and loans behind them, and the outstanding ringgit liquidity that the banking system places with BNM, by instrument.",
+ "methodology_pending": false,
+ "next_update": "2026-11-30T16:00:00+08:00",
+ "notes": "1. Ratios recomputed from the amounts, which are published in RM billion, can differ slightly from the published ratios.\n2. In June 2019, data from April 2018 onwards were revised due to the acquisition of Asian Finance Bank Berhad by Malaysia Building Society Berhad to form MBSB Bank Berhad.\n3. The series for outstanding ringgit liquidity placed with BNM has been revised to reflect ringgit placements only.\n4. Funds comprise deposits and debt.\n5. Deposits exclude deposits accepted from banking institutions and Bank Negara Malaysia.\n6. Debt includes debt instruments such as subordinated debt, debt certificates and sukuk issued, commercial papers and structured notes.\n7. Equity comprises ordinary and preference shares, share premium and retained earnings.\n8. Loans exclude loans sold to Cagamas and loans extended to banking institutions. From July 2015, loans exclude financing funded by Islamic investment accounts.\n9. Figures for the latest two years are subject to revision.",
+ "partial_note": null,
+ "status": "active",
+ "title": "Monthly Loan to Fund Ratios"
+}

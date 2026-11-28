@@ -1,0 +1,82 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Monthly Job Vacancies and Creation",
+  "url": "https://data.bnm.gov.my/data-catalogue/financial_vacancies_monthly",
+  "year": "2026"
+ },
+ "coverage": "Banking institutions, development financial institutions, insurance companies and takaful operators",
+ "data_as_of": "2026-09-01T00:00:00+08:00",
+ "definitions": [
+  {
+   "definition": "Refers to jobs or positions that are available for immediate filling and for which recruitment action has been taken.",
+   "term": "Job Vacancies"
+  },
+  {
+   "definition": "Refers to positions that are newly created by an organisation during the reporting period.",
+   "term": "New Job Created"
+  }
+ ],
+ "description": "Monthly job vacancies and jobs created in Malaysia's financial services sector.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "jobs_created": 0,
+    "vacancies": 0
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/financial_vacancies_monthly.csv",
+   "n_cols": 3,
+   "n_rows": 129,
+   "size_bytes": 2608,
+   "url": "https://data.bnm.gov.my/dataset/financial_vacancies_monthly.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/financial_vacancies_monthly.parquet",
+   "n_cols": 3,
+   "n_rows": 129,
+   "size_bytes": 4253,
+   "url": "https://data.bnm.gov.my/dataset/financial_vacancies_monthly.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The reference month of the observation, recorded as a complete calendar date in the ISO 8601-1:2019 extended format (yyyy-mm-dd). By convention, each month is represented by its first day.",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "A count, in whole numbers. It is a level at a point in time (a stock), so do not sum it across dates.",
+   "name": "vacancies",
+   "title": "Job Vacancies",
+   "type": "Integer"
+  },
+  {
+   "description": "A count, in whole numbers.",
+   "name": "jobs_created",
+   "title": "Jobs Created",
+   "type": "Integer"
+  }
+ ],
+ "first_obs": "Jan 2016",
+ "frequency": "MONTHLY",
+ "last_obs": "Sep 2026",
+ "last_updated": "2026-10-30T16:00:00+08:00",
+ "methodology": "BNM compiles labour market indicators for the financial services sector from statistical returns submitted through STATsmart, BNM's statistical reporting platform. Job vacancies and jobs created refer to the number of positions.\n\nThis dataset holds monthly figures for job vacancies and new jobs created from January 2016. Statistics on employment, new hire and recalls, and separations are available in the Monthly Employment, Hiring, and Separation dataset.",
+ "methodology_pending": false,
+ "next_update": "2027-01-29T16:00:00+08:00",
+ "notes": "1. Figures for the latest two years are subject to revision.",
+ "partial_note": null,
+ "status": "active",
+ "title": "Monthly Job Vacancies and Creation"
+}

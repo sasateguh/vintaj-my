@@ -1,0 +1,91 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Annual Treasury Bill and Bank Negara Bill Rates",
+  "url": "https://data.bnm.gov.my/data-catalogue/tbill_bnb_rates_annual",
+  "year": "2026"
+ },
+ "coverage": null,
+ "data_as_of": "2025-01-01T00:00:00+08:00",
+ "definitions": null,
+ "description": "Annual rates on Malaysian Treasury bills and Bank Negara bills, by tenure.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "value": 3
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/tbill_bnb_rates_annual.csv",
+   "n_cols": 4,
+   "n_rows": 196,
+   "size_bytes": 7097,
+   "url": "https://data.bnm.gov.my/dataset/tbill_bnb_rates_annual.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/tbill_bnb_rates_annual.parquet",
+   "n_cols": 4,
+   "n_rows": 196,
+   "size_bytes": 4547,
+   "url": "https://data.bnm.gov.my/dataset/tbill_bnb_rates_annual.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The reference year of the observation, recorded as a complete calendar date in the ISO 8601-1:2019 extended format (yyyy-mm-dd). By convention, each year is represented by its first day.",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "Malaysian Treasury bills or Bank Negara bills.",
+   "name": "instrument",
+   "title": "Instrument",
+   "type": "String",
+   "values": {
+    "bank_negara_bills": "Bank Negara Bills / Bank Negara Monetary Note",
+    "treasury_bills": "Malaysian Treasury Bills"
+   }
+  },
+  {
+   "description": "Original tenure of the bill.",
+   "name": "tenure",
+   "title": "Tenure",
+   "type": "String",
+   "values": {
+    "12m": "12 Months",
+    "1m": "1 Month",
+    "2m": "2 Months",
+    "3m": "3 Months",
+    "6m": "6 Months",
+    "9m": "9 Months"
+   }
+  },
+  {
+   "description": "Rate for the instrument and tenure, as published. In percent per annum, as published. It is a ratio or rate, so never sum it across rows.",
+   "name": "value",
+   "precision": 3,
+   "title": "Rate",
+   "type": "Float"
+  }
+ ],
+ "first_obs": "1980",
+ "frequency": "YEARLY",
+ "last_obs": "2025",
+ "last_updated": "2026-01-30T16:00:00+08:00",
+ "methodology": null,
+ "methodology_pending": true,
+ "next_update": "2027-01-29T16:00:00+08:00",
+ "notes": null,
+ "partial_note": null,
+ "status": "active",
+ "title": "Annual Treasury Bill and Bank Negara Bill Rates"
+}

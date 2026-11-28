@@ -1,0 +1,90 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Annual BNM Statement of Assets, 1975–1995",
+  "url": "https://data.bnm.gov.my/data-catalogue/bnm_balance_sheet_assets_history_annual",
+  "year": "1996"
+ },
+ "coverage": null,
+ "data_as_of": "1995-12-31T00:00:00+08:00",
+ "definitions": null,
+ "description": "Annual statement of the assets of Bank Negara Malaysia, by item, at the end of each year from 1975 to 1995.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "item_level": 0,
+    "value": 2
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/bnm_balance_sheet_assets_history_annual.csv",
+   "n_cols": 4,
+   "n_rows": 168,
+   "size_bytes": 7592,
+   "url": "https://data.bnm.gov.my/dataset/bnm_balance_sheet_assets_history_annual.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/bnm_balance_sheet_assets_history_annual.parquet",
+   "n_cols": 4,
+   "n_rows": 168,
+   "size_bytes": 4264,
+   "url": "https://data.bnm.gov.my/dataset/bnm_balance_sheet_assets_history_annual.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The date in YYYY-MM-DD format: 31 December of each year, BNM's financial year-end (e.g. 1995-12-31 for 1995)",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "Balance sheet item. `assets` (total assets) is the total at level 0, with its items at level 1. No items are stored as negatives. Codes are hierarchical: a child's code is its parent's code plus a suffix (e.g. `assets` > `assets_gold_fx`). `assets_others` is the remainder of `assets`. The total is stored alongside its parts, so filter on `item_level` to avoid double counting: `item_level == 1` gives the parts that add up to `assets`.",
+   "name": "item",
+   "title": "Item",
+   "type": "String",
+   "values": {
+    "assets": "Total Assets",
+    "assets_deposits_financial_institutions": "Deposits with Financial Institutions",
+    "assets_gold_fx": "Gold and Foreign Exchange",
+    "assets_imf_reserve_tranche": "IMF Reserve Tranche Position",
+    "assets_loans_advances": "Loans and Advances",
+    "assets_malaysian_government_papers": "Malaysian Government Papers",
+    "assets_others": "Other Assets",
+    "assets_sdr_holdings": "Holdings of Special Drawing Rights"
+   }
+  },
+  {
+   "description": "Depth of `item` in its hierarchy (levels 0–1 in this dataset): 0 is the total, 1 its parts. Summing across levels double counts.",
+   "name": "item_level",
+   "title": "Item Level",
+   "type": "Integer"
+  },
+  {
+   "description": "Outstanding amount at the end of the year. In ringgit (RM), to the sen; values are not scaled to thousands or millions.",
+   "name": "value",
+   "precision": 2,
+   "title": "Value",
+   "type": "Float"
+  }
+ ],
+ "first_obs": "1975",
+ "frequency": "YEARLY",
+ "last_obs": "1995",
+ "last_updated": "1996-01-31T16:00:00+08:00",
+ "methodology": null,
+ "methodology_pending": true,
+ "next_update": null,
+ "notes": null,
+ "partial_note": null,
+ "status": "active",
+ "title": "Annual BNM Statement of Assets, 1975–1995"
+}

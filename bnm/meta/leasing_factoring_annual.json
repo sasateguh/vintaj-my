@@ -1,0 +1,148 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Annual Assets and Liabilities of Leasing and Factoring Companies",
+  "url": "https://data.bnm.gov.my/data-catalogue/leasing_factoring_annual",
+  "year": "2026"
+ },
+ "coverage": "Selected leasing and factoring companies",
+ "data_as_of": "2025-01-01T00:00:00+08:00",
+ "definitions": [
+  {
+   "definition": "Notes and coins held including proof coins stated at face value, including funds maintained with financial institutions.",
+   "term": "Cash and bank balances"
+  },
+  {
+   "definition": "Assets held for investment purposes, including equity and debt securities as well as investment properties.",
+   "term": "Investments"
+  },
+  {
+   "definition": "Amount due from debtors arising from leasing activities, measured net of provisions for impairment.",
+   "term": "Leasing receivables"
+  },
+  {
+   "definition": "Amount due from debtors arising from factoring activities, measured net of provisions for impairment.",
+   "term": "Factoring receivables"
+  },
+  {
+   "definition": "Amount due from debtors arising from the operations of the business, other than leasing and factoring activities, measured net of provisions for impairment.",
+   "term": "Other receivables"
+  },
+  {
+   "definition": "Assets not classified elsewhere, including amounts due from holding companies, loan debtors, other debtors, assets on lease as well as other domestic and other foreign assets.",
+   "term": "Other assets"
+  },
+  {
+   "definition": "Total components of equity, comprising capital, reserves, retained earnings and other equity interests, including profit or loss.",
+   "term": "Capital, reserves and retained earnings"
+  },
+  {
+   "definition": "Funds obtained from financial institutions under contractual borrowing arrangements and repayable in accordance with agreed terms and conditions.",
+   "term": "Borrowings from financial institutions"
+  },
+  {
+   "definition": "Funds obtained from related companies within the same corporate group under borrowing arrangements and repayable in accordance with agreed terms and conditions.",
+   "term": "Inter-company borrowings"
+  },
+  {
+   "definition": "Liabilities not classified elsewhere, including creditors under block discounting arrangements, provisions, payables as well as other domestic and foreign liabilities.",
+   "term": "Other liabilities"
+  },
+  {
+   "definition": "Total amount of assets, which is equal to the total amount of equity and liabilities.",
+   "term": "Total assets/liabilities"
+  }
+ ],
+ "description": "Annual assets and liabilities of leasing and factoring companies, by balance sheet item.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "item_level": 0,
+    "value": 2
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/leasing_factoring_annual.csv",
+   "n_cols": 5,
+   "n_rows": 506,
+   "size_bytes": 29234,
+   "url": "https://data.bnm.gov.my/dataset/leasing_factoring_annual.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/leasing_factoring_annual.parquet",
+   "n_cols": 5,
+   "n_rows": 506,
+   "size_bytes": 7492,
+   "url": "https://data.bnm.gov.my/dataset/leasing_factoring_annual.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The reference year of the observation, recorded as a complete calendar date in the ISO 8601-1:2019 extended format (yyyy-mm-dd). By convention, each year is represented by its first day.",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "Type of company: leasing or factoring. There is no total across the two.",
+   "name": "company",
+   "title": "Type of Company",
+   "type": "String",
+   "values": {
+    "factoring": "Factoring Companies",
+    "leasing": "Leasing Companies"
+   }
+  },
+  {
+   "description": "Balance sheet item. `assets` (total assets) and `liabilities` (total liabilities, including capital, reserves and retained earnings) hold the same published value and are the totals of the two sides; do not add them together. No item is stored as a negative by convention; the two negative values are as published. Codes are hierarchical: a child's code is usually its parent's code plus a suffix (e.g. `assets` > `assets_cash_bank_balances`); children of a single total have no prefix. Codes ending in `_others` (e.g. `assets_receivables_others`) are the remainder of their parent. Totals and subtotals are stored alongside their parts, so filter on `item_level` to avoid double counting: `item_level == 1` gives the parts that add up to their level-0 totals.",
+   "name": "item",
+   "title": "Balance Sheet Item",
+   "type": "String",
+   "values": {
+    "assets": "Total Assets",
+    "assets_cash_bank_balances": "Cash and Bank Balances",
+    "assets_investments": "Investments",
+    "assets_others": "Other Assets",
+    "assets_receivables_leasing_factoring": "Receivables: Leasing/Factoring",
+    "assets_receivables_others": "Receivables: Others",
+    "liabilities": "Total Liabilities",
+    "liabilities_borrowings_from_fi": "Borrowings from Financial Institutions",
+    "liabilities_capital_reserves_retained_earnings": "Capital, Reserves and Retained Earnings",
+    "liabilities_inter_company_borrowings": "Inter-company Borrowings",
+    "liabilities_others": "Other Liabilities"
+   }
+  },
+  {
+   "description": "Depth of `item` in its hierarchy (levels 0–1 in this dataset): 0 is a total, 1 the parts of that total, 2 the parts of those, and so on. Summing across levels double counts; the description of `item` says which rows add up.",
+   "name": "item_level",
+   "title": "Balance Sheet Item Level",
+   "type": "Integer"
+  },
+  {
+   "description": "Outstanding amount at the end of the year. In ringgit (RM), to the sen; values are not scaled to thousands or millions.",
+   "name": "value",
+   "precision": 2,
+   "title": "Value",
+   "type": "Float"
+  }
+ ],
+ "first_obs": "2003",
+ "frequency": "YEARLY",
+ "last_obs": "2025",
+ "last_updated": "2026-03-31T16:00:00+08:00",
+ "methodology": null,
+ "methodology_pending": false,
+ "next_update": "2027-03-31T16:00:00+08:00",
+ "notes": "1. From year 2013 onwards, retained earnings were reclassified under capital, reserves and retained earnings.\n2. From year 2020 onwards, the survey sampling selection has been revised. Data may fluctuate from year to year based on the response rate of the survey.\n3. Figures for the latest two years are subject to revision.",
+ "partial_note": null,
+ "status": "active",
+ "title": "Annual Assets and Liabilities of Leasing and Factoring Companies"
+}

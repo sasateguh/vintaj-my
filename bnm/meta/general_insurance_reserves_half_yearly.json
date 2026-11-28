@@ -1,0 +1,116 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Half-Yearly General Insurance Technical Reserves",
+  "url": "https://data.bnm.gov.my/data-catalogue/general_insurance_reserves_half_yearly",
+  "year": "2026"
+ },
+ "coverage": "Insurers carrying on general insurance business",
+ "data_as_of": "2025-07-01T00:00:00+08:00",
+ "definitions": [
+  {
+   "definition": "Amount of liabilities i.e. obligations to pay valid claims for future insured event under existing, determined in the manner as stipulated in the Risk-Based Capital Framework (RBC Framework).",
+   "term": "Premium liabilities"
+  },
+  {
+   "definition": "Amount of liabilities i.e. obligations to pay a valid claim for an insured event that have already occurred including claims incurred but not reported, determined in the manner as stipulated in the RBC framework.",
+   "term": "Claims liabilities"
+  },
+  {
+   "definition": "Includes premium liabilities and claims liabilities.",
+   "term": "Technical reserves"
+  }
+ ],
+ "description": "Half-yearly technical reserves of general insurers in Malaysia, split into premium and claims liabilities, at end of period.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "percent_of_net_premiums": 1,
+    "reserve_level": 0,
+    "value": 2
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/general_insurance_reserves_half_yearly.csv",
+   "n_cols": 6,
+   "n_rows": 204,
+   "size_bytes": 11747,
+   "url": "https://data.bnm.gov.my/dataset/general_insurance_reserves_half_yearly.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/general_insurance_reserves_half_yearly.parquet",
+   "n_cols": 6,
+   "n_rows": 204,
+   "size_bytes": 7029,
+   "url": "https://data.bnm.gov.my/dataset/general_insurance_reserves_half_yearly.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The reference half-year of the observation, recorded as a complete calendar date in the ISO 8601-1:2019 extended format (yyyy-mm-dd). By convention, each half-year is represented by its first day.",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "Geographical scope of the figures: `malaysia` is business relating to the register of Malaysian policies as defined in the Financial Services Act 2013 (FSA), and `global` is the total business within and outside Malaysia. For licensed foreign insurers, business outside Malaysia is included only where it is administered and controlled in Malaysia. Business within Malaysia forms part of global business, so the two should not be added together.",
+   "name": "business",
+   "title": "Business",
+   "type": "String",
+   "values": {
+    "global": "Global Business",
+    "malaysia": "Business within Malaysia"
+   }
+  },
+  {
+   "description": "Type of reserve: `technical_reserves` is the total, made up of `premium_liabilities` and `claims_liabilities`. Codes are hierarchical. Totals and subtotals are stored alongside their parts, so filter on `reserve_level` to avoid double counting: `reserve_level == 1` gives the parts that add up to `technical_reserves`.",
+   "name": "reserve",
+   "title": "Reserve",
+   "type": "String",
+   "values": {
+    "claims_liabilities": "Claims Liabilities",
+    "premium_liabilities": "Premium Liabilities",
+    "technical_reserves": "Technical Reserves"
+   }
+  },
+  {
+   "description": "Depth of `reserve` in its hierarchy (levels 0–1 in this dataset): 0 is a total, 1 the parts of that total, 2 the parts of those, and so on. Summing across levels double counts; the description of `reserve` says which rows add up.",
+   "name": "reserve_level",
+   "title": "Reserve Level",
+   "type": "Integer"
+  },
+  {
+   "description": "Reserves outstanding at the end of the period. In ringgit (RM), to the sen; values are not scaled to thousands or millions.",
+   "name": "value",
+   "precision": 2,
+   "title": "Value",
+   "type": "Float"
+  },
+  {
+   "description": "Reserves as a percentage of year-to-date net premiums; H1 values are roughly double H2 values because the premiums cover only six months. In percent, as published (12.5 means 12.5%). It is a ratio or rate, so never sum it across rows.",
+   "name": "percent_of_net_premiums",
+   "precision": 1,
+   "title": "Percent of Net Premiums",
+   "type": "Float"
+  }
+ ],
+ "first_obs": "1H 2009",
+ "frequency": "HALF_YEARLY",
+ "last_obs": "2H 2025",
+ "last_updated": "2026-02-27T16:00:00+08:00",
+ "methodology": "This dataset holds the technical reserves of general insurance funds, split into premium liabilities and claims liabilities, with each as a percentage of net premiums, for business within Malaysia and for global business. Reserves are at the end of each half-year.\n\nInsurance statistics are compiled from statistical returns submitted by licensed insurers. The data are compiled and valued in line with the approved accounting standards issued by the Malaysian Accounting Standards Board (MASB) and other standards specified by BNM.",
+ "methodology_pending": false,
+ "next_update": "2027-03-31T16:00:00+08:00",
+ "notes": "1. From September 2026, publication of these statistics is deferred to as early as March 2027, following the adoption of Malaysian Financial Reporting Standard 17 (MFRS 17) Insurance Contracts by insurers and takaful operators from January 2026, in line with requirements issued by the Malaysian Accounting Standards Board (MASB). The deferral allows time to ensure the consistency and stability of the statistics compiled under MFRS 17. Statistics compiled under MFRS 17 are not directly comparable with those compiled under MFRS 4, because of significant changes in measurement and presentation requirements under the new standard.\n2. General insurance refers to general insurance business undertaken by composite and general insurers.\n3. Figures for the last two preceding years are subject to revision.",
+ "partial_note": null,
+ "status": "active",
+ "title": "Half-Yearly General Insurance Technical Reserves"
+}

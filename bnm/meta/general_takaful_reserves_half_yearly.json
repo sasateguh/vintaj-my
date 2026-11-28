@@ -1,0 +1,116 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Half-Yearly General Takaful Technical Reserves",
+  "url": "https://data.bnm.gov.my/data-catalogue/general_takaful_reserves_half_yearly",
+  "year": "2026"
+ },
+ "coverage": "Takaful and retakaful operators",
+ "data_as_of": "2025-07-01T00:00:00+08:00",
+ "definitions": [
+  {
+   "definition": "Minimum statutory amount required to be set aside at the end of a reporting period out of net contributions that relate to the unexpired period of the certificates at the end of that reporting period for contracts of takaful entered into on or before the end of that reporting period.",
+   "term": "Unearned contribution reserves"
+  },
+  {
+   "definition": "Total reserves for outstanding claims including provision for IBNR claims, at the beginning of the reporting period.",
+   "term": "Provision for outstanding claims"
+  },
+  {
+   "definition": "Includes unearned contribution reserves and provision for outstanding claims.",
+   "term": "Technical reserves"
+  }
+ ],
+ "description": "Half-yearly technical reserves of general takaful funds in Malaysia, split into unearned contribution reserves and outstanding claims provisions, at end of period.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "percent_of_net_contributions": 1,
+    "reserve_level": 0,
+    "value": 2
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/general_takaful_reserves_half_yearly.csv",
+   "n_cols": 6,
+   "n_rows": 204,
+   "size_bytes": 13043,
+   "url": "https://data.bnm.gov.my/dataset/general_takaful_reserves_half_yearly.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/general_takaful_reserves_half_yearly.parquet",
+   "n_cols": 6,
+   "n_rows": 204,
+   "size_bytes": 6090,
+   "url": "https://data.bnm.gov.my/dataset/general_takaful_reserves_half_yearly.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The reference half-year of the observation, recorded as a complete calendar date in the ISO 8601-1:2019 extended format (yyyy-mm-dd). By convention, each half-year is represented by its first day.",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "Geographical scope of the figures: `malaysia` is business relating to the register of Malaysian takaful certificates as defined in the Islamic Financial Services Act 2013 (IFSA), and `global` is the total business within and outside Malaysia. For licensed foreign takaful operators, business outside Malaysia is included only where it is administered and controlled in Malaysia. Business within Malaysia forms part of global business, so the two should not be added together.",
+   "name": "business",
+   "title": "Business",
+   "type": "String",
+   "values": {
+    "global": "Global Business",
+    "malaysia": "Business within Malaysia"
+   }
+  },
+  {
+   "description": "Type of reserve: `technical_reserves` is the total, made up of `unearned_contribution_reserves` and `outstanding_claims_provision`. Codes are hierarchical. Totals and subtotals are stored alongside their parts, so filter on `reserve_level` to avoid double counting: `reserve_level == 1` gives the parts that add up to `technical_reserves`.",
+   "name": "reserve",
+   "title": "Reserve",
+   "type": "String",
+   "values": {
+    "outstanding_claims_provision": "Provision for Outstanding Claims",
+    "technical_reserves": "Technical Reserves",
+    "unearned_contribution_reserves": "Unearned Contributions Reserves"
+   }
+  },
+  {
+   "description": "Depth of `reserve` in its hierarchy (levels 0–1 in this dataset): 0 is a total, 1 the parts of that total, 2 the parts of those, and so on. Summing across levels double counts; the description of `reserve` says which rows add up.",
+   "name": "reserve_level",
+   "title": "Reserve Level",
+   "type": "Integer"
+  },
+  {
+   "description": "Reserves outstanding at the end of the period. In ringgit (RM), to the sen; values are not scaled to thousands or millions.",
+   "name": "value",
+   "precision": 2,
+   "title": "Value",
+   "type": "Float"
+  },
+  {
+   "description": "Reserves as a percentage of year-to-date net contributions; H1 values are roughly double H2 values because the contributions cover only six months. In percent, as published (12.5 means 12.5%). It is a ratio or rate, so never sum it across rows.",
+   "name": "percent_of_net_contributions",
+   "precision": 1,
+   "title": "Percent of Net Contributions",
+   "type": "Float"
+  }
+ ],
+ "first_obs": "1H 2009",
+ "frequency": "HALF_YEARLY",
+ "last_obs": "2H 2025",
+ "last_updated": "2026-02-27T16:00:00+08:00",
+ "methodology": "This dataset holds the technical reserves of the general takaful funds, made up of unearned contribution reserves and the provision for outstanding claims, for business within Malaysia and for global business.\n\nTakaful statistics are compiled from statistical returns submitted by licensed takaful operators. The data are compiled and valued in line with the approved accounting standards issued by the Malaysian Accounting Standards Board (MASB) and other standards specified by BNM.",
+ "methodology_pending": false,
+ "next_update": "2027-03-31T16:00:00+08:00",
+ "notes": "1. From September 2026, publication of these statistics is deferred to as early as March 2027, following the adoption of Malaysian Financial Reporting Standard 17 (MFRS 17) Insurance Contracts by insurers and takaful operators from January 2026, in line with requirements issued by the Malaysian Accounting Standards Board (MASB). The deferral allows time to ensure the consistency and stability of the statistics compiled under MFRS 17. Statistics compiled under MFRS 17 are not directly comparable with those compiled under MFRS 4, because of significant changes in measurement and presentation requirements under the new standard.\n2. General takaful refers to general takaful business undertaken by composite and general takaful operators.\n3. Figures for the last two preceding years are subject to revision.",
+ "partial_note": null,
+ "status": "active",
+ "title": "Half-Yearly General Takaful Technical Reserves"
+}

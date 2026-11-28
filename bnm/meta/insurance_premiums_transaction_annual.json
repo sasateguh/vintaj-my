@@ -1,0 +1,131 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Annual Total Insurance Premiums Transaction of Insurance Brokers",
+  "url": "https://data.bnm.gov.my/data-catalogue/insurance_premiums_transaction_annual",
+  "year": "2026"
+ },
+ "coverage": "Approved insurance brokers",
+ "data_as_of": "2025-01-01T00:00:00+08:00",
+ "definitions": [
+  {
+   "definition": "Premiums relating to direct insurance business placed or arranged by the insurance broker with insurers on behalf of clients.",
+   "term": "Direct Premiums"
+  },
+  {
+   "definition": "Premiums relating to reinsurance business placed or arranged by the insurance broker with reinsurers on behalf of ceding companies.",
+   "term": "Reinsurance Premiums"
+  },
+  {
+   "definition": "Class of business comprises Aviation, Cargo, Marine Hull and Onshore & Offshore Oil-related insurance business.",
+   "term": "Marine, Aviation and Transit"
+  },
+  {
+   "definition": "All business underwritten in the Fire Insurance Department including Industrial All Risks, Fire and Allied Perils Material Damage and Loss of Profits, Houseowners/Householders Insurances.",
+   "term": "Fire"
+  },
+  {
+   "definition": "Class of business comprises Motor \"Act\" and Motor \"Others\"; Motor \"Act\" Motor claims in respect of property damage made by policy owners against their own insurers Motor \"Others\" Motor claims made by third parties in respect of property damage.",
+   "term": "Motor"
+  },
+  {
+   "definition": "Includes all classes other than MAT, fire and motor.",
+   "term": "Miscellaneous"
+  }
+ ],
+ "description": "Annual insurance premiums transacted through insurance brokers in Malaysia, by direct and reinsurance business and by class.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "class_level": 0,
+    "premium_type_level": 0,
+    "value": 2
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/insurance_premiums_transaction_annual.csv",
+   "n_cols": 6,
+   "n_rows": 234,
+   "size_bytes": 10382,
+   "url": "https://data.bnm.gov.my/dataset/insurance_premiums_transaction_annual.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/insurance_premiums_transaction_annual.parquet",
+   "n_cols": 6,
+   "n_rows": 234,
+   "size_bytes": 5946,
+   "url": "https://data.bnm.gov.my/dataset/insurance_premiums_transaction_annual.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The reference year of the observation, recorded as a complete calendar date in the ISO 8601-1:2019 extended format (yyyy-mm-dd). By convention, each year is represented by its first day.",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "Whether premiums are on direct business (`direct`) or reinsurance business (`reinsurance`); `combined` is the sum of the two. Codes are hierarchical. Totals and subtotals are stored alongside their parts, so filter on `premium_type_level` to avoid double counting: `premium_type_level == 1` gives the parts that add up to `combined`.",
+   "name": "premium_type",
+   "title": "Premium Type",
+   "type": "String",
+   "values": {
+    "combined": "Combined",
+    "direct": "Direct Premiums",
+    "reinsurance": "Reinsurance Premiums"
+   }
+  },
+  {
+   "description": "Depth of `premium_type` in its hierarchy (levels 0–1 in this dataset): 0 is a total, 1 the parts of that total, 2 the parts of those, and so on. Summing across levels double counts; the description of `premium_type` says which rows add up.",
+   "name": "premium_type_level",
+   "title": "Premium Type Level",
+   "type": "Integer"
+  },
+  {
+   "description": "Class of insurance: four general insurance classes (marine, aviation and transit; fire; motor; miscellaneous) and `life`; `total` covers all of them. Codes are hierarchical. Totals and subtotals are stored alongside their parts, so filter on `class_level` to avoid double counting: `class_level == 1` gives the parts that add up to `total`.",
+   "name": "class",
+   "title": "Class of Business",
+   "type": "String",
+   "values": {
+    "fire": "General: Fire",
+    "life": "Life",
+    "marine_aviation_transit": "General: Marine, Aviation and Transit",
+    "miscellaneous": "General: Miscellaneous (all classes other than marine, aviation and transit, fire and motor)",
+    "motor": "General: Motor",
+    "total": "Total"
+   }
+  },
+  {
+   "description": "Depth of `class` in its hierarchy (levels 0–1 in this dataset): 0 is a total, 1 the parts of that total, 2 the parts of those, and so on. Summing across levels double counts; the description of `class` says which rows add up.",
+   "name": "class_level",
+   "title": "Class of Business Level",
+   "type": "Integer"
+  },
+  {
+   "description": "Premiums transacted in the calendar year. In ringgit (RM), to the sen; values are not scaled to thousands or millions.",
+   "name": "value",
+   "precision": 2,
+   "title": "Premiums Transacted",
+   "type": "Float"
+  }
+ ],
+ "first_obs": "2013",
+ "frequency": "YEARLY",
+ "last_obs": "2025",
+ "last_updated": "2026-02-27T16:00:00+08:00",
+ "methodology": "This dataset contains the premiums transacted through insurance brokers in each calendar year, on direct business and on reinsurance business, by class. Statistics on insurance broking are compiled from returns submitted by insurance brokers approved by BNM under the Financial Services Act 2013 (FSA).",
+ "methodology_pending": false,
+ "next_update": "2027-02-26T16:00:00+08:00",
+ "notes": "1. Figures may not add up because of rounding.\n2. Figures for the last two preceding years are subject to revision.",
+ "partial_note": null,
+ "status": "active",
+ "title": "Annual Total Insurance Premiums Transaction of Insurance Brokers"
+}

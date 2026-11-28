@@ -1,0 +1,84 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Monthly USDMYR Reference Rate (1530)",
+  "url": "https://data.bnm.gov.my/data-catalogue/usd_reference_rate_monthly",
+  "year": "2026"
+ },
+ "coverage": null,
+ "data_as_of": "2026-10-01T00:00:00+08:00",
+ "definitions": [
+  {
+   "definition": "A currency traded and settled only onshore. Offshore trading of the ringgit is not permitted under Malaysia's foreign exchange policy.",
+   "term": "Non-internationalised currency"
+  },
+  {
+   "definition": "Offshore forward contract on the ringgit, cash-settled in another currency, usually the US dollar. Licensed onshore banks may not facilitate ringgit NDF transactions.",
+   "term": "Non-deliverable forward (NDF)"
+  }
+ ],
+ "description": "Monthly average and end-of-period Kuala Lumpur USDMYR reference rate at 1530, the volume-weighted average of interbank USDMYR spot rates.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "average": 4,
+    "end_of_period": 4
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/usd_reference_rate_monthly.csv",
+   "n_cols": 3,
+   "n_rows": 125,
+   "size_bytes": 3130,
+   "url": "https://data.bnm.gov.my/dataset/usd_reference_rate_monthly.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/usd_reference_rate_monthly.parquet",
+   "n_cols": 3,
+   "n_rows": 125,
+   "size_bytes": 5141,
+   "url": "https://data.bnm.gov.my/dataset/usd_reference_rate_monthly.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The reference month of the observation, recorded as a complete calendar date in the ISO 8601-1:2019 extended format (yyyy-mm-dd). By convention, each month is represented by its first day.",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "The mean of the month's daily reference rates. In ringgit per US dollar; higher values indicate a weaker ringgit. It is a ratio or rate, so never sum it across rows.",
+   "name": "average",
+   "precision": 4,
+   "title": "Average",
+   "type": "Float"
+  },
+  {
+   "description": "The last recorded reference rate of the month. In ringgit per US dollar; higher values indicate a weaker ringgit. It is a ratio or rate, so never sum it across rows.",
+   "name": "end_of_period",
+   "precision": 4,
+   "title": "End of Period",
+   "type": "Float"
+  }
+ ],
+ "first_obs": "Jun 2016",
+ "frequency": "MONTHLY",
+ "last_obs": "Oct 2026",
+ "last_updated": "2026-11-26T14:44:16+08:00",
+ "methodology": "These monthly rates are derived from the daily USDMYR reference rates. For each month, the average is the mean of the month's daily rates, and the end-of-period rate is the month's last recorded rate.\n\nThe Kuala Lumpur USDMYR reference rate is the volume-weighted average of the interbank USDMYR spot rates transacted by domestic financial institutions, published daily at 1530. It is in ringgit per US dollar.\n\nThe ringgit is non-internationalised: it is traded and settled only in Malaysia, under the regulation of BNM, and offshore trading is not permitted. Offshore instruments such as non-deliverable forwards (NDFs) are indicative and settled in foreign currencies, so BNM has full oversight over trading of the ringgit.\n\nThis monthly dataset is provided for analytical purposes.",
+ "methodology_pending": false,
+ "next_update": "2026-12-01T12:00:00+08:00",
+ "notes": "1. Rates are available from June 2016.\n2. Daily rates are not available for some periods, so the series has gaps.\n3. Only complete months are included.",
+ "partial_note": null,
+ "status": "active",
+ "title": "Monthly USDMYR Reference Rate (1530)"
+}

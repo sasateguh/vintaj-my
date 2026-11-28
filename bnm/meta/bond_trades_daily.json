@@ -1,0 +1,217 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Daily Bond and Sukuk Trades",
+  "url": "https://data.bnm.gov.my/data-catalogue/bond_trades_daily",
+  "year": "2026"
+ },
+ "coverage": null,
+ "data_as_of": "2026-11-27T00:00:00+08:00",
+ "definitions": [
+  {
+   "definition": "A purchase or sale of securities with full transfer of ownership, as distinct from a repo, sell-buy-back or securities lending transaction.",
+   "term": "Outright trade"
+  },
+  {
+   "definition": "The date a trade settles, when the securities and payment change hands.",
+   "term": "Value date"
+  },
+  {
+   "definition": "Conventional ringgit bonds issued by the Federal Government, paying interest periodically, usually twice a year.",
+   "term": "Malaysian Government Securities (MGS)"
+  },
+  {
+   "definition": "Shariah-compliant securities issued by the Federal Government, with an original maturity of more than one year and profit paid periodically.",
+   "term": "Government Investment Issues (GII)"
+  }
+ ],
+ "description": "Every outright trade in ringgit bonds and sukuk, one row per trade, with the security traded, its price, yield and amount.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "amount": 2,
+    "coupon": 2,
+    "discount": 2,
+    "price": 2,
+    "trade": 0,
+    "yield": 2
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/bond_trades_daily.csv",
+   "n_cols": 16,
+   "n_rows": 1531934,
+   "size_bytes": 202790095,
+   "url": "https://data.bnm.gov.my/dataset/bond_trades_daily.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/bond_trades_daily.parquet",
+   "n_cols": 16,
+   "n_rows": 1531934,
+   "size_bytes": 23820085,
+   "url": "https://data.bnm.gov.my/dataset/bond_trades_daily.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The date of the trade in YYYY-MM-DD format",
+   "name": "date",
+   "title": "Trade Date",
+   "type": "Date"
+  },
+  {
+   "description": "Number of the trade within the day, in the order the day's trades are listed. With `date`, it identifies a trade.",
+   "name": "trade",
+   "title": "Trade Number",
+   "type": "Integer"
+  },
+  {
+   "description": "Time of the trade, in HH:MM:SS format.",
+   "name": "time",
+   "title": "Trade Time",
+   "type": "String"
+  },
+  {
+   "description": "Date the trade settles, in YYYY-MM-DD format.",
+   "name": "value_date",
+   "title": "Value Date",
+   "type": "String"
+  },
+  {
+   "description": "Type of security traded. Empty for some trades before April 2016.",
+   "name": "instrument",
+   "title": "Instrument",
+   "type": "String",
+   "values": {
+    "ABS": "Asset-Backed Securities (ABS)",
+    "ABS-IMTN": "Asset-Backed Islamic Medium-Term Notes (ABS-IMTN)",
+    "ABSMTN": "Asset-Backed Medium-Term Notes (ABSMTN)",
+    "BNB": "Bank Negara Bills (BNB)",
+    "BNIB": "Bank Negara Interbank Bills (BNIB)",
+    "BNIBF-DB": "Bank Negara Interbank Bills (BNIBF-DB)",
+    "BNIBI": "Bank Negara Interbank Bills-Islamic (BNIBI)",
+    "BNMN-CB": "Bank Negara Monetary Notes, Coupon-Based (BNMN-CB)",
+    "BNMN-DB": "Bank Negara Monetary Notes, Discount-Based (BNMN-DB)",
+    "BNMN-IDB": "Bank Negara Monetary Notes-Islamic, Discount-Based (BNMN-IDB)",
+    "BNMN-IDM": "Bank Negara Monetary Notes-Islamic (BNMN-IDM)",
+    "BNMN-IPB": "Bank Negara Monetary Notes-Islamic, Profit-Based (BNMN-IPB)",
+    "BNMN-IPI": "Bank Negara Monetary Notes-Islamic (BNMN-IPI)",
+    "BNMNF": "Bank Negara Monetary Notes (BNMNF)",
+    "BNNN": "Bank Negara Negotiable Notes (BNNN)",
+    "BONDS": "Bonds",
+    "CAGABAIS": "Cagamas Bai Bithaman Ajil Islamic Securities (CAGABAIS)",
+    "CAGB": "Cagamas Bonds (CAGB)",
+    "CAGN": "Cagamas Notes (CAGN)",
+    "CP": "Commercial Papers (CP)",
+    "CP-CPN": "Commercial Papers (CP-CPN)",
+    "GII": "Government Investment Issues (GII)",
+    "IABS": "Islamic Asset-Backed Securities (IABS)",
+    "IBONDS": "Islamic Bonds",
+    "ICP": "Islamic Commercial Papers (ICP)",
+    "ICP-CPN": "Islamic Commercial Papers (ICP-CPN)",
+    "IMTN": "Islamic Medium-Term Notes (IMTN)",
+    "KHA": "Khazanah Bonds (KHA)",
+    "LOANSTOCK": "Loan Stocks",
+    "MGS": "Malaysian Government Securities (MGS)",
+    "MGSC": "Callable Malaysian Government Securities (MGSC)",
+    "MITB": "Malaysian Islamic Treasury Bills (MITB)",
+    "MTB": "Malaysian Treasury Bills (MTB)",
+    "MTN": "Medium-Term Notes (MTN)",
+    "SAC": "Sanadat ABBA Cagamas (SAC)",
+    "SBNMI": "Sukuk Bank Negara Malaysia Ijarah (SBNMI)",
+    "SMC": "Sanadat Mudharabah Cagamas (SMC)",
+    "SPK": "Government Housing Sukuk (SPK)"
+   }
+  },
+  {
+   "description": "Stock code for the security.",
+   "name": "stock_code",
+   "title": "Stock Code",
+   "type": "String"
+  },
+  {
+   "description": "Name of the security, as described. Empty for some trades before April 2016.",
+   "name": "stock_description",
+   "title": "Stock Description",
+   "type": "String"
+  },
+  {
+   "description": "Short name of the security. Empty for some trades before April 2016.",
+   "name": "stock_short_name",
+   "title": "Stock Short Name",
+   "type": "String"
+  },
+  {
+   "description": "Issuer of the security. Empty for some trades before April 2016.",
+   "name": "issuer",
+   "title": "Issuer",
+   "type": "String"
+  },
+  {
+   "description": "Date the security was issued, in YYYY-MM-DD format. Empty for some trades before April 2016.",
+   "name": "issue_date",
+   "title": "Issue Date",
+   "type": "String"
+  },
+  {
+   "description": "Date the security matures, in YYYY-MM-DD format. Given for trades from 12 January 2023.",
+   "name": "maturity_date",
+   "title": "Maturity Date",
+   "type": "String"
+  },
+  {
+   "description": "Coupon or profit rate of the security. In percent per annum, as published. Empty for some trades before April 2016. It is a ratio or rate, so never sum it across rows.",
+   "name": "coupon",
+   "precision": 2,
+   "title": "Coupon",
+   "type": "Float"
+  },
+  {
+   "description": "Price of the trade. In ringgit per RM100 nominal value; zero where none was given. It is a price, so never sum it across rows.",
+   "name": "price",
+   "precision": 2,
+   "title": "Price",
+   "type": "Float"
+  },
+  {
+   "description": "Yield of the trade. In percent per annum, as published; zero where none was given. It is a ratio or rate, so never sum it across rows.",
+   "name": "yield",
+   "precision": 2,
+   "title": "Yield",
+   "type": "Float"
+  },
+  {
+   "description": "Discount rate of the trade, for securities traded at a discount. In percent per annum, as published; zero or empty where none was given. It is a ratio or rate, so never sum it across rows.",
+   "name": "discount",
+   "precision": 2,
+   "title": "Discount",
+   "type": "Float"
+  },
+  {
+   "description": "Amount traded. In ringgit (RM), to the sen; values are not scaled to thousands or millions.",
+   "name": "amount",
+   "precision": 2,
+   "title": "Amount",
+   "type": "Float"
+  }
+ ],
+ "first_obs": "1 Oct 1997",
+ "frequency": "DAILY",
+ "last_obs": "27 Nov 2026",
+ "last_updated": "2026-11-27T20:49:20+08:00",
+ "methodology": "This dataset holds every outright trade in ringgit bonds and sukuk reported to the Bond Info Hub from 1 October 1997, one row per trade: when it was traded and settled, the instrument and security (code, name, issuer, issue and maturity dates and coupon), and the price, yield, discount and amount traded.\n\nTrades that look identical are separate trades and each has its own row. Each day's trades are numbered in the order they are listed.",
+ "methodology_pending": false,
+ "next_update": "2026-11-30T20:00:00+08:00",
+ "notes": "1. The instrument, security name, issuer, issue date and coupon are not given for some trades before April 2016, most of them before 2006.\n2. Maturity dates are given for trades from 12 January 2023.\n3. A price, yield or discount of zero, or an empty discount, means none was given for the trade.",
+ "partial_note": null,
+ "status": "active",
+ "title": "Daily Bond and Sukuk Trades"
+}

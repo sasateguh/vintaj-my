@@ -1,0 +1,107 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Daily Foreign Holdings of Debt Securities",
+  "url": "https://data.bnm.gov.my/data-catalogue/foreign_holdings_debt_daily",
+  "year": "2026"
+ },
+ "coverage": null,
+ "data_as_of": "2026-11-20T00:00:00+08:00",
+ "definitions": [
+  {
+   "definition": "Conventional ringgit bonds issued by the Federal Government, paying interest periodically, usually twice a year.",
+   "term": "Malaysian Government Securities (MGS)"
+  },
+  {
+   "definition": "Shariah-compliant securities issued by the Federal Government, with an original maturity of more than one year and profit paid periodically.",
+   "term": "Government Investment Issues (GII)"
+  },
+  {
+   "definition": "Sukuk issued by the Federal Government to fund housing financing for public servants.",
+   "term": "Government Housing Sukuk"
+  }
+ ],
+ "description": "Daily non-resident holdings of ringgit-denominated debt securities, by issuer: government, corporate and BNM securities, with their total, and the net flows into government and corporate securities.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "flows": 2,
+    "holdings": 2,
+    "issuer_level": 0
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/foreign_holdings_debt_daily.csv",
+   "n_cols": 5,
+   "n_rows": 11396,
+   "size_bytes": 437297,
+   "url": "https://data.bnm.gov.my/dataset/foreign_holdings_debt_daily.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/foreign_holdings_debt_daily.parquet",
+   "n_cols": 5,
+   "n_rows": 11396,
+   "size_bytes": 136480,
+   "url": "https://data.bnm.gov.my/dataset/foreign_holdings_debt_daily.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The reference date of the observation, recorded as a complete calendar date in the ISO 8601-1:2019 extended format (yyyy-mm-dd).",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "Issuer of the ringgit-denominated debt securities held: the government (MGS, GII, SPK, MTB and MITB), corporates or BNM; `total` covers all three. Totals are stored alongside their parts, so filter on `issuer_level` to avoid double counting: `issuer_level == 1` gives the parts that add up to `total`.",
+   "name": "issuer",
+   "title": "Issuer",
+   "type": "String",
+   "values": {
+    "bnm": "BNM",
+    "corporate": "Corporate",
+    "government": "Government",
+    "total": "Total"
+   }
+  },
+  {
+   "description": "Depth of `issuer` in its hierarchy (levels 0–1 in this dataset): 0 is the total, 1 its parts. Summing across levels double counts.",
+   "name": "issuer_level",
+   "title": "Issuer Level",
+   "type": "Integer"
+  },
+  {
+   "description": "Amount held by non-residents at the end of the day. In ringgit (RM), to the sen; values are not scaled to thousands or millions.",
+   "name": "holdings",
+   "precision": 2,
+   "title": "Holdings",
+   "type": "Float"
+  },
+  {
+   "description": "Net change in non-residents' holdings since the previous date in the dataset, which may be more than one day earlier: positive for a net increase, negative for a net decrease. It is not the value traded. In ringgit (RM), to the sen; values are not scaled to thousands or millions. Given for `government` and `corporate` only; empty for the first day. Flows over several days add up to the change in holdings over those days.",
+   "name": "flows",
+   "precision": 2,
+   "title": "Net Flows",
+   "type": "Float"
+  }
+ ],
+ "first_obs": "1 Jan 2016",
+ "frequency": "DAILY",
+ "last_obs": "20 Nov 2026",
+ "last_updated": "2026-11-27T18:03:07+08:00",
+ "methodology": "This dataset holds the holdings of non-residents at the end of each day listed, from January 2016: ringgit-denominated government securities (MGS, GII, SPK, MTB and MITB), corporate securities and BNM securities, with their total, all in ringgit. For government and corporate securities it also gives the flows: the net change in non-residents' holdings since the previous date in the dataset. A positive flow is a net increase in holdings and a negative flow a net decrease; a flow is not the value of securities traded.\n\nMonthly figures, in more detail by type of security and including foreign currency-denominated securities, are in Monthly Foreign Holdings in Debt Securities and Sukuk.",
+ "methodology_pending": false,
+ "next_update": null,
+ "notes": "1. A day's flow covers the period since the previous date in the dataset, which may be more than one day earlier. The first day has no flow.\n2. Flows are given for government and corporate securities only.\n3. A few weekend days are listed.\n4. An issuer with nothing held by non-residents is given as 0.\n5. The figures are published with a lag.",
+ "partial_note": null,
+ "status": "active",
+ "title": "Daily Foreign Holdings of Debt Securities"
+}

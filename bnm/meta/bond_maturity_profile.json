@@ -1,0 +1,146 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Debt Securities Maturity Profile",
+  "url": "https://data.bnm.gov.my/data-catalogue/bond_maturity_profile",
+  "year": "2026"
+ },
+ "coverage": null,
+ "data_as_of": null,
+ "definitions": null,
+ "description": "Latest amount of ringgit and US dollar debt securities outstanding, conventional and Islamic, by month of maturity, issuer type and instrument.",
+ "display_options": {
+  "freeze_columns": [],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "amount": 0,
+    "principle_level": 0,
+    "security_level": 0
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/bond_maturity_profile.csv",
+   "n_cols": 8,
+   "n_rows": 12065,
+   "size_bytes": 595050,
+   "url": "https://data.bnm.gov.my/dataset/bond_maturity_profile.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/bond_maturity_profile.parquet",
+   "n_cols": 8,
+   "n_rows": 12065,
+   "size_bytes": 30543,
+   "url": "https://data.bnm.gov.my/dataset/bond_maturity_profile.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "Currency in which the securities are denominated.",
+   "name": "currency",
+   "title": "Currency",
+   "type": "String",
+   "values": {
+    "myr": "Ringgit",
+    "usd": "US Dollar"
+   }
+  },
+  {
+   "description": "Whether the securities are conventional or Islamic; `total` is the two combined. The total is stored alongside its parts, so filter on `principle_level` to avoid double counting: `principle_level == 1` gives the parts that add up to `total`.",
+   "name": "principle",
+   "title": "Principle",
+   "type": "String",
+   "values": {
+    "conventional": "Conventional",
+    "islamic": "Islamic",
+    "total": "Total"
+   }
+  },
+  {
+   "description": "Depth of `principle` in its hierarchy (levels 0–1 in this dataset): 0 is the total, 1 its parts. Summing across levels double counts.",
+   "name": "principle_level",
+   "title": "Principle Level",
+   "type": "Integer"
+  },
+  {
+   "description": "Issuer type (`government`, `bnm`, `cagamas` or `corporate`) or one of its instruments. Codes are hierarchical: an instrument's code is its issuer type's code plus a suffix (e.g. `government` > `government_mgs`). Each issuer type is stored alongside its instruments, so filter on `security_level` to avoid double counting: `security_level == 1` gives the instruments that add up to their issuer type. There is no total across issuer types.",
+   "name": "security",
+   "title": "Security",
+   "type": "String",
+   "values": {
+    "bnm": "BNM",
+    "bnm_bnibfdb": "Bank Negara Interbank Bills FC (BNIBF-DB)",
+    "bnm_bnibfidb": "Bank Negara Interbank Bills FC-Islamic (BNIBFI-DB)",
+    "cagamas": "Cagamas",
+    "cagamas_cp": "Cagamas: Commercial Papers (CP)",
+    "cagamas_cpcpn": "Cagamas: Commercial Papers (CP-CPN)",
+    "cagamas_iabs": "Cagamas: Islamic Asset-Backed Securities (IABS)",
+    "cagamas_icp": "Cagamas: Islamic Commercial Papers (ICP)",
+    "cagamas_icpcpn": "Cagamas: Islamic Commercial Papers (ICP-CPN)",
+    "cagamas_imtn": "Cagamas: Islamic Medium-Term Notes (IMTN)",
+    "cagamas_mtn": "Cagamas: Medium-Term Notes (MTN)",
+    "corporate": "Corporate",
+    "corporate_abs": "Corporate: Asset-Backed Securities (ABS)",
+    "corporate_absimtn": "Corporate: Asset-Backed Islamic Medium-Term Notes (ABS-IMTN)",
+    "corporate_absmtn": "Corporate: Asset-Backed Medium-Term Notes (ABSMTN)",
+    "corporate_bonds": "Corporate: Bonds",
+    "corporate_cp": "Corporate: Commercial Papers (CP)",
+    "corporate_cpcpn": "Corporate: Commercial Papers (CP-CPN)",
+    "corporate_iabs": "Corporate: Islamic Asset-Backed Securities (IABS)",
+    "corporate_ibonds": "Corporate: Islamic Bonds",
+    "corporate_icp": "Corporate: Islamic Commercial Papers (ICP)",
+    "corporate_icpcpn": "Corporate: Islamic Commercial Papers (ICP-CPN)",
+    "corporate_idbond": "Corporate: IDBOND",
+    "corporate_iloanstock": "Corporate: Islamic Loan Stocks",
+    "corporate_imtn": "Corporate: Islamic Medium-Term Notes (IMTN)",
+    "corporate_loanstock": "Corporate: Loan Stocks",
+    "corporate_mtn": "Corporate: Medium-Term Notes (MTN)",
+    "government": "Government",
+    "government_gii": "Government Investment Issues (GII)",
+    "government_mgs": "Malaysian Government Securities (MGS)",
+    "government_mitb": "Malaysian Islamic Treasury Bills (MITB)",
+    "government_mtb": "Malaysian Treasury Bills (MTB)"
+   }
+  },
+  {
+   "description": "Depth of `security` in its hierarchy (levels 0–1 in this dataset): 0 is the total, 1 its parts. Summing across levels double counts.",
+   "name": "security_level",
+   "title": "Security Level",
+   "type": "Integer"
+  },
+  {
+   "description": "Month in which the securities mature, in YYYY-MM format.",
+   "name": "maturity",
+   "title": "Maturity Month",
+   "type": "String"
+  },
+  {
+   "description": "Amount of securities outstanding that mature in the month. In the units of the currency: ringgit (RM) for ringgit securities and US dollars (USD) for US dollar securities; values are not scaled to thousands or millions.",
+   "name": "amount",
+   "precision": 0,
+   "title": "Amount",
+   "type": "Float"
+  },
+  {
+   "description": "BNM's own code for the instrument, as published (e.g. `MGS`, `CP_CPN`); `ALL` on an issuer type's total.",
+   "name": "instrument_code",
+   "title": "Instrument Code",
+   "type": "String"
+  }
+ ],
+ "first_obs": null,
+ "frequency": "SNAPSHOT",
+ "last_obs": null,
+ "last_updated": "2026-11-27T21:01:31+08:00",
+ "methodology": "This dataset holds the amount of ringgit and US dollar debt securities outstanding, by the month in which they mature, for each issuer type (the government, BNM, Cagamas and corporate issuers) and its instruments, in total and split into conventional and Islamic securities, as published. Each instrument also carries BNM's own code for it. It is the position at a single point in time and holds no history.\n\nThe maturity profile is published on the Bond Info Hub, in millions, to two decimals; amounts are given here in the units of their currency.",
+ "methodology_pending": false,
+ "next_update": null,
+ "notes": "1. A month in which none of an issuer type's securities mature has no rows for that issuer type; within an issuer type that has maturities in a month, instruments with none are given as 0. An issuer type with no securities outstanding in a currency has no rows for it.\n2. The profile also lists amounts in maturity months that have already passed.\n3. Each issuer type is given in total and split into conventional and Islamic; each instrument, being one or the other, is given in total and under its own principle. Filter on both `principle_level` and `security_level` to avoid double counting.",
+ "partial_note": null,
+ "status": "active",
+ "title": "Debt Securities Maturity Profile"
+}

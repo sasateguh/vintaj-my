@@ -1,0 +1,132 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Monthly Broad Money (M2)",
+  "url": "https://data.bnm.gov.my/data-catalogue/m2_monthly",
+  "year": "2026"
+ },
+ "coverage": "BNM, commercial banks and Islamic banks",
+ "data_as_of": "2026-09-01T00:00:00+08:00",
+ "definitions": [
+  {
+   "definition": "M1 + Narrow Quasi-Money.",
+   "term": "M2"
+  },
+  {
+   "definition": "Savings Deposits + Fixed Deposits + NIDs + Repos + Foreign Currency Deposits. Narrow Quasi-Money refers to the sum of deposits/interest-bearing instruments (including SPI deposits and instruments) placed by the non-bank private sector and investment banks with the commercial banks and Islamic banks (excluding inter-placements among these banking institutions).",
+   "term": "Narrow quasi-money"
+  },
+  {
+   "definition": "The deposits of foreign currencies held by residents (non-bank) and foreign entities with the commercial banks and Islamic banks.",
+   "term": "Foreign currency deposits"
+  },
+  {
+   "definition": "Tradable certificate of deposit issued by a banking institution.",
+   "term": "Negotiable instrument of deposit (NID)"
+  },
+  {
+   "definition": "Deposits placed in savings accounts, withdrawable subject to the terms and conditions of the account.",
+   "term": "Savings deposits"
+  },
+  {
+   "definition": "Deposits placed for a specified period, withdrawable on maturity or subject to applicable conditions.",
+   "term": "Fixed deposits"
+  },
+  {
+   "definition": "Funds obtained or placed under repurchase agreements, involving the sale and subsequent repurchase of securities.",
+   "term": "Repos"
+  },
+  {
+   "definition": "Deposits not classified as demand, savings, fixed or foreign currency deposits.",
+   "term": "Other deposits"
+  },
+  {
+   "definition": "The notes and coins issued by BNM less the amount held by the commercial banks and Islamic banks.",
+   "term": "Currency in circulation"
+  },
+  {
+   "definition": "The current accounts (includes SPI current accounts) of the non-bank private sector and investment banks (prior to 2006, finance companies, merchant banks and discount houses) placed with the commercial banks and Islamic banks.",
+   "term": "Demand deposits"
+  }
+ ],
+ "description": "Monthly M2 in Malaysia, split into M1 and narrow quasi-money by type of deposit, at the end of each month.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "component_level": 0,
+    "value": 2
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/m2_monthly.csv",
+   "n_cols": 4,
+   "n_rows": 3082,
+   "size_bytes": 154131,
+   "url": "https://data.bnm.gov.my/dataset/m2_monthly.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/m2_monthly.parquet",
+   "n_cols": 4,
+   "n_rows": 3082,
+   "size_bytes": 32130,
+   "url": "https://data.bnm.gov.my/dataset/m2_monthly.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The reference month of the observation, recorded as a complete calendar date in the ISO 8601-1:2019 extended format (yyyy-mm-dd). By convention, each month is represented by its first day.",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "Component of M2; `total` is M2, made up of `m1` and `narrow_quasi_money`, which is split by type of deposit. Codes are hierarchical: a child's code is usually its parent's code plus a suffix (e.g. `narrow_quasi_money` > `narrow_quasi_money_savings_deposits`); children of a single total have no prefix. Codes ending in `_others` (e.g. `narrow_quasi_money_others`) are the remainder of their parent. Totals and subtotals are stored alongside their parts, so filter on `component_level` to avoid double counting: `component_level == 1` gives the parts that add up to `total`.",
+   "name": "component",
+   "title": "Component",
+   "type": "String",
+   "values": {
+    "m1": "M1",
+    "narrow_quasi_money": "Narrow Quasi-Money",
+    "narrow_quasi_money_fixed_deposits": "Fixed Deposits",
+    "narrow_quasi_money_foreign_currency_deposits": "Foreign Currency Deposits",
+    "narrow_quasi_money_nids": "NIDs",
+    "narrow_quasi_money_others": "Others",
+    "narrow_quasi_money_repos": "Repos",
+    "narrow_quasi_money_savings_deposits": "Savings Deposits",
+    "total": "M2"
+   }
+  },
+  {
+   "description": "Depth of `component` in its hierarchy (levels 0–2 in this dataset): 0 is a total, 1 the parts of that total, 2 the parts of those, and so on. Summing across levels double counts; the description of `component` says which rows add up.",
+   "name": "component_level",
+   "title": "Component Level",
+   "type": "Integer"
+  },
+  {
+   "description": "Outstanding amount at the end of the month. In ringgit (RM), to the sen; values are not scaled to thousands or millions.",
+   "name": "value",
+   "precision": 2,
+   "title": "Value",
+   "type": "Float"
+  }
+ ],
+ "first_obs": "Jan 1998",
+ "frequency": "MONTHLY",
+ "last_obs": "Sep 2026",
+ "last_updated": "2026-10-30T16:00:00+08:00",
+ "methodology": "This dataset contains M2, broken down into M1 and narrow quasi-money by type of deposit, at the end of each month from January 1998.",
+ "methodology_pending": false,
+ "next_update": "2026-11-30T16:00:00+08:00",
+ "notes": "1. In April 2007, M3 was revised to include \"other deposits\" from December 1999 onwards.\n2. During the period 2004-2005, there was an industry wide merger between finance companies and commercial banks affecting \"deposits placed with other banking institutions\" and \"narrow quasi-money\".\n3. From January 2013, the compilation uses data collected based on the new statistical taxonomy aligned with IFRS. Data prior to January 2013 were mapped from the previous taxonomy to the new taxonomy as an attempt to provide a longer data series to facilitate analysis of historical trends. Nevertheless, users should recognise that there is a break in the historical trend between December 2012 and January 2013, especially when studying components at a more granular level.\n4. In June 2019, the data was revised arising from the 'acquisition exercise' of Asian Finance Bank Berhad by Malaysia Building Society Berhad to form MBSB Bank Berhad. The revised data refers to data from April 2018 onwards.\n5. Figures for the latest two years are subject to revision.",
+ "partial_note": null,
+ "status": "active",
+ "title": "Monthly Broad Money (M2)"
+}

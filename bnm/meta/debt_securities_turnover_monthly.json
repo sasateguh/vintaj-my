@@ -1,0 +1,117 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Monthly Debt Securities and Sukuk Turnover",
+  "url": "https://data.bnm.gov.my/data-catalogue/debt_securities_turnover_monthly",
+  "year": "2026"
+ },
+ "coverage": null,
+ "data_as_of": "2026-09-01T00:00:00+08:00",
+ "definitions": [
+  {
+   "definition": "Securities issued by Bank Negara Malaysia to manage liquidity in the conventional financial market, replacing Bank Negara Bills (BNB).",
+   "term": "Bank Negara Monetary Notes (BNMN)"
+  },
+  {
+   "definition": "Short-term securities issued by the Government of Malaysia to raise short-term funds for the Government's working capital.",
+   "term": "Malaysian Treasury Bills (MTB)"
+  },
+  {
+   "definition": "Long-term bonds issued by the Government of Malaysia to finance development expenditure.",
+   "term": "Malaysian Government Securities (MGS)"
+  },
+  {
+   "definition": "Islamic securities issued by Bank Negara Malaysia to manage liquidity in the Islamic financial market, replacing Bank Negara Negotiable Notes (BNNN).",
+   "term": "Bank Negara Monetary Note - Islamic (BNMN-i)"
+  },
+  {
+   "definition": "Short-term securities issued by the Government of Malaysia based on Islamic principles.",
+   "term": "Malaysian Islamic Treasury Bills (MITB)"
+  },
+  {
+   "definition": "Long-term non-interest-bearing Government securities based on Islamic principles, issued by the Government of Malaysia to fund development expenditure.",
+   "term": "Government Investment Issues (GII)"
+  }
+ ],
+ "description": "Monthly turnover (value traded) of ringgit debt securities and sukuk, by type of security.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "security_level": 0,
+    "value": 2
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/debt_securities_turnover_monthly.csv",
+   "n_cols": 4,
+   "n_rows": 1770,
+   "size_bytes": 69359,
+   "url": "https://data.bnm.gov.my/dataset/debt_securities_turnover_monthly.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/debt_securities_turnover_monthly.parquet",
+   "n_cols": 4,
+   "n_rows": 1770,
+   "size_bytes": 16627,
+   "url": "https://data.bnm.gov.my/dataset/debt_securities_turnover_monthly.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The reference month of the observation, recorded as a complete calendar date in the ISO 8601-1:2019 extended format (yyyy-mm-dd). By convention, each month is represented by its first day.",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "Type of debt security or sukuk traded; `total` covers all types. Codes are hierarchical. Totals and subtotals are stored alongside their parts, so filter on `security_level` to avoid double counting: `security_level == 1` gives the parts that add up to `total`.",
+   "name": "security",
+   "title": "Security",
+   "type": "String",
+   "values": {
+    "bank_negara_bills": "Bank Negara Bills / Bank Negara Monetary Note",
+    "bank_negara_negotiable_notes": "Bank Negara Negotiable Notes / Bank Negara Monetary Note - Islamic",
+    "gii": "Government Investment Issues",
+    "government_housing_sukuk": "Government Housing Sukuk",
+    "islamic_treasury_bills": "Malaysian Islamic Treasury Bills",
+    "mgs": "Malaysian Government Securities",
+    "private_conventional": "Private Sector: Conventional",
+    "private_sukuk": "Private Sector: Sukuk",
+    "total": "Total",
+    "treasury_bills": "Malaysian Treasury Bills"
+   }
+  },
+  {
+   "description": "Depth of `security` in its hierarchy (levels 0–1 in this dataset): 0 is a total, 1 the parts of that total, 2 the parts of those, and so on. Summing across levels double counts; the description of `security` says which rows add up.",
+   "name": "security_level",
+   "title": "Security Level",
+   "type": "Integer"
+  },
+  {
+   "description": "Value traded in the month. In ringgit (RM), to the sen; values are not scaled to thousands or millions.",
+   "name": "value",
+   "precision": 2,
+   "title": "Value",
+   "type": "Float"
+  }
+ ],
+ "first_obs": "Jan 2012",
+ "frequency": "MONTHLY",
+ "last_obs": "Sep 2026",
+ "last_updated": "2026-10-30T16:00:00+08:00",
+ "methodology": "This dataset holds turnover by type of security:\n- Public sector, conventional: Bank Negara bills and monetary notes, Malaysian Treasury bills and Malaysian Government Securities\n- Public sector, sukuk: Bank Negara negotiable notes and Islamic monetary notes, Malaysian Islamic Treasury bills, Government Investment Issues and Government Housing Sukuk\n- Private sector: conventional bonds and sukuk\n\nThe turnover of debt securities and sukuk traded in the Malaysian bond market is compiled from internal systems: the value of transactions in the month, in ringgit equivalent.",
+ "methodology_pending": false,
+ "next_update": "2026-11-30T16:00:00+08:00",
+ "notes": "1. Debt securities and sukuk cover all government and private debt securities and sukuk broadcast in FAST (Fully Automated System for Issuing/Tendering).\n2. Sukuk exclude Secondary Notes.\n3. Bank Negara Malaysia Sukuk Ijarah are included in Bank Negara Negotiable Notes / Bank Negara Monetary Note - Islamic.\n4. Figures for the latest two years are subject to revision.",
+ "partial_note": null,
+ "status": "active",
+ "title": "Monthly Debt Securities and Sukuk Turnover"
+}

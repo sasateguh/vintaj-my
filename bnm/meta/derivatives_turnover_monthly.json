@@ -1,0 +1,123 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Monthly Derivatives Transactions Turnover",
+  "url": "https://data.bnm.gov.my/data-catalogue/derivatives_turnover_monthly",
+  "year": "2026"
+ },
+ "coverage": "Commercial banks, Islamic banks and investment banks",
+ "data_as_of": "2026-08-01T00:00:00+08:00",
+ "definitions": [
+  {
+   "definition": "Futures contracts based on the three-month Kuala Lumpur Interbank Offered Rate (KLIBOR), traded on Bursa Malaysia Derivatives.",
+   "term": "KLIBOR futures"
+  },
+  {
+   "definition": "A Shariah-compliant contract for exchanging fixed-rate and floating-rate profit payments. It is the Islamic counterpart of an interest rate swap.",
+   "term": "Profit rate swap"
+  },
+  {
+   "definition": "A derivative contract in which two parties exchange periodic interest payments based on a specified notional principal amount, typically exchanging fixed-rate payments for floating-rate payments.",
+   "term": "Interest rate swap"
+  },
+  {
+   "definition": "Equity-related warrants, including transactions with Bursa Malaysia-listed companies. Excludes collateralised transactions and transactions with Bank Negara Malaysia, parent companies or subsidiaries.",
+   "term": "Warrants"
+  },
+  {
+   "definition": "Purchased and written equity and interest rate options, including transactions with Bursa Malaysia-listed companies. Excludes collateralised transactions and transactions with Bank Negara Malaysia, parent companies or subsidiaries.",
+   "term": "Options"
+  },
+  {
+   "definition": "Standardised derivative contracts that oblige the buyer and seller to transact an underlying asset at a predetermined price on a specified future date.",
+   "term": "Futures"
+  },
+  {
+   "definition": "A derivative contract in which the protection buyer makes periodic payments to the protection seller in return for compensation if a specified credit event, such as default, occurs in relation to a reference entity or debt obligation, subject to the contract terms.",
+   "term": "Credit Default Swap"
+  }
+ ],
+ "description": "Monthly turnover of derivatives transactions in the conventional and Islamic markets, by instrument.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "value": 2
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/derivatives_turnover_monthly.csv",
+   "n_cols": 4,
+   "n_rows": 1584,
+   "size_bytes": 77664,
+   "url": "https://data.bnm.gov.my/dataset/derivatives_turnover_monthly.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/derivatives_turnover_monthly.parquet",
+   "n_cols": 4,
+   "n_rows": 1584,
+   "size_bytes": 14248,
+   "url": "https://data.bnm.gov.my/dataset/derivatives_turnover_monthly.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The reference month of the observation, recorded as a complete calendar date in the ISO 8601-1:2019 extended format (yyyy-mm-dd). By convention, each month is represented by its first day.",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "Conventional or Islamic derivatives market.",
+   "name": "market",
+   "title": "Market",
+   "type": "String",
+   "values": {
+    "conventional": "Conventional",
+    "islamic": "Islamic"
+   }
+  },
+  {
+   "description": "Type of derivative instrument traded. Each instrument belongs to one market: `profit_rate_swaps` is Islamic; the rest are conventional.",
+   "name": "instrument",
+   "title": "Instrument",
+   "type": "String",
+   "values": {
+    "commodity_futures": "Commodity Futures",
+    "credit_default_swaps": "Credit Default Swaps",
+    "equity_options": "Equity Options",
+    "equity_warrants": "Equity Warrants",
+    "interest_rate_options": "Interest Rate Options",
+    "interest_rate_swaps": "Interest Rate Swaps",
+    "klibor_futures": "KLIBOR Futures",
+    "others": "Others",
+    "profit_rate_swaps": "Profit Rate Swaps"
+   }
+  },
+  {
+   "description": "Value of transactions in the month. In ringgit (RM), to the sen; values are not scaled to thousands or millions.",
+   "name": "value",
+   "precision": 2,
+   "title": "Value",
+   "type": "Float"
+  }
+ ],
+ "first_obs": "Jan 2012",
+ "frequency": "MONTHLY",
+ "last_obs": "Aug 2026",
+ "last_updated": "2026-10-30T16:00:00+08:00",
+ "methodology": "This dataset contains turnover by market and instrument: equity-related, interest rate-related, commodity-related and credit derivatives in the conventional market, and profit rate swaps in the Islamic market.\n\nDerivatives turnover is compiled on a trade-date basis, with each transaction recorded in the month in which it is dealt rather than the month in which it settles. Turnover is the value of transactions in the month, in ringgit equivalent.",
+ "methodology_pending": false,
+ "next_update": "2026-11-30T16:00:00+08:00",
+ "notes": "1. Interest rate swaps cover ringgit transactions only.\n2. Others include bond futures and total return swaps.\n3. Figures for the latest two years are subject to revision.",
+ "partial_note": null,
+ "status": "active",
+ "title": "Monthly Derivatives Transactions Turnover"
+}

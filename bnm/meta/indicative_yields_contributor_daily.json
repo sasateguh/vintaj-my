@@ -1,0 +1,173 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Daily Indicative Yields by Contributor",
+  "url": "https://data.bnm.gov.my/data-catalogue/indicative_yields_contributor_daily",
+  "year": "2026"
+ },
+ "coverage": "Commercial banks, Islamic banks and investment banks",
+ "data_as_of": "2026-11-27T00:00:00+08:00",
+ "definitions": null,
+ "description": "Daily indicative yields to maturity quoted by each contributing bank, for government securities by tenor, and for corporate bonds by credit rating and for selected papers.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "listing": 0,
+    "yield": 2
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/indicative_yields_contributor_daily.csv",
+   "n_cols": 7,
+   "n_rows": 2468602,
+   "size_bytes": 225696153,
+   "url": "https://data.bnm.gov.my/dataset/indicative_yields_contributor_daily.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/indicative_yields_contributor_daily.parquet",
+   "n_cols": 7,
+   "n_rows": 2468602,
+   "size_bytes": 2781074,
+   "url": "https://data.bnm.gov.my/dataset/indicative_yields_contributor_daily.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The reference date of the observation, recorded as a complete calendar date in the ISO 8601-1:2019 extended format (yyyy-mm-dd).",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "Group of securities, under the current name.",
+   "name": "category",
+   "title": "Category",
+   "type": "String",
+   "values": {
+    "Corporate Bond Ratings": "Corporate Bond Ratings",
+    "Corporate Bond Selected Papers": "Corporate Bond Selected Papers",
+    "Government Securities (Conventional) New": "Government Securities (Conventional) New",
+    "Government Securities (Islamic) New": "Government Securities (Islamic) New"
+   }
+  },
+  {
+   "description": "Bank that quoted the yield.",
+   "name": "contributor",
+   "title": "Contributor",
+   "type": "String",
+   "values": {
+    "AFFIN ISLAMIC BANK BERHAD": "Affin Islamic Bank Berhad",
+    "AMBANK (M) BERHAD": "AmBank (M) Berhad",
+    "AMBANK ISLAMIC BERHAD": "AmBank Islamic Berhad",
+    "AMINVESTMENT BANK BERHAD": "AmInvestment Bank Berhad",
+    "BANK ISLAM MALAYSIA BERHAD": "Bank Islam Malaysia Berhad",
+    "BANK MUAMALAT MALAYSIA BERHAD": "Bank Muamalat Malaysia Berhad",
+    "BANK OF AMERICA MALAYSIA BERHAD": "Bank of America Malaysia Berhad",
+    "CIMB BANK BERHAD": "CIMB Bank Berhad",
+    "CIMB ISLAMIC BANK BERHAD": "CIMB Islamic Bank Berhad",
+    "CITIBANK BERHAD": "Citibank Berhad",
+    "HONG LEONG BANK BERHAD": "Hong Leong Bank Berhad",
+    "HONG LEONG ISLAMIC BANK BERHAD": "Hong Leong Islamic Bank Berhad",
+    "HSBC BANK MALAYSIA BERHAD": "HSBC Bank Malaysia Berhad",
+    "JP MORGAN CHASE BANK BERHAD": "J.P. Morgan Chase Bank Berhad",
+    "KAF INVESTMENT BANK BERHAD": "KAF Investment Bank Berhad",
+    "MALAYAN BANKING BERHAD": "Malayan Banking Berhad",
+    "MAYBANK ISLAMIC BERHAD": "Maybank Islamic Berhad",
+    "MBSB INVESTMENT BANK BERHAD": "MBSB Investment Bank Berhad",
+    "MIDF AMANAH INVESTMENT BANK BERHAD": "MIDF Amanah Investment Bank Berhad",
+    "OCBC BANK (MALAYSIA) BERHAD": "OCBC Bank (Malaysia) Berhad",
+    "PUBLIC BANK BERHAD": "Public Bank Berhad",
+    "PUBLIC INVESTMENT BANK BERHAD": "Public Investment Bank Berhad",
+    "RHB BANK BERHAD": "RHB Bank Berhad",
+    "RHB INVESTMENT BANK BERHAD": "RHB Investment Bank Berhad",
+    "RHB ISLAMIC BANK BERHAD": "RHB Islamic Bank Berhad",
+    "STANDARD CHARTERED BANK MALAYSIA BERHAD": "Standard Chartered Bank Malaysia Berhad",
+    "THE ROYAL BANK OF SCOTLAND BERHAD": "The Royal Bank of Scotland Berhad",
+    "UNITED OVERSEAS BANK (MALAYSIA) BERHAD": "United Overseas Bank (Malaysia) Berhad"
+   }
+  },
+  {
+   "description": "Security, or credit rating for corporate bonds, as published. Empty for the yields given with neither description nor tenor.",
+   "name": "description",
+   "title": "Description",
+   "type": "String",
+   "values": {
+    "A1 / A+": "A1 / A+",
+    "A2 / A": "A2 / A",
+    "A3 / A-": "A3 / A-",
+    "AA1 / AA+": "AA1 / AA+",
+    "AA2 / AA": "AA2 / AA",
+    "AA3 / AA-": "AA3 / AA-",
+    "AAA": "AAA",
+    "BB & BELOW": "BB and Below",
+    "BBB": "BBB",
+    "BNMN": "Bank Negara Monetary Notes (BNMN)",
+    "BNMNI": "Bank Negara Monetary Notes - Islamic (BNMNI)",
+    "CAGAMAS SECURITIES (NEW)": "Cagamas Securities (New)",
+    "CAGAMAS SECURITIES (OLD)": "Cagamas Securities (Old)",
+    "GII": "Government Investment Issues (GII)",
+    "KHAZANAH BOND": "Khazanah Bonds",
+    "MGS": "Malaysian Government Securities (MGS)",
+    "MITB": "Malaysian Islamic Treasury Bills (MITB)",
+    "MTB": "Malaysian Treasury Bills (MTB)"
+   }
+  },
+  {
+   "description": "Remaining tenor of the security, in years, or band for bills and BNM papers, as published. Empty for the yields given with neither description nor tenor.",
+   "name": "tenor",
+   "title": "Tenor",
+   "type": "String",
+   "values": {
+    "1 YEAR": "1 Year",
+    "10 YEARS": "10 Years",
+    "15 YEARS": "15 Years",
+    "2 YEARS": "2 Years",
+    "20 YEARS": "20 Years",
+    "3 YEARS": "3 Years",
+    "30 YEARS": "30 Years",
+    "4 YEARS": "4 Years",
+    "5 YEARS": "5 Years",
+    "6 YEARS": "6 Years",
+    "7 YEARS": "7 Years",
+    "8 YEARS": "8 Years",
+    "9 YEARS": "9 Years",
+    "BAND 1": "Band 1",
+    "BAND 10": "Band 10",
+    "BAND 4": "Band 4",
+    "BAND 7": "Band 7"
+   }
+  },
+  {
+   "description": "Number of the yield among those a contributor gives on the day with neither description nor tenor, in the published order; 1 for every other yield. With `date`, `category`, `contributor`, `description` and `tenor`, it identifies a row.",
+   "name": "listing",
+   "title": "Listing",
+   "type": "Integer"
+  },
+  {
+   "description": "Indicative yield to maturity quoted by the contributor for the security and tenor. In percent per annum, as published. It is a ratio or rate, so never sum it across rows.",
+   "name": "yield",
+   "precision": 2,
+   "title": "Yield",
+   "type": "Float"
+  }
+ ],
+ "first_obs": "21 Jun 2005",
+ "frequency": "DAILY",
+ "last_obs": "27 Nov 2026",
+ "last_updated": "2026-11-27T13:05:50+08:00",
+ "methodology": null,
+ "methodology_pending": true,
+ "next_update": "2026-12-01T14:00:00+08:00",
+ "notes": null,
+ "partial_note": null,
+ "status": "active",
+ "title": "Daily Indicative Yields by Contributor"
+}

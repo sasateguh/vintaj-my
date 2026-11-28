@@ -1,0 +1,103 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Annual BNM Statement of Assets, Capital and Liabilities",
+  "url": "https://data.bnm.gov.my/data-catalogue/bnm_balance_sheet_annual",
+  "year": "2026"
+ },
+ "coverage": null,
+ "data_as_of": "2025-12-31T00:00:00+08:00",
+ "definitions": null,
+ "description": "Annual statement of the assets, capital and liabilities of Bank Negara Malaysia, by item, at the end of each year.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "item_level": 0,
+    "value": 2
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/bnm_balance_sheet_annual.csv",
+   "n_cols": 4,
+   "n_rows": 612,
+   "size_bytes": 30465,
+   "url": "https://data.bnm.gov.my/dataset/bnm_balance_sheet_annual.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/bnm_balance_sheet_annual.parquet",
+   "n_cols": 4,
+   "n_rows": 612,
+   "size_bytes": 8571,
+   "url": "https://data.bnm.gov.my/dataset/bnm_balance_sheet_annual.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The statement date in YYYY-MM-DD format: the date of the last statement of the year, usually its last business day",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "Balance sheet item. There are two totals at level 0: `assets` (total assets) and `total_capital_and_liabilities` (total capital and liabilities). Assets are broken down into items at level 1; capital and liabilities into `capital` and `liabilities` at level 1, each with its own items at level 2. No items are stored as negatives. Codes are hierarchical: a child's code is its parent's code plus a suffix (e.g. `capital` > `capital_reserves`). Codes ending in `_others` (e.g. `assets_others`) are the remainder of their parent. Totals and subtotals are stored alongside their parts, so filter on `item_level` to avoid double counting: `item_level == 1` gives the parts that add up to each level-0 total.",
+   "name": "item",
+   "title": "Item",
+   "type": "String",
+   "values": {
+    "assets": "Total Assets",
+    "assets_deposits_financial_institutions": "Deposits with Financial Institutions",
+    "assets_gold_fx": "Gold and Foreign Exchange",
+    "assets_imf_reserve_tranche": "IMF Reserve Tranche Position",
+    "assets_land_buildings": "Property and Equipment",
+    "assets_loans_advances": "Loans and Advances",
+    "assets_malaysian_government_papers": "Malaysian Government Papers",
+    "assets_others": "Other Assets",
+    "assets_sdr_holdings": "Holdings of Special Drawing Rights",
+    "capital": "Capital",
+    "capital_paid_up_capital": "Paid-up Capital",
+    "capital_reserves": "Reserves",
+    "liabilities": "Liabilities",
+    "liabilities_bank_negara_papers": "Bank Negara Papers",
+    "liabilities_currency_in_circulation": "Currency in Circulation",
+    "liabilities_deposits_federal_government": "Deposits: Federal Government",
+    "liabilities_deposits_financial_institutions": "Deposits: Financial Institutions",
+    "liabilities_deposits_others": "Deposits: Others",
+    "liabilities_others": "Other Liabilities",
+    "liabilities_sdr_allocation": "Allocation of Special Drawing Rights",
+    "total_capital_and_liabilities": "Total Capital and Liabilities"
+   }
+  },
+  {
+   "description": "Depth of `item` in its hierarchy (levels 0–2 in this dataset): 0 is a total, 1 the parts of that total, 2 the parts of those. Summing across levels double counts; the description of `item` says which rows add up.",
+   "name": "item_level",
+   "title": "Item Level",
+   "type": "Integer"
+  },
+  {
+   "description": "Outstanding amount on the statement date. In ringgit (RM), to the sen; values are not scaled to thousands or millions.",
+   "name": "value",
+   "precision": 2,
+   "title": "Value",
+   "type": "Float"
+  }
+ ],
+ "first_obs": "1996",
+ "frequency": "YEARLY",
+ "last_obs": "2025",
+ "last_updated": "2026-01-30T16:00:00+08:00",
+ "methodology": null,
+ "methodology_pending": true,
+ "next_update": "2027-01-29T16:00:00+08:00",
+ "notes": null,
+ "partial_note": null,
+ "status": "active",
+ "title": "Annual BNM Statement of Assets, Capital and Liabilities"
+}

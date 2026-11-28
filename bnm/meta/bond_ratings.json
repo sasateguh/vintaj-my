@@ -1,0 +1,106 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Corporate Bond Ratings",
+  "url": "https://data.bnm.gov.my/data-catalogue/bond_ratings",
+  "year": "2026"
+ },
+ "coverage": null,
+ "data_as_of": null,
+ "definitions": null,
+ "description": "Latest number and amount of rated corporate bonds outstanding, by rating band and rating agency, with each band's share.",
+ "display_options": {
+  "freeze_columns": [],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "agency_level": 0,
+    "amount": 2,
+    "amount_percent": 2,
+    "issue_percent": 2,
+    "issues": 0
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/bond_ratings.csv",
+   "n_cols": 7,
+   "n_rows": 24,
+   "size_bytes": 852,
+   "url": "https://data.bnm.gov.my/dataset/bond_ratings.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/bond_ratings.parquet",
+   "n_cols": 7,
+   "n_rows": 24,
+   "size_bytes": 5114,
+   "url": "https://data.bnm.gov.my/dataset/bond_ratings.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "Credit rating agency: RAM Rating Services Berhad (RAM) or MARC Ratings Berhad (MARC); `total` is RAM and MARC ratings combined. Totals are stored alongside their parts, so filter on `agency_level` to avoid double counting: `agency_level == 1` gives the parts that add up to `total`.",
+   "name": "agency",
+   "title": "Rating Agency",
+   "type": "String",
+   "values": {
+    "marc": "MARC",
+    "ram": "RAM",
+    "total": "RAM and MARC"
+   }
+  },
+  {
+   "description": "Depth of `agency` in its hierarchy (levels 0–1 in this dataset): 0 is the total, 1 its parts. Summing across levels double counts.",
+   "name": "agency_level",
+   "title": "Rating Agency Level",
+   "type": "Integer"
+  },
+  {
+   "description": "Long-term rating band, from AAA (highest) to D (in default).",
+   "name": "rating",
+   "title": "Rating",
+   "type": "String"
+  },
+  {
+   "description": "Number of rated issues outstanding in the band. A count, in whole numbers.",
+   "name": "issues",
+   "title": "Number of Issues",
+   "type": "Integer"
+  },
+  {
+   "description": "Amount of rated bonds outstanding in the band. In ringgit (RM), to the sen; values are not scaled to thousands or millions.",
+   "name": "amount",
+   "precision": 2,
+   "title": "Amount",
+   "type": "Float"
+  },
+  {
+   "description": "The band's share of the agency's number of issues, as published. In percent. It is a ratio or rate, so never sum it across rows.",
+   "name": "issue_percent",
+   "precision": 2,
+   "title": "Share of Issues",
+   "type": "Float"
+  },
+  {
+   "description": "The band's share of the agency's amount outstanding, as published. In percent. It is a ratio or rate, so never sum it across rows.",
+   "name": "amount_percent",
+   "precision": 2,
+   "title": "Share of Amount",
+   "type": "Float"
+  }
+ ],
+ "first_obs": null,
+ "frequency": "SNAPSHOT",
+ "last_obs": null,
+ "last_updated": "2026-11-27T21:01:08+08:00",
+ "methodology": "This dataset holds the number of issues and amount of rated corporate bonds outstanding, by rating band from AAA to D, as rated by RAM Rating Services Berhad (RAM) and by MARC Ratings Berhad (MARC), and for the two together, with each band's share of its agency's number and amount, as published on the Bond Info Hub. It is the position at a single point in time and holds no history.",
+ "methodology_pending": false,
+ "next_update": null,
+ "notes": "1. Each rating band covers all the notches within it (e.g. AA covers AA1 to AA3 for RAM and AA+ to AA- for MARC).\n2. The shares may not add up exactly to 100 due to rounding.",
+ "partial_note": null,
+ "status": "active",
+ "title": "Corporate Bond Ratings"
+}

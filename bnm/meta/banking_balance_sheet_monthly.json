@@ -1,0 +1,256 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Monthly Assets, Capital and Liabilities of the Banking System",
+  "url": "https://data.bnm.gov.my/data-catalogue/banking_balance_sheet_monthly",
+  "year": "2026"
+ },
+ "coverage": "Commercial banks, Islamic banks and investment banks",
+ "data_as_of": "2026-09-01T00:00:00+08:00",
+ "definitions": [
+  {
+   "definition": "Cash, balances with banks and other financial institutions, and deposits with remaining maturity of less than 3 months, including money at call.",
+   "term": "Cash and cash equivalents"
+  },
+  {
+   "definition": "Reverse repos and deposits placed with remaining maturity of more than 3 months, including fixed deposits and investment accounts placed.",
+   "term": "Other deposits placed and reverse repos"
+  },
+  {
+   "definition": "Interbank claims and liabilities in ringgit and foreign currency, booked in nostro and vostro accounts, interbank placements and borrowings, including those of the Islamic Banking Scheme.",
+   "term": "Amount due from or to designated financial institutions"
+  },
+  {
+   "definition": "Claims on designated financial institutions arising from account balances, surplus funds and interbank placements in ringgit and foreign currencies, including Islamic Banking Scheme (IBS) equivalents.",
+   "term": "Amount due from designated financial institutions"
+  },
+  {
+   "definition": "Obligations to designated financial institutions arising from account balances, borrowings and interbank placements in ringgit and foreign currencies, including Islamic Banking Scheme (IBS) equivalents.",
+   "term": "Amount due to designated financial institutions"
+  },
+  {
+   "definition": "Federal Government debt securities with original maturity of more than one year, including Malaysian Government Investment Issues (MGII), typically with semi-annual coupon or profit payments.",
+   "term": "Government securities"
+  },
+  {
+   "definition": "Total components of equity, comprising capital, reserves, retained earnings and other equity interests. Includes current unaudited and unadjusted profit or loss.",
+   "term": "Capital and reserves (total equity)"
+  },
+  {
+   "definition": "Government deposits placed with commercial banks to finance new projects in manufacturing, agriculture, mining and tourism, including loans to small businesses.",
+   "term": "Deposits under the New Investment Fund"
+  },
+  {
+   "definition": "Amounts payable to beneficiaries of bank drafts, cashier's orders, mail and telegraphic transfers and gift cheques sold.",
+   "term": "Bills payable"
+  },
+  {
+   "definition": "Liabilities not classified under the major liability categories, including recourse obligations on loans sold to Cagamas, deposits of non-residents and other miscellaneous liabilities.",
+   "term": "Other liabilities"
+  },
+  {
+   "definition": "Assets not classified under the major asset categories, including investments in shares acquired by Bank Negara Malaysia under the provisions of the Central Bank of Malaysia Act.",
+   "term": "Other assets"
+  },
+  {
+   "definition": "Funds placed with banks and other financial institutions with a remaining contractual maturity of more than three months, including reverse repos and positive current account balances with Bank Negara Malaysia and banking institutions.",
+   "term": "Deposits placed and reverse repos"
+  },
+  {
+   "definition": "Current account balances maintained by reporting institutions with Bank Negara Malaysia for settlement and liquidity management purposes.",
+   "term": "Balances in current account with Bank Negara Malaysia"
+  },
+  {
+   "definition": "Funds placed with Bank Negara Malaysia to meet statutory reserve requirements, calculated from the statutory reserve ratio and the reporting institution's eligible liabilities.",
+   "term": "Statutory deposits with Bank Negara Malaysia"
+  },
+  {
+   "definition": "Investment account funds placed with designated financial institutions.",
+   "term": "Investment account due from designated financial institutions"
+  },
+  {
+   "definition": "Investment account funds placed by designated financial institutions with the reporting institution.",
+   "term": "Investment account due to designated financial institutions"
+  },
+  {
+   "definition": "Holdings of ringgit-denominated negotiable instruments of deposit (NIDs) issued by commercial and investment banks, including non-IBS and Islamic Banking Scheme (IBS) NIDs.",
+   "term": "Negotiable instruments of deposit held"
+  },
+  {
+   "definition": "Short-term debt securities issued by the Federal Government with an original maturity of less than one year, issued at a discount and without periodic interest payments.",
+   "term": "Treasury bills"
+  },
+  {
+   "definition": "Debt securities issued by the Federal Government with an original maturity of more than one year and periodic profit payments.",
+   "term": "Malaysian Government Investment Issues (MGII)"
+  },
+  {
+   "definition": "Securities holdings not classified as Treasury bills, Government securities, MGII or negotiable instruments of deposit.",
+   "term": "Other securities"
+  },
+  {
+   "definition": "Loans and financing extended to customers, reported net of impairment provisions from January 2013 onwards.",
+   "term": "Loans and advances"
+  },
+  {
+   "definition": "Tangible assets held for use in operations, reported net of depreciation and impairment from January 2013 onwards.",
+   "term": "Property, plant and equipment"
+  },
+  {
+   "definition": "Deposits accepted under specific terms or programmes and reported separately from standard deposit accounts.",
+   "term": "Special deposit account"
+  },
+  {
+   "definition": "Funds placed by customers under investment account arrangements, where returns are based on the performance of the underlying investments.",
+   "term": "Investment account of customers"
+  },
+  {
+   "definition": "Bankers' acceptances (BAs) and Islamic accepted bills (IABs) drawn on and accepted by the reporting institution, reported net of the face value of bills discounted.",
+   "term": "Acceptances payable"
+  }
+ ],
+ "description": "Month-end assets, capital and liabilities of the banking system, by type of bank, by domestic or foreign ownership and by balance sheet item.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "institution_level": 0,
+    "item_level": 0,
+    "ownership_level": 0,
+    "value": 2
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/banking_balance_sheet_monthly.csv",
+   "n_cols": 8,
+   "n_rows": 48120,
+   "size_bytes": 3947458,
+   "url": "https://data.bnm.gov.my/dataset/banking_balance_sheet_monthly.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/banking_balance_sheet_monthly.parquet",
+   "n_cols": 8,
+   "n_rows": 48120,
+   "size_bytes": 331695,
+   "url": "https://data.bnm.gov.my/dataset/banking_balance_sheet_monthly.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The reference month of the observation, recorded as a complete calendar date in the ISO 8601-1:2019 extended format (yyyy-mm-dd). By convention, each month is represented by its first day.",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "Type of banking institution. `banking_system` is the total of commercial banks, Islamic banks and investment banks. Codes are hierarchical. Totals and subtotals are stored alongside their parts, so filter on `institution_level` to avoid double counting: `institution_level == 1` gives the parts that add up to `banking_system`. Aggregate bank types only for the same month, ownership and balance sheet item.",
+   "name": "institution",
+   "title": "Institution",
+   "type": "String",
+   "values": {
+    "banking_system": "Banking System",
+    "commercial_banks": "Commercial Banks",
+    "investment_banks": "Investment Banks",
+    "islamic_banks": "Islamic Banks"
+   }
+  },
+  {
+   "description": "Level of `institution` in its hierarchy: 0 is the banking system total and 1 is a component bank type. This dataset uses levels 0 and 1 only. Do not sum across levels; the description of `institution` explains which components form the total.",
+   "name": "institution_level",
+   "title": "Institution Level",
+   "type": "Integer"
+  },
+  {
+   "description": "Ownership of the banks: domestic or foreign. `all` is domestic and foreign banks combined, and is published only for total assets (`assets`) and total capital and liabilities (`equity_liabilities`). Codes are hierarchical. Totals and subtotals are stored alongside their parts, so filter on `ownership_level` to avoid double counting: `ownership_level == 1` gives the parts that add up to `all`. Aggregate domestic and foreign ownership only for the same month, institution and balance sheet item.",
+   "name": "ownership",
+   "title": "Ownership",
+   "type": "String",
+   "values": {
+    "all": "Domestic and Foreign Banks",
+    "domestic": "Domestic Banks",
+    "foreign": "Foreign Banks"
+   }
+  },
+  {
+   "description": "Level of `ownership` in its hierarchy: 0 is `all` (domestic and foreign banks combined) and 1 is domestic or foreign ownership. This dataset uses levels 0 and 1 only. Do not sum across levels. The `all` total is published only for `assets` and `equity_liabilities`.",
+   "name": "ownership_level",
+   "title": "Ownership Level",
+   "type": "Integer"
+  },
+  {
+   "description": "Balance sheet item. `assets` (total assets) and `equity_liabilities` (total capital and liabilities) are the totals of the two sides of the balance sheet; do not add them together. No item is stored as a negative by convention; the few negative values (e.g. in `assets_bnm_current_account` and `equity_liabilities_acceptances_payable`) are as published. Codes are hierarchical: a child's code is usually its parent's code plus a suffix (e.g. `assets` > `assets_cash`). Codes ending in `_others` (e.g. `assets_others`) are the remainder of their parent. Totals and subtotals are stored alongside their parts, so filter on `item_level` to avoid double counting: `item_level == 1` gives the parts that add up to their level-0 totals. Aggregate level-1 items within each balance sheet side separately, holding month, institution and ownership constant.",
+   "name": "item",
+   "title": "Balance Sheet Item",
+   "type": "String",
+   "values": {
+    "assets": "Total Assets",
+    "assets_bnm_current_account": "Deposits Placed and Reverse Repos: Balances in Current Account with Bank Negara Malaysia",
+    "assets_cash": "Cash and Cash Equivalents",
+    "assets_due_from_bnm": "Amount Due from Designated Financial Institutions: Residents: Bank Negara Malaysia",
+    "assets_due_from_commercial_banks": "Amount Due from Designated Financial Institutions: Residents: Commercial Banks",
+    "assets_due_from_investment_banks": "Amount Due from Designated Financial Institutions: Residents: Investment Banks",
+    "assets_due_from_islamic_banks": "Amount Due from Designated Financial Institutions: Residents: Islamic Banks",
+    "assets_due_from_non_residents": "Amount Due from Designated Financial Institutions: Non-Residents",
+    "assets_due_from_other_banking_institutions": "Amount Due from Designated Financial Institutions: Residents: Other Banking Institutions",
+    "assets_government_securities": "Malaysian Securities: Government Securities",
+    "assets_investment_account_due_from_fi": "Investment Account Due from Designated Financial Institutions",
+    "assets_loans_advances": "Loans and Advances",
+    "assets_nid_held": "Negotiable Instrument Deposits Held",
+    "assets_other_deposits_placed": "Deposits Placed and Reverse Repos: Other Deposits Placed and Reverse Repos",
+    "assets_other_securities": "Malaysian Securities: Other Securities",
+    "assets_others": "Other Assets",
+    "assets_property_plant_equipment": "Property, Plant and Equipment",
+    "assets_statutory_deposits": "Statutory Deposits with Bank Negara Malaysia",
+    "assets_treasury_bills": "Malaysian Securities: Treasury Bills",
+    "equity_liabilities": "Total Capital and Liabilities",
+    "equity_liabilities_acceptances_payable": "Acceptances Payable",
+    "equity_liabilities_bills_payable_non_residents": "Bills Payable: Non-Residents",
+    "equity_liabilities_bills_payable_residents": "Bills Payable: Residents",
+    "equity_liabilities_capital_reserves": "Capital and Reserves (Total Equity)",
+    "equity_liabilities_deposits_new_investment_fund": "Deposits Accepted: Deposits under the New Investment Fund",
+    "equity_liabilities_due_to_bnm": "Amount Due to Designated Financial Institutions: Residents: Bank Negara Malaysia",
+    "equity_liabilities_due_to_commercial_banks": "Amount Due to Designated Financial Institutions: Residents: Commercial Banks",
+    "equity_liabilities_due_to_investment_banks": "Amount Due to Designated Financial Institutions: Residents: Investment Banks",
+    "equity_liabilities_due_to_islamic_banks": "Amount Due to Designated Financial Institutions: Residents: Islamic Banks",
+    "equity_liabilities_due_to_non_residents": "Amount Due to Designated Financial Institutions: Non-Residents",
+    "equity_liabilities_due_to_other_banking_institutions": "Amount Due to Designated Financial Institutions: Residents: Other Banking Institutions",
+    "equity_liabilities_investment_account_customers": "Investment Account of Customers",
+    "equity_liabilities_investment_account_due_to_fi": "Investment Account Due to Designated Financial Institutions",
+    "equity_liabilities_other_deposits": "Deposits Accepted: Other Deposits",
+    "equity_liabilities_others": "Other Liabilities",
+    "equity_liabilities_special_deposit_account": "Deposits Accepted: Special Deposit Account"
+   }
+  },
+  {
+   "description": "Level of `item` in its hierarchy: 0 is `assets` or `equity_liabilities`, and 1 is a component of the relevant total. This dataset uses levels 0 and 1 only. Do not sum across levels or combine the two balance sheet totals; the description of `item` explains aggregation.",
+   "name": "item_level",
+   "title": "Balance Sheet Item Level",
+   "type": "Integer"
+  },
+  {
+   "description": "Outstanding amount at the end of the month. In ringgit (RM), to the sen; values are not scaled to thousands or millions.",
+   "name": "value",
+   "precision": 2,
+   "title": "Value",
+   "type": "Float"
+  }
+ ],
+ "first_obs": "Jan 2013",
+ "frequency": "MONTHLY",
+ "last_obs": "Sep 2026",
+ "last_updated": "2026-10-30T16:00:00+08:00",
+ "methodology": "This dataset holds the assets, capital and liabilities of the banking system at the end of each month from January 2013, by type of bank and by domestic or foreign ownership. Assets and liabilities are recorded on the IFRS-aligned statistical taxonomy: loans and advances are net of impairment provisions, and property, plant and equipment net of depreciation and impairment.",
+ "methodology_pending": false,
+ "next_update": "2026-11-30T16:00:00+08:00",
+ "notes": "1. From 1 July 2015, under the Islamic Financial Services Act 2013 (IFSA), licensed Islamic banks, and licensed banks and investment banks approved to carry on Islamic banking business, present Islamic deposits and investment accounts separately; the investment account items start in July 2015. Before July 2015, amounts due from designated financial institutions, deposits accepted and amounts due to designated financial institutions include Islamic deposits accepted on profit-sharing contracts under the repealed Islamic Banking Act 1983.\n2. In July 2022, restricted profit-sharing investment accounts (RPSIA) were reclassified off the balance sheet, in line with BNM's Investment Account policy document and MFRS 9, reducing loans and advances and investment accounts due to designated financial institutions.\n3. In June 2019, data from April 2018 onwards were revised due to the acquisition of Asian Finance Bank Berhad by Malaysia Building Society Berhad to form MBSB Bank Berhad.\n4. Malaysian Government Investment Issues (MGII) have been reclassified from other securities to Government securities.\n5. Figures for the latest two years are subject to revision.",
+ "partial_note": null,
+ "status": "active",
+ "title": "Monthly Assets, Capital and Liabilities of the Banking System"
+}

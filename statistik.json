@@ -1,0 +1,156 @@
+{
+ "baris_sejarah": 6614925,
+ "baris_semasa": 6614925,
+ "dataset": 215,
+ "dataset_disemak_semula": 0,
+ "disahkan": "215/215",
+ "larian": 2,
+ "revisi": 0,
+ "saiz_mb": 43.3,
+ "seksyen": [
+  [
+   "banking-system-credit-and-financing",
+   16
+  ],
+  [
+   "financial-markets-bond-yields",
+   16
+  ],
+  [
+   "financial-markets-foreign-exchange",
+   16
+  ],
+  [
+   "insurance-and-takaful-balance-sheets-income-and-outgo",
+   14
+  ],
+  [
+   "banking-system-payments",
+   13
+  ],
+  [
+   "financial-markets-interest-rates",
+   11
+  ],
+  [
+   "financial-markets-money-market",
+   10
+  ],
+  [
+   "insurance-and-takaful-premiums-claims-and-commissions",
+   9
+  ],
+  [
+   "financial-markets-bond-trading",
+   8
+  ],
+  [
+   "monetary-system-liquidity-and-reserves",
+   8
+  ],
+  [
+   "public-finance-federal-government-finance",
+   8
+  ],
+  [
+   "financial-markets-bond-issuance-and-auctions",
+   7
+  ],
+  [
+   "financial-markets-bond-market-size",
+   7
+  ],
+  [
+   "banking-system-deposits-and-funding",
+   6
+  ],
+  [
+   "insurance-and-takaful-key-indicators",
+   6
+  ],
+  [
+   "insurance-and-takaful-risk-based-capital",
+   6
+  ],
+  [
+   "monetary-system-money-supply",
+   6
+  ],
+  [
+   "banking-system-balance-sheets",
+   5
+  ],
+  [
+   "banking-system-lending-and-deposit-rates",
+   4
+  ],
+  [
+   "external-sector-external-debt",
+   4
+  ],
+  [
+   "financial-markets-capital-raising",
+   4
+  ],
+  [
+   "insurance-and-takaful-intermediaries",
+   4
+  ],
+  [
+   "insurance-and-takaful-policies-and-certificates",
+   4
+  ],
+  [
+   "monetary-system-bnm-balance-sheet",
+   4
+  ],
+  [
+   "external-sector-international-reserves",
+   3
+  ],
+  [
+   "public-finance-federal-government-debt",
+   3
+  ],
+  [
+   "banking-system-asset-quality-and-provisions",
+   2
+  ],
+  [
+   "financial-markets-kijang-emas",
+   2
+  ],
+  [
+   "institutions-and-access-employment",
+   2
+  ],
+  [
+   "monetary-system-currency-in-circulation",
+   2
+  ],
+  [
+   "external-sector-international-investment-position",
+   1
+  ],
+  [
+   "financial-markets-bond-registers-and-announcements",
+   1
+  ],
+  [
+   "financial-markets-derivatives",
+   1
+  ],
+  [
+   "institutions-and-access-branches-and-atms",
+   1
+  ],
+  [
+   "monetary-system-sources-uses-of-funds",
+   1
+  ]
+ ],
+ "versi": 215,
+ "versi_perisian": "0.1.0",
+ "vintaj_pertama": "2026-11-28 21:47 UTC",
+ "vintaj_terakhir": "2026-11-28 21:48 UTC"
+}

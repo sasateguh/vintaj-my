@@ -1,0 +1,231 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Monthly Islamic Financing by Shariah Contract",
+  "url": "https://data.bnm.gov.my/data-catalogue/islamic_financing_contract_monthly",
+  "year": "2026"
+ },
+ "coverage": "Islamic banks and the Islamic Banking Windows (IBW) Institutions",
+ "data_as_of": "2026-09-01T00:00:00+08:00",
+ "definitions": [
+  {
+   "definition": "An arrangement involving the sale of an asset to the purchaser on a deferred basis and the subsequent purchase of the asset at a cash price lower than the deferred sale price, or the reverse, which complies with the specific requirements of Bai` `Inah.",
+   "term": "Bai` `Inah"
+  },
+  {
+   "definition": "A lease agreement whereby the lessor transfers the right to use (or usufruct) of the leased asset to the lessee, for an agreed period and at an agreed consideration, in the form of lease rental. The lessor maintains ownership of the leased asset during the lease period under these contracts.",
+   "term": "Ijarah Financing"
+  },
+  {
+   "definition": "A forward lease contract in which the usufruct of an asset is transferred to the lessee for a specified duration in the future, ending with the transfer of ownership of the leased asset to the lessee. The lessor makes the asset available on an agreed date, to the specifications agreed between the contracting parties.",
+   "term": "Ijarah Mawsufah fi Zimmah"
+  },
+  {
+   "definition": "A lease whose ultimate purpose is for the lessee to own the leased asset. It is therefore accompanied by a mechanism to transfer ownership of the leased asset to the lessee during or at the end of the lease period.",
+   "term": "Ijarah Muntahiyah Bit Tamlik"
+  },
+  {
+   "definition": "A lease contract in which ownership of the leased asset is transferred to the lessee at maturity through sale, at a token price, the final instalment, a formula or otherwise. The transfer is assured through a wa`d (promise) to purchase by the lessee or to sell by the lessor.",
+   "term": "Ijarah Thumma Al-Bai`"
+  },
+  {
+   "definition": "A contract in which a seller sells to a purchaser an asset yet to be constructed, built or manufactured, to agreed specifications, for delivery on an agreed future date at an agreed, predetermined price.",
+   "term": "Istisna`"
+  },
+  {
+   "definition": "A contract between a capital provider (rabbul mal) and an entrepreneur (mudarib) under which the rabbul mal provides capital to be managed by the mudarib. Any profit generated from the capital is shared between them according to a mutually agreed profit-sharing ratio (PSR), while financial losses are borne by the rabbul mal, provided that they are not due to the mudarib's misconduct (ta`addi), negligence (taqsir) or breach of specified terms (mukhalafah al-shurut). Measurement follows the MFRS treatment of individual banks.",
+   "term": "Mudarabah Venture"
+  },
+  {
+   "definition": "A sale of an asset in which the acquisition cost and the mark-up are disclosed to the purchaser.",
+   "term": "Murabahah"
+  },
+  {
+   "definition": "An arrangement in which the purchase orderer (purchaser) promises (wa`d) to purchase an identified and specified asset from a seller on murabahah terms once the seller acquires the asset.",
+   "term": "Murabahah to the Purchase Orderer"
+  },
+  {
+   "definition": "Financing using a musyarakah contract structured to reflect a debt-based financing risk profile, in line with the Shariah concept of shirkah al-milk (partnership in joint ownership).",
+   "term": "Musyarakah Financing"
+  },
+  {
+   "definition": "A musyarakah entered into by two or more parties on a particular asset, with the objective of asset acquisition, which allows one partner to gradually acquire the shareholding of the other through an agreed redemption method during the tenure of the contract, based on the principle of shirkah al-milk. Previously known as Shirkah Mutanaqisah.",
+   "term": "Musyarakah Mutanaqisah"
+  },
+  {
+   "definition": "A partnership between two or more parties in which all parties share the profit, apportioned by an agreed ratio, and bear the losses in proportion to their capital participation. Includes musyarakah mutanaqisah with the objective of venturing into profit-generating business activities, governed by the principle of shirkah al-`aqd (contractual partnership). Measurement follows the MFRS treatment of individual banks.",
+   "term": "Musyarakah Venture"
+  },
+  {
+   "definition": "Ijarah financing not classified elsewhere.",
+   "term": "Other Ijarah Financing"
+  },
+  {
+   "definition": "Comprises Ijarah Muntahiyah Bit Tamlik (Hibah).",
+   "term": "Other Ijarah Muntahiyah Bit Tamlik"
+  },
+  {
+   "definition": "Istisna` financing not classified elsewhere.",
+   "term": "Other Istisna` Financing"
+  },
+  {
+   "definition": "Murabahah financing not classified elsewhere.",
+   "term": "Other Murabahah Financing"
+  },
+  {
+   "definition": "Musyarakah financing not classified elsewhere.",
+   "term": "Other Musyarakah Financing"
+  },
+  {
+   "definition": "Qard financing not classified elsewhere.",
+   "term": "Other Qard Financing"
+  },
+  {
+   "definition": "Comprises Bai` Al-Dayn, Bai` As-Salam, Hiwalah, Kafalah, Sarf and Wakalah.",
+   "term": "Other Shariah Contracts"
+  },
+  {
+   "definition": "An arrangement involving two istisna` contracts, in which the second contract has specifications similar to the asset of the first.",
+   "term": "Parallel Istisna`"
+  },
+  {
+   "definition": "A contract in which a lender lends money to a borrower, who is bound to return an equivalent replacement amount to the lender.",
+   "term": "Qard"
+  },
+  {
+   "definition": "Qard financing granted on a standalone basis, not arranged with any other Shariah contract such as ujrah or rahn.",
+   "term": "Qard (Standalone)"
+  },
+  {
+   "definition": "Qard financing secured by collateral under a rahn contract, in which the collateral is used to settle the obligation if the borrower defaults, as in Ar-Rahnu.",
+   "term": "Qard with Rahn"
+  },
+  {
+   "definition": "Qard financing with ujrah (fees) imposed for identified services, facilities or privileges rendered to the customer, which must not in any way relate to the qard contract. The ujrah is not based on the outstanding balance of the financing, nor imposed for extending the financing, late repayment or the exchange of cash for cash at a different value. The outstanding amount may also include charges to cover the direct costs of providing identified services, benefits, facilities or privileges that relate to the qard contract.",
+   "term": "Qard with Ujrah"
+  },
+  {
+   "definition": "Two sale and purchase contracts. In the first, a seller sells an asset to a purchaser on a deferred basis; the purchaser then sells the same asset to a third party on a cash and spot basis.",
+   "term": "Tawarruq"
+  },
+  {
+   "definition": "Outstanding financing, excluding financing sold to Cagamas.",
+   "term": "Total Financing"
+  }
+ ],
+ "description": "Monthly statistics on outstanding financing in the Islamic banking system, by Shariah contract.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "contract_level": 0,
+    "institution_level": 0,
+    "outstanding": 2
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/islamic_financing_contract_monthly.csv",
+   "n_cols": 6,
+   "n_rows": 4914,
+   "size_bytes": 270569,
+   "url": "https://data.bnm.gov.my/dataset/islamic_financing_contract_monthly.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/islamic_financing_contract_monthly.parquet",
+   "n_cols": 6,
+   "n_rows": 4914,
+   "size_bytes": 37354,
+   "url": "https://data.bnm.gov.my/dataset/islamic_financing_contract_monthly.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The reference month of the observation, recorded as a complete calendar date in the ISO 8601-1:2019 extended format (yyyy-mm-dd). By convention, each month is represented by its first day.",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "Islamic banking system as a whole (`islamic_banking_system`) and its parts: Islamic banks (`islamic_banks`) and Islamic banking business carried out by other banks under the Islamic Banking Scheme (`ibs`). Codes are hierarchical. Totals and subtotals are stored alongside their parts, so filter on `institution_level` to avoid double counting: `institution_level == 1` gives the parts that add up to `islamic_banking_system`.",
+   "name": "institution",
+   "title": "Institution",
+   "type": "String",
+   "values": {
+    "ibs": "Islamic Banking Scheme (IBS)",
+    "islamic_banking_system": "Islamic Banking System",
+    "islamic_banks": "Islamic Banks"
+   }
+  },
+  {
+   "description": "Depth of `institution` in its hierarchy (levels 0–1 in this dataset): 0 is a total, 1 the parts of that total, 2 the parts of those, and so on. Summing across levels double counts; the description of `institution` says which rows add up.",
+   "name": "institution_level",
+   "title": "Institution Level",
+   "type": "Integer"
+  },
+  {
+   "description": "Shariah contract under which the financing is extended. Some contracts are split further, e.g. Ijarah into Ijarah Muntahiyah Bit Tamlik (itself split into Ijarah Thumma Al-Bai`, Ijarah Mawsufah fi Zimmah and others) and other Ijarah, and Qard into standalone Qard, Qard with Rahn, Qard with Ujrah and others. Codes are hierarchical: a child's code is usually its parent's code plus a suffix (e.g. `ijarah` > `ijarah_imbt`); children of a single total have no prefix. Codes ending in `_others` (e.g. `ijarah_imbt_others`) are the remainder of their parent. Totals and subtotals are stored alongside their parts, so filter on `contract_level` to avoid double counting: `contract_level == 1` gives the parts that add up to `total`.",
+   "name": "contract",
+   "title": "Shariah Contract",
+   "type": "String",
+   "values": {
+    "bai_inah": "Bai` Inah",
+    "ijarah": "Ijarah Financing",
+    "ijarah_imbt": "Ijarah Muntahiyah Bit Tamlik",
+    "ijarah_imbt_mawsufah_fi_zimmah": "Ijarah Mawsufah fi Zimmah",
+    "ijarah_imbt_others": "Others (Ijarah Muntahiyah Bit Tamlik)",
+    "ijarah_imbt_thumma_al_bai": "Ijarah Thumma Al-Bai`",
+    "ijarah_others": "Others (Ijarah Financing)",
+    "istisna": "Istisna`",
+    "istisna_others": "Others (Istisna`)",
+    "istisna_parallel": "Parallel Istisna`",
+    "murabahah": "Murabahah",
+    "murabahah_others": "Others (Murabahah)",
+    "murabahah_purchase_orderer": "Murabahah to the Purchase Orderer",
+    "musyarakah": "Musyarakah Financing",
+    "musyarakah_mutanaqisah": "Musyarakah Mutanaqisah",
+    "musyarakah_others": "Others (Musyarakah Financing)",
+    "other_contracts": "Others",
+    "qard": "Qard",
+    "qard_others": "Others (Qard)",
+    "qard_standalone": "Qard (Standalone)",
+    "qard_with_rahn": "Qard with Rahn",
+    "qard_with_ujrah": "Qard with Ujrah",
+    "tawarruq": "Tawarruq",
+    "total": "Total Financing",
+    "venture_mudarabah": "Mudarabah Venture",
+    "venture_musyarakah": "Musyarakah Venture"
+   }
+  },
+  {
+   "description": "Depth of `contract` in its hierarchy (levels 0–3 in this dataset): 0 is a total, 1 the parts of that total, 2 the parts of those, and so on. Summing across levels double counts; the description of `contract` says which rows add up.",
+   "name": "contract_level",
+   "title": "Shariah Contract Level",
+   "type": "Integer"
+  },
+  {
+   "description": "Financing outstanding at the end of the month. In ringgit (RM), to the sen; values are not scaled to thousands or millions.",
+   "name": "outstanding",
+   "precision": 2,
+   "title": "Financing Outstanding",
+   "type": "Float"
+  }
+ ],
+ "first_obs": "Jul 2021",
+ "frequency": "MONTHLY",
+ "last_obs": "Sep 2026",
+ "last_updated": "2026-10-30T16:00:00+08:00",
+ "methodology": "This dataset covers the Islamic banking system, comprising Islamic banks and the Islamic Banking Window (IBW) institutions, which are conventional banks and investment banks approved to conduct Islamic banking operations. It provides monthly statistics on financing amounts at month-end, classified by Shariah contract.\n\nThe statistics are compiled in accordance with the reporting requirements introduced in August 2022, which has been revised and expanded the coverage of loan and financing statistics to better reflect developments in the financial sector. These requirements set more accurate data definitions and reporting methodologies, which enhance data quality, granularity and comparability to facilitate data analysis and informed decision-making. The revised series has been extended back to July 2021 to provide a reasonable time series for the analysis of historical trends.",
+ "methodology_pending": false,
+ "next_update": "2026-11-30T16:00:00+08:00",
+ "notes": "1. Series begin in July 2021, the earliest month compiled under the reporting requirements introduced in August 2022. Most loans/financing series show a level shift against data before July 2021 owing to changes in data definitions and reporting methodology, although underlying growth trends remain largely consistent.\n2. Subtotals may not add up to the grand total due to rounding.\n3. Data in Ringgit Malaysia (RM) as reported by reporting institutions.\n4. Latest 6-month data are refreshed monthly, and 12-month data are refreshed on an annual basis in January publication (December data) in order to take into account any historical resubmission performed by reporting institutions.",
+ "partial_note": null,
+ "status": "active",
+ "title": "Monthly Islamic Financing by Shariah Contract"
+}

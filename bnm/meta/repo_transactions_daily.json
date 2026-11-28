@@ -1,0 +1,144 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Daily Repo Transactions",
+  "url": "https://data.bnm.gov.my/data-catalogue/repo_transactions_daily",
+  "year": "2026"
+ },
+ "coverage": null,
+ "data_as_of": "2026-11-27T00:00:00+08:00",
+ "definitions": [
+  {
+   "definition": "Sale of securities with an agreement to buy them back at a set price on a later date; in effect, a loan secured on the securities.",
+   "term": "Repurchase agreement (repo)"
+  },
+  {
+   "definition": "Outright sale of securities with a separate agreement to buy them back on a later date.",
+   "term": "Sell-buy-back agreement (SBBA)"
+  }
+ ],
+ "description": "Every repurchase (repo) and sell-buy-back agreement reported to the Bond Info Hub, one row per deal, with the security, value and maturity dates, tenure, amount and rate.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "amount": 2,
+    "deal": 0,
+    "rate": 2,
+    "tenure_days": 0
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/repo_transactions_daily.csv",
+   "n_cols": 12,
+   "n_rows": 137032,
+   "size_bytes": 15059274,
+   "url": "https://data.bnm.gov.my/dataset/repo_transactions_daily.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/repo_transactions_daily.parquet",
+   "n_cols": 12,
+   "n_rows": 137032,
+   "size_bytes": 1636211,
+   "url": "https://data.bnm.gov.my/dataset/repo_transactions_daily.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The trade date in YYYY-MM-DD format",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "The deal's number within the day, in the order the day's deals are listed.",
+   "name": "deal",
+   "title": "Deal",
+   "type": "Integer"
+  },
+  {
+   "description": "Time the deal was traded, in HH:MM:SS format (Malaysia time).",
+   "name": "time",
+   "title": "Trade Time",
+   "type": "String"
+  },
+  {
+   "description": "Type of the security, as coded (e.g. `MGS` for Malaysian Government Securities, `GII` for Government Investment Issues).",
+   "name": "instrument",
+   "title": "Instrument",
+   "type": "String"
+  },
+  {
+   "description": "Code of the security.",
+   "name": "stock_code",
+   "title": "Stock Code",
+   "type": "String"
+  },
+  {
+   "description": "Description of the security, as published (issue, coupon and maturity).",
+   "name": "stock_description",
+   "title": "Stock Description",
+   "type": "String"
+  },
+  {
+   "description": "Repo or sell-buy-back agreement.",
+   "name": "type",
+   "title": "Agreement Type",
+   "type": "String",
+   "values": {
+    "Repo": "Repo",
+    "SBBA": "Sell-Buy-Back Agreement"
+   }
+  },
+  {
+   "description": "The date the agreement starts, in YYYY-MM-DD format",
+   "name": "value_date",
+   "title": "Value Date",
+   "type": "String"
+  },
+  {
+   "description": "The date the agreement matures, in YYYY-MM-DD format",
+   "name": "maturity_date",
+   "title": "Maturity Date",
+   "type": "String"
+  },
+  {
+   "description": "Tenure of the agreement, in days.",
+   "name": "tenure_days",
+   "title": "Tenure (Days)",
+   "type": "Integer"
+  },
+  {
+   "description": "Amount of the deal. In ringgit (RM), to the sen; values are not scaled to thousands or millions.",
+   "name": "amount",
+   "precision": 2,
+   "title": "Amount",
+   "type": "Float"
+  },
+  {
+   "description": "Rate of the deal. In percent per annum, as published. It is a ratio or rate, so never sum it across rows.",
+   "name": "rate",
+   "precision": 2,
+   "title": "Rate",
+   "type": "Float"
+  }
+ ],
+ "first_obs": "3 Jan 2002",
+ "frequency": "DAILY",
+ "last_obs": "27 Nov 2026",
+ "last_updated": "2026-11-27T18:00:06+08:00",
+ "methodology": "This dataset holds every repo and sell-buy-back agreement reported to the Bond Info Hub from January 2002, one row per deal: when it was traded, the instrument and security, the agreement type, its value and maturity dates and tenure in days, the amount and the rate. Monthly volumes are in Monthly Repo Volume.\n\nEach day's deals are numbered in the order they are listed, and deals that look identical are separate deals.",
+ "methodology_pending": false,
+ "next_update": "2026-11-30T20:00:00+08:00",
+ "notes": "1. The instrument and security description are not given for some deals up to April 2016.",
+ "partial_note": null,
+ "status": "active",
+ "title": "Daily Repo Transactions"
+}

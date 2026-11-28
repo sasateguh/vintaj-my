@@ -1,0 +1,128 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Daily Yield Matrix by Rating",
+  "url": "https://data.bnm.gov.my/data-catalogue/ytm_matrix_daily",
+  "year": "2026"
+ },
+ "coverage": null,
+ "data_as_of": "2026-11-27T00:00:00+08:00",
+ "definitions": null,
+ "description": "Daily yields to maturity of government securities, quasi-government issues and corporate bonds by credit rating, conventional and Islamic, by remaining tenure.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "yield": 2
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/ytm_matrix_daily.csv",
+   "n_cols": 6,
+   "n_rows": 145451,
+   "size_bytes": 6728884,
+   "url": "https://data.bnm.gov.my/dataset/ytm_matrix_daily.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/ytm_matrix_daily.parquet",
+   "n_cols": 6,
+   "n_rows": 145451,
+   "size_bytes": 267987,
+   "url": "https://data.bnm.gov.my/dataset/ytm_matrix_daily.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The reference date of the observation, recorded as a complete calendar date in the ISO 8601-1:2019 extended format (yyyy-mm-dd).",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "Conventional or Islamic securities.",
+   "name": "principle",
+   "title": "Principle",
+   "type": "String",
+   "values": {
+    "conventional": "Conventional",
+    "islamic": "Islamic"
+   }
+  },
+  {
+   "description": "Government, quasi-government or rated corporate securities.",
+   "name": "category",
+   "title": "Category",
+   "type": "String",
+   "values": {
+    "government": "Government",
+    "others": "Corporate, by Rating",
+    "quasi_government": "Quasi-Government"
+   }
+  },
+  {
+   "description": "Government security, quasi-government issue or credit rating.",
+   "name": "security",
+   "title": "Security",
+   "type": "String",
+   "values": {
+    "a1": "A1 / A+",
+    "a2": "A2 / A",
+    "a3": "A3 / A-",
+    "aa1": "AA1 / AA+",
+    "aa2": "AA2 / AA",
+    "aa3": "AA3 / AA-",
+    "aaa": "AAA",
+    "bb_below": "BB and Below",
+    "bbb": "BBB",
+    "cagamas_securities_new": "Cagamas Securities (New)",
+    "cagamas_securities_old": "Cagamas Securities (Old)",
+    "gii": "GII",
+    "khazanah_bond": "Khazanah Bonds",
+    "mgs": "MGS"
+   }
+  },
+  {
+   "description": "Remaining tenure of the securities.",
+   "name": "tenure",
+   "title": "Tenure",
+   "type": "String",
+   "values": {
+    "10y": "10 Years",
+    "15y": "15 Years",
+    "1y": "1 Year",
+    "20y": "20 Years",
+    "2y": "2 Years",
+    "3m": "3 Months",
+    "3y": "3 Years",
+    "5y": "5 Years",
+    "6m": "6 Months",
+    "7y": "7 Years"
+   }
+  },
+  {
+   "description": "Yield to maturity for the security and tenure, as published. In percent per annum, as published. It is a ratio or rate, so never sum it across rows.",
+   "name": "yield",
+   "precision": 2,
+   "title": "Yield",
+   "type": "Float"
+  }
+ ],
+ "first_obs": "7 Jun 2005",
+ "frequency": "DAILY",
+ "last_obs": "27 Nov 2026",
+ "last_updated": "2026-11-27T16:51:09+08:00",
+ "methodology": null,
+ "methodology_pending": true,
+ "next_update": "2026-11-30T18:00:00+08:00",
+ "notes": null,
+ "partial_note": null,
+ "status": "active",
+ "title": "Daily Yield Matrix by Rating"
+}

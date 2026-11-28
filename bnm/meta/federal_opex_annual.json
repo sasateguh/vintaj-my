@@ -1,0 +1,93 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Annual Federal Government Operating Expenditure by Object",
+  "url": "https://data.bnm.gov.my/data-catalogue/federal_opex_annual",
+  "year": "2026"
+ },
+ "coverage": "Federal Government",
+ "data_as_of": "2025-01-01T00:00:00+08:00",
+ "definitions": null,
+ "description": "Federal Government operating expenditure for each year, by object of spending such as emoluments, debt service charges, and subsidies and social assistance.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "object_level": 0,
+    "value": 2
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/federal_opex_annual.csv",
+   "n_cols": 4,
+   "n_rows": 542,
+   "size_bytes": 23686,
+   "url": "https://data.bnm.gov.my/dataset/federal_opex_annual.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/federal_opex_annual.parquet",
+   "n_cols": 4,
+   "n_rows": 542,
+   "size_bytes": 7841,
+   "url": "https://data.bnm.gov.my/dataset/federal_opex_annual.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The reference year of the observation, recorded as a complete calendar date in the ISO 8601-1:2019 extended format (yyyy-mm-dd). By convention, each year is represented by its first day.",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "Object of spending (what the money was spent on). `total` is all operating expenditure. Codes are hierarchical: a child's code is usually its parent's code plus a suffix (e.g. `debt_service_charges` > `debt_service_charges_domestic`); children of a single total have no prefix. Totals and subtotals are stored alongside their parts, so filter on `object_level` to avoid double counting: `object_level == 1` gives the parts that add up to `total`.",
+   "name": "object",
+   "title": "Object",
+   "type": "String",
+   "values": {
+    "asset_acquisition": "Asset acquisition",
+    "debt_service_charges": "Debt service charges",
+    "debt_service_charges_domestic": "Domestic",
+    "debt_service_charges_external": "External",
+    "emoluments": "Emoluments",
+    "grants_transfers": "Grants and transfers",
+    "others": "Others",
+    "retirement_charges": "Retirement charges",
+    "subsidies_social_assistance": "Subsidies and social assistance",
+    "supplies_services": "Supplies and services",
+    "total": "Total"
+   }
+  },
+  {
+   "description": "Depth of `object` in its hierarchy (levels 0–2 in this dataset): 0 is a total, 1 the parts of that total, 2 the parts of those, and so on. Summing across levels double counts; the description of `object` says which rows add up.",
+   "name": "object_level",
+   "title": "Object Level",
+   "type": "Integer"
+  },
+  {
+   "description": "Operating expenditure in the year. In ringgit (RM), to the sen; values are not scaled to thousands or millions.",
+   "name": "value",
+   "precision": 2,
+   "title": "Operating Expenditure",
+   "type": "Float"
+  }
+ ],
+ "first_obs": "1976",
+ "frequency": "YEARLY",
+ "last_obs": "2025",
+ "last_updated": "2026-03-31T16:00:00+08:00",
+ "methodology": "This dataset holds annual data from 1976 on Federal Government operating expenditure by object. Operating expenditure is classified into emoluments, retirement charges, debt service charges, supplies and services, subsidies and social assistance, asset acquisition, grants and transfers, and other expenditure. Debt service charges are further classified into domestic and external charges. All figures are reported as flows for the respective year.\n\nFederal Government finance data are compiled on a modified cash basis using accounting records provided by the Accountant General's Department of Malaysia. The data covers all Federal Government budgetary units, including ministries, departments and judiciary, and exclude state governments, local governments and statutory bodies. Definitions and classification are in accordance with the Government Finance Statistics Manual (GFSM).",
+ "methodology_pending": false,
+ "next_update": "2027-03-31T16:00:00+08:00",
+ "notes": "1. Debt service charges are split into domestic and external from 1980. For 1976 to 1979, only total debt service charges are available.\n2. Federal Government Operating Expenditure includes grants and transfers to state governments as well as public agencies and enterprises.\n3. Other expenditure includes refunds, write-offs and others.\n4. Numbers may not add up to total due to rounding.",
+ "partial_note": null,
+ "status": "active",
+ "title": "Annual Federal Government Operating Expenditure by Object"
+}

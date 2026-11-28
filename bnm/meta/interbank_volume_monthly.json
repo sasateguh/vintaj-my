@@ -1,0 +1,115 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Monthly Interbank Money Market Volume",
+  "url": "https://data.bnm.gov.my/data-catalogue/interbank_volume_monthly",
+  "year": "2026"
+ },
+ "coverage": null,
+ "data_as_of": "2026-09-01T00:00:00+08:00",
+ "definitions": [
+  {
+   "definition": "Short-term notes and bonds issued by Cagamas Berhad, the national mortgage corporation.",
+   "term": "Cagamas notes and bonds"
+  },
+  {
+   "definition": "Bonds issued by Khazanah Nasional Berhad, wholly owned by the Ministry of Finance, mainly for benchmarking.",
+   "term": "Khazanah bonds"
+  },
+  {
+   "definition": "Tradable certificate of deposit issued by a banking institution.",
+   "term": "Negotiable instrument of deposit (NID)"
+  }
+ ],
+ "description": "Monthly volume of interbank money market transactions, for interbank deposits by tenure and for money market instruments by type.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "instrument_level": 0,
+    "value": 2
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/interbank_volume_monthly.csv",
+   "n_cols": 4,
+   "n_rows": 7620,
+   "size_bytes": 398527,
+   "url": "https://data.bnm.gov.my/dataset/interbank_volume_monthly.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/interbank_volume_monthly.parquet",
+   "n_cols": 4,
+   "n_rows": 7620,
+   "size_bytes": 51430,
+   "url": "https://data.bnm.gov.my/dataset/interbank_volume_monthly.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The reference month of the observation, recorded as a complete calendar date in the ISO 8601-1:2019 extended format (yyyy-mm-dd). By convention, each month is represented by its first day.",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "Interbank deposits by tenure, or money market instruments by type; `total` is the grand total of both. Codes are hierarchical: a child's code is usually its parent's code plus a suffix (e.g. `interbank_deposits` > `interbank_deposits_overnight`); children of a single total have no prefix. Codes ending in `_others` (e.g. `interbank_deposits_others`) are the remainder of their parent. Totals and subtotals are stored alongside their parts, so filter on `instrument_level` to avoid double counting: `instrument_level == 1` gives the parts that add up to `total`.",
+   "name": "instrument",
+   "title": "Instrument",
+   "type": "String",
+   "values": {
+    "interbank_deposits": "Interbank Deposit",
+    "interbank_deposits_1_month": "1 Month",
+    "interbank_deposits_1_week": "1 Week",
+    "interbank_deposits_1_year": "1 Year",
+    "interbank_deposits_2_months": "2 Months",
+    "interbank_deposits_3_months": "3 Months",
+    "interbank_deposits_6_months": "6 Months",
+    "interbank_deposits_others": "Others",
+    "interbank_deposits_overnight": "Overnight",
+    "interbank_deposits_weekend": "Weekend",
+    "money_market_instruments": "Money Market Instrument",
+    "money_market_instruments_bank_negara_bills": "Bank Negara Bills",
+    "money_market_instruments_bankers_acceptances": "Banker's Acceptance",
+    "money_market_instruments_cagamas_bonds": "Cagamas Bonds",
+    "money_market_instruments_cagamas_notes": "Cagamas Notes",
+    "money_market_instruments_khazanah_bonds": "Khazanah Bonds",
+    "money_market_instruments_mgs": "Malaysian Government Securities",
+    "money_market_instruments_nids": "Negotiable Instrument of Deposit",
+    "money_market_instruments_treasury_bills": "Malaysian Treasury Bills",
+    "total": "Grand Total"
+   }
+  },
+  {
+   "description": "Depth of `instrument` in its hierarchy (levels 0–2 in this dataset): 0 is a total, 1 the parts of that total, 2 the parts of those, and so on. Summing across levels double counts; the description of `instrument` says which rows add up.",
+   "name": "instrument_level",
+   "title": "Instrument Level",
+   "type": "Integer"
+  },
+  {
+   "description": "Volume of transactions in the month. In ringgit (RM), to the sen; values are not scaled to thousands or millions.",
+   "name": "value",
+   "precision": 2,
+   "title": "Value",
+   "type": "Float"
+  }
+ ],
+ "first_obs": "Jan 1995",
+ "frequency": "MONTHLY",
+ "last_obs": "Sep 2026",
+ "last_updated": "2026-10-30T16:00:00+08:00",
+ "methodology": "This dataset holds the monthly volume of interbank deposits by tenure and of interbank trading in money market instruments by type. The volume of transactions in the interbank money market, in which banking institutions lend to and borrow from one another and trade money market instruments, is compiled from internal systems.",
+ "methodology_pending": false,
+ "next_update": "2026-11-30T16:00:00+08:00",
+ "notes": "1. Bank Negara Bills include Bank Negara Interbank Bills (BNIB) from January 2018.\n2. Figures for the latest two years are subject to revision.",
+ "partial_note": null,
+ "status": "active",
+ "title": "Monthly Interbank Money Market Volume"
+}

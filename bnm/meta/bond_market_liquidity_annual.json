@@ -1,0 +1,104 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Annual Bond Market Liquidity",
+  "url": "https://data.bnm.gov.my/data-catalogue/bond_market_liquidity_annual",
+  "year": "2026"
+ },
+ "coverage": null,
+ "data_as_of": "2026-01-01T00:00:00+08:00",
+ "definitions": null,
+ "description": "Annual turnover and average amount outstanding of conventional and Islamic ringgit debt securities, by issuer, with the market liquidity ratio.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "average_outstanding": 0,
+    "liquidity_ratio": 2,
+    "turnover": 0
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/bond_market_liquidity_annual.csv",
+   "n_cols": 6,
+   "n_rows": 180,
+   "size_bytes": 9941,
+   "url": "https://data.bnm.gov.my/dataset/bond_market_liquidity_annual.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/bond_market_liquidity_annual.parquet",
+   "n_cols": 6,
+   "n_rows": 180,
+   "size_bytes": 7830,
+   "url": "https://data.bnm.gov.my/dataset/bond_market_liquidity_annual.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The reference year of the observation, recorded as a complete calendar date in the ISO 8601-1:2019 extended format (yyyy-mm-dd). By convention, each year is represented by its first day.",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "Conventional or Islamic securities.",
+   "name": "principle",
+   "title": "Principle",
+   "type": "String",
+   "values": {
+    "conventional": "Conventional",
+    "islamic": "Islamic"
+   }
+  },
+  {
+   "description": "Issuer of the securities: the government, BNM or others (all other issuers).",
+   "name": "issuer",
+   "title": "Issuer",
+   "type": "String",
+   "values": {
+    "bnm": "BNM",
+    "government": "Government",
+    "others": "Others"
+   }
+  },
+  {
+   "description": "Value of the securities traded in the year. In ringgit (RM); values are not scaled to thousands or millions.",
+   "name": "turnover",
+   "precision": 0,
+   "title": "Turnover",
+   "type": "Float"
+  },
+  {
+   "description": "Average amount of the securities outstanding in the year. In ringgit (RM); values are not scaled to thousands or millions.",
+   "name": "average_outstanding",
+   "precision": 0,
+   "title": "Average Outstanding",
+   "type": "Float"
+  },
+  {
+   "description": "Turnover as a percentage of the average amount outstanding, as published. In percent. It is a ratio or rate, so never sum it across rows.",
+   "name": "liquidity_ratio",
+   "precision": 2,
+   "title": "Liquidity Ratio",
+   "type": "Float"
+  }
+ ],
+ "first_obs": "1997",
+ "frequency": "YEARLY",
+ "last_obs": "2026",
+ "last_updated": "2026-10-20T04:11:33+08:00",
+ "methodology": "This dataset holds, for each year from 1997, the turnover and average amount outstanding of conventional and Islamic ringgit debt securities issued by the government, BNM and other issuers, with the market liquidity ratio: turnover as a percentage of the average amount outstanding, as published.\n\nThe figures are published on the Bond Info Hub; amounts are published in RM million, to two decimals, and are given here in ringgit.",
+ "methodology_pending": false,
+ "next_update": "2026-11-30T22:00:00+08:00",
+ "notes": "1. There is no total across issuers or across conventional and Islamic securities.\n2. The liquidity ratio is 0 where the average amount outstanding is 0.\n3. The current year's figures may be incomplete.",
+ "partial_note": null,
+ "status": "active",
+ "title": "Annual Bond Market Liquidity"
+}

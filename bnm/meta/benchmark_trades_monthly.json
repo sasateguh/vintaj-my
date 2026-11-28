@@ -1,0 +1,120 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Monthly Benchmark MGS and GII Trades",
+  "url": "https://data.bnm.gov.my/data-catalogue/benchmark_trades_monthly",
+  "year": "2026"
+ },
+ "coverage": null,
+ "data_as_of": "2026-10-01T00:00:00+08:00",
+ "definitions": null,
+ "description": "Monthly average and end-of-period traded yields, and total volume traded, of benchmark Malaysian Government Securities (MGS) and Government Investment Issues (GII), by remaining tenure.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "average": 3,
+    "end_of_period": 2,
+    "volume": 2
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/benchmark_trades_monthly.csv",
+   "n_cols": 6,
+   "n_rows": 1017,
+   "size_bytes": 39959,
+   "url": "https://data.bnm.gov.my/dataset/benchmark_trades_monthly.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/benchmark_trades_monthly.parquet",
+   "n_cols": 6,
+   "n_rows": 1017,
+   "size_bytes": 18829,
+   "url": "https://data.bnm.gov.my/dataset/benchmark_trades_monthly.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The reference month of the observation, recorded as a complete calendar date in the ISO 8601-1:2019 extended format (yyyy-mm-dd). By convention, each month is represented by its first day.",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "The government securities programme: Malaysian Government Securities (`mgs`) or Government Investment Issues (`gii`).",
+   "name": "instrument",
+   "title": "Instrument",
+   "type": "String",
+   "values": {
+    "gii": "GII",
+    "mgs": "MGS"
+   }
+  },
+  {
+   "description": "Remaining tenure of the benchmark issues, as labelled.",
+   "name": "tenure",
+   "title": "Tenure",
+   "type": "String",
+   "values": {
+    "10yr": "10 Years",
+    "13yr": "13 Years",
+    "14yr": "14 Years",
+    "15yr": "15 Years",
+    "18yr": "18 Years",
+    "19yr": "19 Years",
+    "1yr": "1 Year",
+    "20yr": "20 Years",
+    "28yr": "28 Years",
+    "29yr": "29 Years",
+    "2yr": "2 Years",
+    "30yr": "30 Years",
+    "3yr": "3 Years",
+    "4yr": "4 Years",
+    "5yr": "5 Years",
+    "6yr": "6 Years",
+    "7yr": "7 Years",
+    "8yr": "8 Years",
+    "9yr": "9 Years"
+   }
+  },
+  {
+   "description": "The mean of the month's daily traded yields. In percent per annum. It is a ratio or rate, so never sum it across rows.",
+   "name": "average",
+   "precision": 3,
+   "title": "Yield, Average",
+   "type": "Float"
+  },
+  {
+   "description": "The last recorded traded yield of the month. In percent per annum, as published. It is a ratio or rate, so never sum it across rows.",
+   "name": "end_of_period",
+   "precision": 2,
+   "title": "Yield, End of Period",
+   "type": "Float"
+  },
+  {
+   "description": "Total volume traded in the month. In ringgit (RM), to the sen; values are not scaled to thousands or millions.",
+   "name": "volume",
+   "precision": 2,
+   "title": "Volume",
+   "type": "Float"
+  }
+ ],
+ "first_obs": "Jul 2014",
+ "frequency": "MONTHLY",
+ "last_obs": "Oct 2026",
+ "last_updated": "2026-11-02T18:30:24+08:00",
+ "methodology": null,
+ "methodology_pending": true,
+ "next_update": "2026-12-01T12:00:00+08:00",
+ "notes": null,
+ "partial_note": null,
+ "status": "active",
+ "title": "Monthly Benchmark MGS and GII Trades"
+}

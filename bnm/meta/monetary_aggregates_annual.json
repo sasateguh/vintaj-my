@@ -1,0 +1,131 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Annual Monetary Aggregates",
+  "url": "https://data.bnm.gov.my/data-catalogue/monetary_aggregates_annual",
+  "year": "2026"
+ },
+ "coverage": "BNM, commercial banks, Islamic banks and investment banks",
+ "data_as_of": "2025-01-01T00:00:00+08:00",
+ "definitions": [
+  {
+   "definition": "Currency in circulation plus demand deposits.",
+   "term": "M1"
+  },
+  {
+   "definition": "M1 plus narrow quasi-money.",
+   "term": "M2"
+  },
+  {
+   "definition": "M2 plus deposits placed with other banking institutions. Equivalently, transaction balances plus broad quasi-money.",
+   "term": "M3"
+  },
+  {
+   "definition": "Savings and fixed deposits, NIDs, repos, foreign currency deposits and other deposits placed by the non-bank private sector and investment banks with commercial banks and Islamic banks, excluding placements among those banks.",
+   "term": "Narrow quasi-money"
+  },
+  {
+   "definition": "Deposits and deposit instruments placed by the non-bank private sector with investment banks, excluding placements among banking institutions.",
+   "term": "Deposits placed with other banking institutions"
+  },
+  {
+   "definition": "Notes and coins issued by BNM and held outside the banking system.",
+   "term": "Currency in circulation"
+  },
+  {
+   "definition": "Deposits withdrawable on demand and transferable by cheque or other payment instruments.",
+   "term": "Demand deposits"
+  },
+  {
+   "definition": "Deposits placed in savings accounts, withdrawable subject to the terms and conditions of the account.",
+   "term": "Savings deposits"
+  },
+  {
+   "definition": "Deposits placed for a specified period, withdrawable on maturity or subject to applicable conditions.",
+   "term": "Fixed deposits"
+  },
+  {
+   "definition": "Transferable deposit instrument issued by a banking institution for a specified amount and maturity.",
+   "term": "Negotiable instrument of deposit (NID)"
+  },
+  {
+   "definition": "Funds obtained or placed under repurchase agreements, involving the sale and subsequent repurchase of securities.",
+   "term": "Repos"
+  },
+  {
+   "definition": "Deposits denominated in foreign currencies and placed with banking institutions.",
+   "term": "Foreign currency deposits"
+  },
+  {
+   "definition": "Deposits not classified as demand, savings, fixed or foreign currency deposits.",
+   "term": "Other deposits"
+  }
+ ],
+ "description": "Annual money supply in Malaysia: narrow money (M1), M2 and broad money (M3), at the end of each year.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "value": 2
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/monetary_aggregates_annual.csv",
+   "n_cols": 3,
+   "n_rows": 167,
+   "size_bytes": 4627,
+   "url": "https://data.bnm.gov.my/dataset/monetary_aggregates_annual.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/monetary_aggregates_annual.parquet",
+   "n_cols": 3,
+   "n_rows": 167,
+   "size_bytes": 4039,
+   "url": "https://data.bnm.gov.my/dataset/monetary_aggregates_annual.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The reference year of the observation, recorded as a complete calendar date in the ISO 8601-1:2019 extended format (yyyy-mm-dd). By convention, each year is represented by its first day.",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "Monetary aggregate: `m1`, `m2` or `m3`. Each one contains the narrower ones, so they do not add up to anything.",
+   "name": "aggregate",
+   "title": "Aggregate",
+   "type": "String",
+   "values": {
+    "m1": "M1",
+    "m2": "M2",
+    "m3": "M3"
+   }
+  },
+  {
+   "description": "Outstanding amount at the end of December of the year. In ringgit (RM), to the sen; values are not scaled to thousands or millions. It is a level at a point in time (a stock), so do not sum it across dates.",
+   "name": "value",
+   "precision": 2,
+   "title": "Value",
+   "type": "Float"
+  }
+ ],
+ "first_obs": "1969",
+ "frequency": "YEARLY",
+ "last_obs": "2025",
+ "last_updated": "2026-01-30T16:00:00+08:00",
+ "methodology": "This dataset contains M1 and M2 at the end of each year from 1969, and M3 from 1973.",
+ "methodology_pending": false,
+ "next_update": "2027-01-29T16:00:00+08:00",
+ "notes": "1. From December 1996, the aggregates are compiled under a new statistical reporting system.\n2. In April 2007, M3 was revised to include \"other deposits\" from December 1999 onwards.\n3. During the period 2004-2005, there was an industry wide merger between finance companies and commercial banks affecting \"deposits placed with other banking institutions\" and \"narrow quasi-money\".\n4. From January 2013, the compilation uses data collected based on the new statistical taxonomy aligned with IFRS. Data prior to January 2013 were mapped from the previous taxonomy to the new taxonomy as an attempt to provide a longer data series to facilitate analysis of historical trends. Nevertheless, users should recognise that there is a break in the historical trend between December 2012 and January 2013, especially when studying components at a more granular level.\n5. In June 2019, the data was revised arising from the 'acquisition exercise' of Asian Finance Bank Berhad by Malaysia Building Society Berhad to form MBSB Bank Berhad. The revised data refers to data from April 2018 onwards.\n6. Deposits placed with other banking institutions does not include inter-placement of deposits between these institutions.\n7. Figures for the latest two years are subject to revision.",
+ "partial_note": null,
+ "status": "active",
+ "title": "Annual Monetary Aggregates"
+}

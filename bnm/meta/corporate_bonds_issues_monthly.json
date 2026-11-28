@@ -1,0 +1,97 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Monthly Corporate Bond and Sukuk Issues",
+  "url": "https://data.bnm.gov.my/data-catalogue/corporate_bonds_issues_monthly",
+  "year": "2026"
+ },
+ "coverage": null,
+ "data_as_of": "2026-09-01T00:00:00+08:00",
+ "definitions": [
+  {
+   "definition": "Securitised mortgage-backed bonds issued by the national mortgage corporation, Cagamas Berhad.",
+   "term": "Cagamas bonds"
+  }
+ ],
+ "description": "Monthly new issues of corporate bonds and sukuk, by economic sector of the issuer.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "sector_level": 0,
+    "value": 2
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/corporate_bonds_issues_monthly.csv",
+   "n_cols": 4,
+   "n_rows": 3210,
+   "size_bytes": 139834,
+   "url": "https://data.bnm.gov.my/dataset/corporate_bonds_issues_monthly.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/corporate_bonds_issues_monthly.parquet",
+   "n_cols": 4,
+   "n_rows": 3210,
+   "size_bytes": 19484,
+   "url": "https://data.bnm.gov.my/dataset/corporate_bonds_issues_monthly.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The reference month of the observation, recorded as a complete calendar date in the ISO 8601-1:2019 extended format (yyyy-mm-dd). By convention, each month is represented by its first day.",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "Economic sector of the issuer; `total` covers all sectors. Codes are hierarchical. Totals and subtotals are stored alongside their parts, so filter on `sector_level` to avoid double counting: `sector_level == 1` gives the parts that add up to `total`.",
+   "name": "sector",
+   "title": "Sector",
+   "type": "String",
+   "values": {
+    "agriculture_forestry_fishing": "Agriculture, Forestry and Fishing",
+    "construction": "Construction",
+    "electricity_gas_water": "Electricity, Gas and Water",
+    "finance_insurance_real_estate_business": "Finance, Insurance, Real Estate and Business Services",
+    "government_other_services": "Government and Other Services",
+    "manufacturing": "Manufacturing",
+    "mining_quarrying": "Mining and Quarrying",
+    "total": "Total",
+    "transport_storage_communications": "Transport, Storage and Communications",
+    "wholesale_retail_hotels_restaurants": "Wholesale, Retail Trade, Hotels and Restaurants"
+   }
+  },
+  {
+   "description": "Depth of `sector` in its hierarchy (levels 0–1 in this dataset): 0 is a total, 1 the parts of that total, 2 the parts of those, and so on. Summing across levels double counts; the description of `sector` says which rows add up.",
+   "name": "sector_level",
+   "title": "Sector Level",
+   "type": "Integer"
+  },
+  {
+   "description": "Amount of new issues in the month. In ringgit (RM), to the sen; values are not scaled to thousands or millions.",
+   "name": "value",
+   "precision": 2,
+   "title": "Value",
+   "type": "Float"
+  }
+ ],
+ "first_obs": "Jan 2000",
+ "frequency": "MONTHLY",
+ "last_obs": "Sep 2026",
+ "last_updated": "2026-10-30T16:00:00+08:00",
+ "methodology": "This dataset holds new issues of corporate bonds and sukuk, excluding Cagamas bonds, by sector.\n\nSectors are classified following the National Accounts (Gross Domestic Product) Classification by Economic Activity. New issues of private debt securities are the gross funds raised by issuers operating in each sector. They do not reflect the purposes for which the proceeds are used.",
+ "methodology_pending": false,
+ "next_update": "2026-11-30T16:00:00+08:00",
+ "notes": "1. Corporate bonds and sukuk exclude short-term papers issued under conventional and Islamic principles.",
+ "partial_note": null,
+ "status": "active",
+ "title": "Monthly Corporate Bond and Sukuk Issues"
+}

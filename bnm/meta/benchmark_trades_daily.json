@@ -1,0 +1,116 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Daily Benchmark MGS and GII Trades",
+  "url": "https://data.bnm.gov.my/data-catalogue/benchmark_trades_daily",
+  "year": "2026"
+ },
+ "coverage": null,
+ "data_as_of": "2026-11-27T00:00:00+08:00",
+ "definitions": null,
+ "description": "Daily price, yield and volume traded of benchmark Malaysian Government Securities (MGS) and Government Investment Issues (GII), by remaining tenure and security.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "price": 2,
+    "volume": 2,
+    "yield": 2
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/benchmark_trades_daily.csv",
+   "n_cols": 6,
+   "n_rows": 9397,
+   "size_bytes": 410910,
+   "url": "https://data.bnm.gov.my/dataset/benchmark_trades_daily.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/benchmark_trades_daily.parquet",
+   "n_cols": 6,
+   "n_rows": 9397,
+   "size_bytes": 87253,
+   "url": "https://data.bnm.gov.my/dataset/benchmark_trades_daily.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The reference date of the observation, recorded as a complete calendar date in the ISO 8601-1:2019 extended format (yyyy-mm-dd).",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "Remaining tenure of the benchmark issue, as labelled.",
+   "name": "tenure",
+   "title": "Tenure",
+   "type": "String",
+   "values": {
+    "10yr": "10 Years",
+    "13yr": "13 Years",
+    "14yr": "14 Years",
+    "15yr": "15 Years",
+    "18yr": "18 Years",
+    "19yr": "19 Years",
+    "1yr": "1 Year",
+    "20yr": "20 Years",
+    "28yr": "28 Years",
+    "29yr": "29 Years",
+    "2yr": "2 Years",
+    "30yr": "30 Years",
+    "3yr": "3 Years",
+    "4yr": "4 Years",
+    "5yr": "5 Years",
+    "6yr": "6 Years",
+    "7yr": "7 Years",
+    "8yr": "8 Years",
+    "9yr": "9 Years"
+   }
+  },
+  {
+   "description": "Stock code for the issue. MGS codes begin with M and GII codes with G.",
+   "name": "stock_code",
+   "title": "Stock Code",
+   "type": "String"
+  },
+  {
+   "description": "Price at which the issue traded on the day. In ringgit per RM100 nominal value. It is a price, so never sum it across rows.",
+   "name": "price",
+   "precision": 2,
+   "title": "Price",
+   "type": "Float"
+  },
+  {
+   "description": "Yield at which the issue traded on the day. In percent per annum, as published. It is a ratio or rate, so never sum it across rows.",
+   "name": "yield",
+   "precision": 2,
+   "title": "Yield",
+   "type": "Float"
+  },
+  {
+   "description": "Volume of the issue traded on the day. In ringgit (RM), to the sen; values are not scaled to thousands or millions.",
+   "name": "volume",
+   "precision": 2,
+   "title": "Volume",
+   "type": "Float"
+  }
+ ],
+ "first_obs": "1 Jul 2014",
+ "frequency": "DAILY",
+ "last_obs": "27 Nov 2026",
+ "last_updated": "2026-11-27T18:30:05+08:00",
+ "methodology": null,
+ "methodology_pending": true,
+ "next_update": "2026-11-30T20:00:00+08:00",
+ "notes": null,
+ "partial_note": null,
+ "status": "active",
+ "title": "Daily Benchmark MGS and GII Trades"
+}

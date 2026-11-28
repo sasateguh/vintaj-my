@@ -1,0 +1,105 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Monthly Cheques Cleared and Returned",
+  "url": "https://data.bnm.gov.my/data-catalogue/cheques_monthly",
+  "year": "2026"
+ },
+ "coverage": "PayNet's national cheque clearing system",
+ "data_as_of": "2026-09-01T00:00:00+08:00",
+ "definitions": [
+  {
+   "definition": "Cheque presented through the cheque clearing system and accepted by the drawee bank for settlement.",
+   "term": "Cheque cleared"
+  },
+  {
+   "definition": "Cheque presented for clearing and returned unpaid by the paying bank.",
+   "term": "Returned cheque"
+  },
+  {
+   "definition": "Returned because the drawer's account did not hold enough funds to pay the cheque.",
+   "term": "Returned for insufficient funds"
+  }
+ ],
+ "description": "Monthly number and value of cheques cleared and returned in Malaysia, including cheques returned for insufficient funds.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "status_level": 0,
+    "value": 2,
+    "volume": 0
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/cheques_monthly.csv",
+   "n_cols": 5,
+   "n_rows": 699,
+   "size_bytes": 35483,
+   "url": "https://data.bnm.gov.my/dataset/cheques_monthly.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/cheques_monthly.parquet",
+   "n_cols": 5,
+   "n_rows": 699,
+   "size_bytes": 16224,
+   "url": "https://data.bnm.gov.my/dataset/cheques_monthly.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The reference month of the observation, recorded as a complete calendar date in the ISO 8601-1:2019 extended format (yyyy-mm-dd). By convention, each month is represented by its first day.",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "Whether the cheques were cleared or returned. `cleared` and `returned` are two separate totals, not parts of one total, so do not add them together. `returned_of_which_insufficient_funds` is the part of returned cheques that were returned for insufficient funds. Returned cheques are published from 2009 only; earlier years have no `returned` rows. Codes are hierarchical. Level-0 codes are separate items with no parts stored below them. Codes containing `_of_which_` (e.g. `returned_of_which_insufficient_funds`) are memo ('of which') items: a subset of their parent shown for information. They have no level (`status_level` is empty) and are not part of any sum.",
+   "name": "status",
+   "title": "Status",
+   "type": "String",
+   "values": {
+    "cleared": "Cleared",
+    "returned": "Returned",
+    "returned_of_which_insufficient_funds": "Returned: of which Insufficient Funds"
+   }
+  },
+  {
+   "description": "Depth of `status` in its hierarchy (only level 0 in this dataset): 0 is a total, 1 the parts of that total, 2 the parts of those, and so on. Summing across levels double counts; the description of `status` says which rows add up. Memo ('of which') items have no level: the value is empty.",
+   "name": "status_level",
+   "title": "Status Level",
+   "type": "Integer"
+  },
+  {
+   "description": "Number of cheques in the month. A count, in whole numbers.",
+   "name": "volume",
+   "title": "Volume",
+   "type": "Integer"
+  },
+  {
+   "description": "Total value of the cheques in the month. In ringgit (RM), to the sen; values are not scaled to thousands or millions.",
+   "name": "value",
+   "precision": 2,
+   "title": "Value",
+   "type": "Float"
+  }
+ ],
+ "first_obs": "Jan 2004",
+ "frequency": "MONTHLY",
+ "last_obs": "Sep 2026",
+ "last_updated": "2026-10-30T16:00:00+08:00",
+ "methodology": "BNM compiles statistics on cheques cleared and cheques returned from data provided by Payments Network Malaysia Sdn Bhd (PayNet), which operates the national image-based cheque clearing system.",
+ "methodology_pending": false,
+ "next_update": "2026-11-30T16:00:00+08:00",
+ "notes": "1. Cheques cleared are available from January 2004. Returned cheques, and those returned for insufficient funds, are available from January 2009.\n2. From July 2009, refers to total cheques cleared via the National Electronic Cheque Information Clearing System (eSPICK).\n3. Figures for the latest two years are subject to revision.",
+ "partial_note": null,
+ "status": "active",
+ "title": "Monthly Cheques Cleared and Returned"
+}

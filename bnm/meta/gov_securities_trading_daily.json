@@ -1,0 +1,154 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Daily Government Securities Trading",
+  "url": "https://data.bnm.gov.my/data-catalogue/gov_securities_trading_daily",
+  "year": "2026"
+ },
+ "coverage": null,
+ "data_as_of": "2026-11-27T00:00:00+08:00",
+ "definitions": null,
+ "description": "Daily high, low and closing price and yield, and volume traded, of each Malaysian government security, with its coupon, maturity and whether it is a benchmark issue.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "close_price": 3,
+    "close_yield": 2,
+    "coupon": 3,
+    "high_price": 3,
+    "high_yield": 2,
+    "listing": 0,
+    "low_price": 3,
+    "low_yield": 2,
+    "volume": 0
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/gov_securities_trading_daily.csv",
+   "n_cols": 14,
+   "n_rows": 163209,
+   "size_bytes": 14332175,
+   "url": "https://data.bnm.gov.my/dataset/gov_securities_trading_daily.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/gov_securities_trading_daily.parquet",
+   "n_cols": 14,
+   "n_rows": 163209,
+   "size_bytes": 2124073,
+   "url": "https://data.bnm.gov.my/dataset/gov_securities_trading_daily.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The reference date of the observation, recorded as a complete calendar date in the ISO 8601-1:2019 extended format (yyyy-mm-dd).",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "Stock code for the security. MGS codes begin with M and GII codes with G.",
+   "name": "stock_code",
+   "title": "Stock Code",
+   "type": "String"
+  },
+  {
+   "description": "Number of the security's listing on the day, in the published order: 1, or 2 on the few days a security is listed twice. With `date` and `stock_code`, it identifies a row.",
+   "name": "listing",
+   "title": "Listing",
+   "type": "Integer"
+  },
+  {
+   "description": "Short name of the security, as given.",
+   "name": "short_name",
+   "title": "Short Name",
+   "type": "String"
+  },
+  {
+   "description": "Coupon or profit rate of the security. In percent per annum, as published. It is a ratio or rate, so never sum it across rows.",
+   "name": "coupon",
+   "precision": 3,
+   "title": "Coupon",
+   "type": "Float"
+  },
+  {
+   "description": "Date the security matures, in YYYY-MM-DD format.",
+   "name": "maturity_date",
+   "title": "Maturity Date",
+   "type": "String"
+  },
+  {
+   "description": "Whether the security is a benchmark issue on the day.",
+   "name": "benchmark",
+   "title": "Benchmark",
+   "type": "String"
+  },
+  {
+   "description": "Highest price at which the security traded on the day. In ringgit per RM100 nominal value; empty where none was given. It is a price, so never sum it across rows.",
+   "name": "high_price",
+   "precision": 3,
+   "title": "High Price",
+   "type": "Float"
+  },
+  {
+   "description": "Lowest price at which the security traded on the day. In ringgit per RM100 nominal value; empty where none was given. It is a price, so never sum it across rows.",
+   "name": "low_price",
+   "precision": 3,
+   "title": "Low Price",
+   "type": "Float"
+  },
+  {
+   "description": "Closing price of the security on the day. In ringgit per RM100 nominal value; empty where none was given. It is a price, so never sum it across rows.",
+   "name": "close_price",
+   "precision": 3,
+   "title": "Close Price",
+   "type": "Float"
+  },
+  {
+   "description": "Highest yield at which the security traded on the day. In percent per annum, as published; empty where none was given. It is a ratio or rate, so never sum it across rows.",
+   "name": "high_yield",
+   "precision": 2,
+   "title": "High Yield",
+   "type": "Float"
+  },
+  {
+   "description": "Lowest yield at which the security traded on the day. In percent per annum, as published; empty where none was given. It is a ratio or rate, so never sum it across rows.",
+   "name": "low_yield",
+   "precision": 2,
+   "title": "Low Yield",
+   "type": "Float"
+  },
+  {
+   "description": "Closing yield of the security on the day. In percent per annum, as published; empty where none was given. It is a ratio or rate, so never sum it across rows.",
+   "name": "close_yield",
+   "precision": 2,
+   "title": "Close Yield",
+   "type": "Float"
+  },
+  {
+   "description": "Volume of the security traded on the day. In ringgit (RM); values are not scaled to thousands or millions.",
+   "name": "volume",
+   "precision": 0,
+   "title": "Volume",
+   "type": "Float"
+  }
+ ],
+ "first_obs": "1 Dec 1997",
+ "frequency": "DAILY",
+ "last_obs": "27 Nov 2026",
+ "last_updated": "2026-11-27T17:10:07+08:00",
+ "methodology": null,
+ "methodology_pending": true,
+ "next_update": "2026-11-30T18:00:00+08:00",
+ "notes": null,
+ "partial_note": null,
+ "status": "active",
+ "title": "Daily Government Securities Trading"
+}

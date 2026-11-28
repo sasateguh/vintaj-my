@@ -1,0 +1,119 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Monthly Yield Curves",
+  "url": "https://data.bnm.gov.my/data-catalogue/yield_curves_monthly",
+  "year": "2026"
+ },
+ "coverage": null,
+ "data_as_of": "2026-10-01T00:00:00+08:00",
+ "definitions": null,
+ "description": "Monthly yield curves of conventional and Islamic government, quasi-government and rated corporate securities, by remaining tenure, at the end of each month and as the month's average.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "average": 3,
+    "end_of_period": 3
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/yield_curves_monthly.csv",
+   "n_cols": 6,
+   "n_rows": 12516,
+   "size_bytes": 536345,
+   "url": "https://data.bnm.gov.my/dataset/yield_curves_monthly.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/yield_curves_monthly.parquet",
+   "n_cols": 6,
+   "n_rows": 12516,
+   "size_bytes": 90567,
+   "url": "https://data.bnm.gov.my/dataset/yield_curves_monthly.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The reference month of the observation, recorded as a complete calendar date in the ISO 8601-1:2019 extended format (yyyy-mm-dd). By convention, each month is represented by its first day.",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "Conventional or Islamic securities.",
+   "name": "principle",
+   "title": "Principle",
+   "type": "String",
+   "values": {
+    "conventional": "Conventional",
+    "islamic": "Islamic"
+   }
+  },
+  {
+   "description": "Issuer or credit rating of the curve: Malaysian Government Securities (`mgs`), Government Investment Issues (`gii`), the quasi-government issuers Cagamas (`cagamas`) and Khazanah (`khazanah`), or corporate bonds rated AAA (`aaa`), AA1 (`aa1`), A1 (`a1`) or BBB (`bbb`).",
+   "name": "curve",
+   "title": "Curve",
+   "type": "String",
+   "values": {
+    "a1": "A1 / A+",
+    "aa1": "AA1 / AA+",
+    "aaa": "AAA",
+    "bbb": "BBB",
+    "cagamas": "Cagamas",
+    "gii": "GII",
+    "khazanah": "Khazanah",
+    "mgs": "MGS"
+   }
+  },
+  {
+   "description": "Remaining tenure of the securities.",
+   "name": "tenure",
+   "title": "Tenure",
+   "type": "String",
+   "values": {
+    "10y": "10 Years",
+    "15y": "15 Years",
+    "1y": "1 Year",
+    "20y": "20 Years",
+    "2y": "2 Years",
+    "3m": "3 Months",
+    "3y": "3 Years",
+    "5y": "5 Years",
+    "6m": "6 Months",
+    "7y": "7 Years"
+   }
+  },
+  {
+   "description": "The mean of the month's daily yields. In percent per annum, as published. It is a ratio or rate, so never sum it across rows.",
+   "name": "average",
+   "precision": 3,
+   "title": "Yield, Average",
+   "type": "Float"
+  },
+  {
+   "description": "The last recorded yield of the month. In percent per annum, as published. It is a ratio or rate, so never sum it across rows.",
+   "name": "end_of_period",
+   "precision": 3,
+   "title": "Yield, End of Period",
+   "type": "Float"
+  }
+ ],
+ "first_obs": "Jun 2005",
+ "frequency": "MONTHLY",
+ "last_obs": "Oct 2026",
+ "last_updated": "2026-11-10T05:56:57+08:00",
+ "methodology": null,
+ "methodology_pending": true,
+ "next_update": "2026-12-01T12:00:00+08:00",
+ "notes": null,
+ "partial_note": null,
+ "status": "active",
+ "title": "Monthly Yield Curves"
+}

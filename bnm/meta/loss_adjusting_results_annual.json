@@ -1,0 +1,103 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Annual Operating Results of Adjusters",
+  "url": "https://data.bnm.gov.my/data-catalogue/loss_adjusting_results_annual",
+  "year": "2026"
+ },
+ "coverage": "Approved adjusters",
+ "data_as_of": "2025-01-01T00:00:00+08:00",
+ "definitions": [
+  {
+   "definition": "Include adjusting and investigating fees (revenue).",
+   "term": "Fees earned"
+  },
+  {
+   "definition": "Includes dividend income, net gains/(losses) on financial instruments and other fees & commission income.",
+   "term": "Other income"
+  },
+  {
+   "definition": "Includes adjusting & investigating expenses, administration costs and net impairment reversal/(losses).",
+   "term": "Total outgo"
+  },
+  {
+   "definition": "Includes fees earned plus other income and less total outgo.",
+   "term": "Operating profit/(loss)"
+  }
+ ],
+ "description": "Annual operating results of adjusters in Malaysia: fees earned, other income, outgo and operating profit or loss.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "item_level": 0,
+    "value": 2
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/loss_adjusting_results_annual.csv",
+   "n_cols": 4,
+   "n_rows": 48,
+   "size_bytes": 1692,
+   "url": "https://data.bnm.gov.my/dataset/loss_adjusting_results_annual.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/loss_adjusting_results_annual.parquet",
+   "n_cols": 4,
+   "n_rows": 48,
+   "size_bytes": 3277,
+   "url": "https://data.bnm.gov.my/dataset/loss_adjusting_results_annual.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The reference year of the observation, recorded as a complete calendar date in the ISO 8601-1:2019 extended format (yyyy-mm-dd). By convention, each year is represented by its first day.",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "Line of the loss adjusters' operating results. `operating_profit` is the total; `outgo` is stored as a negative value. Codes are hierarchical. Totals and subtotals are stored alongside their parts, so filter on `item_level` to avoid double counting: `item_level == 1` gives the parts that add up to `operating_profit`.",
+   "name": "item",
+   "title": "Item",
+   "type": "String",
+   "values": {
+    "fees_earned": "Fees Earned",
+    "operating_profit": "Operating Profit/(Loss)",
+    "other_income": "Other Income",
+    "outgo": "Outgo"
+   }
+  },
+  {
+   "description": "Depth of `item` in its hierarchy (levels 0–1 in this dataset): 0 is a total, 1 the parts of that total, 2 the parts of those, and so on. Summing across levels double counts; the description of `item` says which rows add up.",
+   "name": "item_level",
+   "title": "Item Level",
+   "type": "Integer"
+  },
+  {
+   "description": "Amount for the calendar year; outgo is negative. In ringgit (RM), to the sen; values are not scaled to thousands or millions.",
+   "name": "value",
+   "precision": 2,
+   "title": "Value",
+   "type": "Float"
+  }
+ ],
+ "first_obs": "2014",
+ "frequency": "YEARLY",
+ "last_obs": "2025",
+ "last_updated": "2026-02-27T16:00:00+08:00",
+ "methodology": "This dataset includes the combined operating results of adjusters for each calendar year. Statistics on loss adjusting are compiled from returns submitted by adjusters approved by BNM under the Financial Services Act 2013 (FSA).",
+ "methodology_pending": false,
+ "next_update": "2027-02-26T16:00:00+08:00",
+ "notes": "1. Figures for the last two preceding years until previous half-yearly of current year are subject to revision.",
+ "partial_note": null,
+ "status": "active",
+ "title": "Annual Operating Results of Adjusters"
+}

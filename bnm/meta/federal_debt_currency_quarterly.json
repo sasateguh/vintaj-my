@@ -1,0 +1,113 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Quarterly Federal Government Debt by Currency and Remaining Maturity",
+  "url": "https://data.bnm.gov.my/data-catalogue/federal_debt_currency_quarterly",
+  "year": "2026"
+ },
+ "coverage": "Federal Government",
+ "data_as_of": "2026-04-01T00:00:00+08:00",
+ "definitions": [
+  {
+   "definition": "The period from the reference date until the final contractually scheduled payment.",
+   "term": "Remaining maturity"
+  }
+ ],
+ "description": "Outstanding Federal Government debt at the end of each quarter, by currency and remaining maturity.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "currency_level": 0,
+    "maturity_level": 0,
+    "value": 2
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/federal_debt_currency_quarterly.csv",
+   "n_cols": 6,
+   "n_rows": 1887,
+   "size_bytes": 94585,
+   "url": "https://data.bnm.gov.my/dataset/federal_debt_currency_quarterly.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/federal_debt_currency_quarterly.parquet",
+   "n_cols": 6,
+   "n_rows": 1887,
+   "size_bytes": 21306,
+   "url": "https://data.bnm.gov.my/dataset/federal_debt_currency_quarterly.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The reference quarter of the observation, recorded as a complete calendar date in the ISO 8601-1:2019 extended format (yyyy-mm-dd). By convention, each quarter is represented by its first day.",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "Currency in which the debt is denominated: ringgit (`myr`) or foreign currency (`foreign_currency`), with foreign currency split into US dollar, yen and others. `total` is all debt. Codes are hierarchical: a child's code is usually its parent's code plus a suffix (e.g. `foreign_currency` > `foreign_currency_usd`); children of a single total have no prefix. Codes ending in `_others` (e.g. `foreign_currency_others`) are the remainder of their parent. Totals and subtotals are stored alongside their parts, so filter on `currency_level` to avoid double counting: `currency_level == 1` gives the parts that add up to `total`.",
+   "name": "currency",
+   "title": "Currency",
+   "type": "String",
+   "values": {
+    "foreign_currency": "Foreign-currency",
+    "foreign_currency_jpy": "Japanese yen",
+    "foreign_currency_others": "Other currencies",
+    "foreign_currency_usd": "US dollar",
+    "myr": "RM-denominated",
+    "total": "Total"
+   }
+  },
+  {
+   "description": "Depth of `currency` in its hierarchy (levels 0–2 in this dataset): 0 is a total, 1 the parts of that total, 2 the parts of those, and so on. Summing across levels double counts; the description of `currency` says which rows add up.",
+   "name": "currency_level",
+   "title": "Currency Level",
+   "type": "Integer"
+  },
+  {
+   "description": "`total` is all maturities. Individual foreign currencies have only a `total` row. Codes are hierarchical. Totals and subtotals are stored alongside their parts, so filter on `maturity_level` to avoid double counting: `maturity_level == 1` gives the parts that add up to `total`.",
+   "name": "maturity",
+   "title": "Remaining Maturity",
+   "type": "String",
+   "values": {
+    "1_to_3_years": ">1 - 3 years",
+    "3_to_5_years": ">3 - 5 years",
+    "above_5_years": ">5 years",
+    "total": "Total",
+    "up_to_1_year": "Up to 1 year"
+   }
+  },
+  {
+   "description": "Depth of `maturity` in its hierarchy (levels 0–1 in this dataset): 0 is a total, 1 the parts of that total, 2 the parts of those, and so on. Summing across levels double counts; the description of `maturity` says which rows add up.",
+   "name": "maturity_level",
+   "title": "Remaining Maturity Level",
+   "type": "Integer"
+  },
+  {
+   "description": "Federal Government debt outstanding at the end of the quarter. In ringgit (RM), to the sen; values are not scaled to thousands or millions. It is a level at a point in time (a stock), so do not sum it across dates.",
+   "name": "value",
+   "precision": 2,
+   "title": "Debt Outstanding",
+   "type": "Float"
+  }
+ ],
+ "first_obs": "4Q 1999",
+ "frequency": "QUARTERLY",
+ "last_obs": "2Q 2026",
+ "last_updated": "2026-08-28T16:00:00+08:00",
+ "methodology": "This dataset holds debt by currency (RM, USD, JPY and other currencies) and by remaining maturity, from Q4 1999. Foreign-currency debt is in ringgit equivalent.\n\nBNM, in collaboration with the Ministry of Finance (MOF), compiles the dataset covering the gross outstanding debt liabilities of the Federal Government, comprising debt securities and loans, classified by currency and remaining maturity, and recorded at nominal value in line with the Government Finance Statistics Manual (GFSM) and Public Sector Debt Statistics (PSDS) frameworks.",
+ "methodology_pending": false,
+ "next_update": "2026-11-30T16:00:00+08:00",
+ "notes": "1. The remaining-maturity breakdown starts in Q3 2000. For Q4 1999 to Q2 2000, only outstanding Federal Government Debt by currency.\n2. Prior to the redefinition of external debt (since first quarter 2014), RM-denominated debt referred to domestic debt and foreign currency debt referred to external debt.\n3. Effective from the first quarter 2008, the external debt data of Malaysia has been redefined to treat entities in Labuan International Business and Financial Centre (Labuan IBFC) as residents.\n4. Numbers may not necessarily add up due to rounding.\n5. An advance release calendar for this category is published on the IMF's [Dissemination Standards Bulletin Board](https://dsbb.imf.org).",
+ "partial_note": null,
+ "status": "active",
+ "title": "Quarterly Federal Government Debt by Currency and Remaining Maturity"
+}

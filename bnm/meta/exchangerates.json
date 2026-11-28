@@ -1,0 +1,125 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Monthly Exchange Rates",
+  "url": "https://data.bnm.gov.my/data-catalogue/exchangerates",
+  "year": "2026"
+ },
+ "coverage": null,
+ "data_as_of": "2026-10-01T00:00:00+08:00",
+ "definitions": [
+  {
+   "definition": "Mean of the buying and selling rates. Basis of the monthly and annual rates.",
+   "term": "Middle rate"
+  },
+  {
+   "definition": "IMF reserve asset valued daily against a basket of the US dollar, euro, renminbi, yen and pound sterling. ISO 4217 code XDR.",
+   "term": "Special Drawing Right (SDR)"
+  },
+  {
+   "definition": "Regime in which the exchange rate is market-determined, with central bank intervention to contain excessive volatility. In place for the ringgit since 22 July 2005.",
+   "term": "Managed float"
+  }
+ ],
+ "description": "Monthly rates of exchange of the Malaysian ringgit vis-à-vis selected currencies.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "<currency_code>": 4,
+    "AED": 6,
+    "HKD": 6,
+    "IDR": 6,
+    "INR": 6,
+    "JPY": 6,
+    "KHR": 6,
+    "KRW": 6,
+    "MMK": 6,
+    "NPR": 6,
+    "PHP": 6,
+    "PKR": 6,
+    "SAR": 6,
+    "THB": 6,
+    "TWD": 6,
+    "VND": 6
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/exchangerates.csv",
+   "n_cols": 29,
+   "n_rows": 1790,
+   "size_bytes": 347365,
+   "url": "https://data.bnm.gov.my/dataset/exchangerates.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/exchangerates.parquet",
+   "n_cols": 29,
+   "n_rows": 1790,
+   "size_bytes": 275355,
+   "url": "https://data.bnm.gov.my/dataset/exchangerates.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The reference month of the observation, recorded as a complete calendar date in the ISO 8601-1:2019 extended format (yyyy-mm-dd). By convention, each month is represented by its first day.",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "The specific computation applied. There are 5 provided in the dataset, namely the highest rate in the month ('high'), lowest rate in the month ('low'), the average across trading days in the month ('avg'), the rate on the first trading day of the month ('start'), and the rate on the last trading day of the month ('end').",
+   "name": "indicator",
+   "title": "Indicator",
+   "type": "String",
+   "values": {
+    "avg": "Average in Month",
+    "end": "End of Month",
+    "high": "Highest in Month",
+    "low": "Lowest in Month",
+    "start": "Start of Month"
+   }
+  },
+  {
+   "description": "One of 27 columns indicating the rate of exchange of MYR to that currency (3-letter code), for that month and computation type. The currency name can be derived from the [currency code lookup table](https://data.gov.my/data-catalogue/currency_codes). It should be noted that the ringgit is the numerator, so higher values indicate a depreciation while lower values indicate an appreciation.",
+   "name": "<currency_code>",
+   "precision": 4,
+   "precision_override": {
+    "AED": 6,
+    "HKD": 6,
+    "IDR": 6,
+    "INR": 6,
+    "JPY": 6,
+    "KHR": 6,
+    "KRW": 6,
+    "MMK": 6,
+    "NPR": 6,
+    "PHP": 6,
+    "PKR": 6,
+    "SAR": 6,
+    "THB": 6,
+    "TWD": 6,
+    "VND": 6
+   },
+   "title": "Currency",
+   "type": "Float"
+  }
+ ],
+ "first_obs": "Jan 1997",
+ "frequency": "MONTHLY",
+ "last_obs": "Oct 2026",
+ "last_updated": "2026-11-09T17:25:54+08:00",
+ "methodology": "These monthly rates are derived from the daily 1200 middle rates, the mid-day reference rates from the Kuala Lumpur Interbank Foreign Exchange Market. For each month and currency, five figures are computed from the month's trading days:\n- avg: the mean of the daily rates\n- start and end: the rates on the first and last trading days\n- high and low: the highest and lowest rates\n\nThe ringgit is non-internationalised: it is traded and settled only in Malaysia, under the regulation of BNM, and offshore trading is not permitted. Offshore instruments such as non-deliverable forwards (NDFs) are indicative and settled in foreign currencies, so BNM has full oversight over trading of the ringgit.\n\nThis monthly dataset is provided for analytical purposes. All rates are in ringgit per 1 unit of foreign currency, including currencies conventionally quoted per 100 units, such as the Japanese yen and Indonesian rupiah.",
+ "methodology_pending": false,
+ "next_update": "2026-12-01T12:00:00+08:00",
+ "notes": "1. From 2 September 1998 to 21 July 2005, the ringgit was pegged at RM3.8000 per US dollar. Rates against the US dollar over this period were administered rather than market-determined, and rates against other currencies moved only with those currencies' movements against the US dollar. The ringgit has been under a managed float since 22 July 2005. Monthly figures for September 1998 and July 2005 therefore span both regimes.\n2. Rates in 1997 and 1998 reflect the Asian financial crisis, during which the ringgit lost about half its value against the US dollar.\n3. Coverage varies by currency: USD, JPY, GBP, SGD, CHF, HKD and XDR from January 1997; AUD, CAD, THB, IDR, PHP, KRW and TWD from January 1998; EUR and SAR from January 1999; VND, KHR and BND from May 2003; CNY from September 2005; NZD from September 2009; and MMK, INR, PKR, NPR, AED and EGP from June 2010.\n4. The annual average for each year is the mean of these monthly averages.\n5. The US dollar middle rate is the average of the interbank buying and selling rates at 1200. Rates for other foreign currencies are cross rates, derived from those currencies' rates against the US dollar and the ringgit's rate against the US dollar.\n6. The daily SDR rates from which these rates are derived are based on the latest available US dollar SDR rate and the prevailing USD/MYR middle rate. The US dollar SDR rate is at a one-day lag due to time-zone differences.\n7. For some currencies, data before 1999 are sourced from Bloomberg.",
+ "partial_note": null,
+ "status": "active",
+ "title": "Monthly Exchange Rates"
+}

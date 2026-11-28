@@ -1,0 +1,202 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Half-Yearly Family Takaful Certificates: New Business and In Force",
+  "url": "https://data.bnm.gov.my/data-catalogue/family_takaful_certificates_new_business_and_in_force_half_yearly",
+  "year": "2026"
+ },
+ "coverage": "Direct takaful operators",
+ "data_as_of": "2026-01-01T00:00:00+08:00",
+ "definitions": [
+  {
+   "definition": "New takaful business transacted during the year concerned.",
+   "term": "New business"
+  },
+  {
+   "definition": "Takaful certificates that remain in force at the reporting date.",
+   "term": "In Force"
+  },
+  {
+   "definition": "Number of certificates falling within the specified item of classification.",
+   "term": "No. of Certificates"
+  },
+  {
+   "definition": "Entire single contribution in respect of single contribution contracts, including 12-month contracts, or the \"annualised\" contributions in other cases.",
+   "term": "Contribution"
+  },
+  {
+   "definition": "The sum participated under the takaful certificate.",
+   "term": "Sum participated"
+  },
+  {
+   "definition": "A family takaful certificate which provides cover on death and total permanent disability on a single person or joint persons.",
+   "term": "Individual"
+  },
+  {
+   "definition": "A family takaful certificate which provides cover on death and total permanent disability on a group of three or more participants under a master certificate. A group family takaful certificate will continue to be classified as group family takaful certificate even if the number of participants is less than three due to withdrawal of the person covered from the group after the certificate was issued.",
+   "term": "Group"
+  },
+  {
+   "definition": "Family takaful certificate which is not Annuity or Investment-linked business. It includes individual family and group family.",
+   "term": "Ordinary family"
+  },
+  {
+   "definition": "Family takaful certificates which cover the participant for a specified term and provide for payment of benefits upon death and maturity benefit on survival up to the end of the term. It includes Education and Others (not related to children's education)",
+   "term": "Endowment"
+  },
+  {
+   "definition": "Family takaful certificates covering the risk of death. It includes mortgage and others.",
+   "term": "Temporary"
+  },
+  {
+   "definition": "Other categories not included in the classifications specified.",
+   "term": "Others"
+  },
+  {
+   "definition": "A takaful certificate which combines takaful protection with investment in a unitised underlying portfolio of assets.",
+   "term": "Investment-linked"
+  },
+  {
+   "definition": "Family takaful certificate which provides periodical payments to be made or received at regular intervals and includes deferred annuities.",
+   "term": "Annuity"
+  }
+ ],
+ "description": "Half-yearly family takaful certificates, contributions and sums participated for new business and business in force by plan and by individual or group participant.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "certificates": 0,
+    "contributions": 2,
+    "holder_level": 0,
+    "plan_level": 0,
+    "status_level": 0,
+    "sums_participated": 2
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/family_takaful_certificates_new_business_and_in_force_half_yearly.csv",
+   "n_cols": 11,
+   "n_rows": 2310,
+   "size_bytes": 194038,
+   "url": "https://data.bnm.gov.my/dataset/family_takaful_certificates_new_business_and_in_force_half_yearly.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/family_takaful_certificates_new_business_and_in_force_half_yearly.parquet",
+   "n_cols": 11,
+   "n_rows": 2310,
+   "size_bytes": 32074,
+   "url": "https://data.bnm.gov.my/dataset/family_takaful_certificates_new_business_and_in_force_half_yearly.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The reference half-year of the observation, recorded as a complete calendar date in the ISO 8601-1:2019 extended format (yyyy-mm-dd). By convention, each half-year is represented by its first day.",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "Geographical scope of the figures: `malaysia` is business relating to the register of Malaysian takaful certificates as defined in the Islamic Financial Services Act 2013 (IFSA), and `global` is the total business within and outside Malaysia. For licensed foreign takaful operators, business outside Malaysia is included only where it is administered and controlled in Malaysia. Business within Malaysia forms part of global business, so the two should not be added together.",
+   "name": "business",
+   "title": "Business",
+   "type": "String",
+   "values": {
+    "global": "Global Business",
+    "malaysia": "Malaysian Business"
+   }
+  },
+  {
+   "description": "Status of the certificates: `new_business` (issued during the year to date) or `in_force` (in force at the end of the period). The two are different measures and must never be added together.",
+   "name": "status",
+   "title": "Status",
+   "type": "String",
+   "values": {
+    "in_force": "In Force",
+    "new_business": "New Business"
+   }
+  },
+  {
+   "description": "Depth of `status` in its hierarchy: 0 for both statuses in this dataset, as each is a total in its own right.",
+   "name": "status_level",
+   "title": "Status Level",
+   "type": "Integer"
+  },
+  {
+   "description": "Type of family takaful plan. Ordinary family plans are split further (endowment, temporary, others) only for business in force. Codes are hierarchical: a child's code is usually its parent's code plus a suffix (e.g. `ordinary_family` > `ordinary_family_endowment`); children of a single total have no prefix. Codes ending in `_others` (e.g. `ordinary_family_others`) are the remainder of their parent. Totals and subtotals are stored alongside their parts, so filter on `plan_level` to avoid double counting: `plan_level == 1` gives the parts that add up to `total`.",
+   "name": "plan",
+   "title": "Plan",
+   "type": "String",
+   "values": {
+    "annuity": "Annuity",
+    "investment_linked": "Investment-Linked",
+    "ordinary_family": "Ordinary Family",
+    "ordinary_family_endowment": "Ordinary Family: Endowment",
+    "ordinary_family_others": "Ordinary Family: Others",
+    "ordinary_family_temporary": "Ordinary Family: Temporary",
+    "total": "Total"
+   }
+  },
+  {
+   "description": "Depth of `plan` in its hierarchy (levels 0–2 in this dataset): 0 is a total, 1 the parts of that total, 2 the parts of those, and so on. Summing across levels double counts; the description of `plan` says which rows add up.",
+   "name": "plan_level",
+   "title": "Plan Level",
+   "type": "Integer"
+  },
+  {
+   "description": "Whether the certificates are individual or group certificates. Codes are hierarchical. Totals and subtotals are stored alongside their parts, so filter on `holder_level` to avoid double counting: `holder_level == 1` gives the parts that add up to `total`.",
+   "name": "holder",
+   "title": "Participant",
+   "type": "String",
+   "values": {
+    "group": "Group",
+    "individual": "Individual",
+    "total": "Total"
+   }
+  },
+  {
+   "description": "Depth of `holder` in its hierarchy (levels 0–1 in this dataset): 0 is a total, 1 the parts of that total, 2 the parts of those, and so on. Summing across levels double counts; the description of `holder` says which rows add up.",
+   "name": "holder_level",
+   "title": "Participant Level",
+   "type": "Integer"
+  },
+  {
+   "description": "Number of certificates: for new business, year to date (the H2 value covers the whole year); for business in force, at the end of the period. A count, in whole numbers.",
+   "name": "certificates",
+   "title": "Certificates",
+   "type": "Integer"
+  },
+  {
+   "description": "Contributions: for new business, year to date (the H2 value covers the whole year); for business in force, contributions on the certificates in force at the end of the period. In ringgit (RM), to the sen; values are not scaled to thousands or millions.",
+   "name": "contributions",
+   "precision": 2,
+   "title": "Contributions",
+   "type": "Float"
+  },
+  {
+   "description": "Sums participated (the takaful benefit covered): for new business, year to date (the H2 value covers the whole year); for business in force, at the end of the period. In ringgit (RM), to the sen; values are not scaled to thousands or millions.",
+   "name": "sums_participated",
+   "precision": 2,
+   "title": "Sums Participated",
+   "type": "Float"
+  }
+ ],
+ "first_obs": "1H 2009",
+ "frequency": "HALF_YEARLY",
+ "last_obs": "1H 2026",
+ "last_updated": "2026-08-28T16:00:00+08:00",
+ "methodology": "This dataset includes new business and business in force of family takaful certificates of direct takaful operators: number of certificates, contributions and sums participated, by type of plan and by individual or group certificate.\n\nBNM compiles takaful statistics from statistical returns submitted by licensed takaful operators.",
+ "methodology_pending": false,
+ "next_update": "2027-02-26T16:00:00+08:00",
+ "notes": "1. Figures for the last two preceding years are subject to revision.\n2. Family takaful refers to family takaful business undertaken by composite and family takaful operators.",
+ "partial_note": null,
+ "status": "active",
+ "title": "Half-Yearly Family Takaful Certificates: New Business and In Force"
+}

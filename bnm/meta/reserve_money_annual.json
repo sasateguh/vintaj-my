@@ -1,0 +1,108 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Annual Reserve Money",
+  "url": "https://data.bnm.gov.my/data-catalogue/reserve_money_annual",
+  "year": "2026"
+ },
+ "coverage": null,
+ "data_as_of": "2025-01-01T00:00:00+08:00",
+ "definitions": [
+  {
+   "definition": "Notes and coins issued by BNM less the amount held by banking institutions.",
+   "term": "Currency in circulation"
+  },
+  {
+   "definition": "The sum placed by banking institutions (except Discount Houses) with BNM in compliance with the Statutory Reserve Requirement (SRR). Banking institutions must place an amount that is equivalent to the SRR ratio times the eligible liabilities.",
+   "term": "Required reserves"
+  },
+  {
+   "definition": "Cash in vaults of the banking institutions and their current accounts (include Islamic Banking Scheme or SPI current accounts) with BNM.",
+   "term": "Excess reserves"
+  },
+  {
+   "definition": "This item was excluded from the definition of reserve money since April 1997. It refers to the demand and fixed deposits placed by other financial institutions and public agencies such as the Federal and State Public Authorities and other statutory bodies. As part of performing the role as the banker to the Government, BNM had been providing retail banking services (receive deposits and provide the same services as commercial banks ordinarily perform to their customers) to the other financial institutions and statutory bodies. However, with effect from 1 April 1997, BNM had ceased to provide these services.",
+   "term": "Deposits of the private sector"
+  },
+  {
+   "definition": "Currency in Circulation + Required Reserves + Excess Reserves.",
+   "term": "Reserve money"
+  }
+ ],
+ "description": "Annual reserve money in Malaysia, split into currency in circulation, required reserves, excess reserves and private sector deposits, at the end of each year.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "component_level": 0,
+    "value": 2
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/reserve_money_annual.csv",
+   "n_cols": 4,
+   "n_rows": 255,
+   "size_bytes": 10694,
+   "url": "https://data.bnm.gov.my/dataset/reserve_money_annual.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/reserve_money_annual.parquet",
+   "n_cols": 4,
+   "n_rows": 255,
+   "size_bytes": 5311,
+   "url": "https://data.bnm.gov.my/dataset/reserve_money_annual.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The reference year of the observation, recorded as a complete calendar date in the ISO 8601-1:2019 extended format (yyyy-mm-dd). By convention, each year is represented by its first day.",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "Component of reserve money; `total` is total reserve money. Codes are hierarchical. Totals and subtotals are stored alongside their parts, so filter on `component_level` to avoid double counting: `component_level == 1` gives the parts that add up to `total`.",
+   "name": "component",
+   "title": "Component",
+   "type": "String",
+   "values": {
+    "currency_in_circulation": "Currency in Circulation",
+    "excess_reserves": "Excess Reserves",
+    "private_sector_deposits": "Deposits of the Private Sector",
+    "required_reserves": "Required Reserves",
+    "total": "Total Reserve Money"
+   }
+  },
+  {
+   "description": "Depth of `component` in its hierarchy (levels 0–1 in this dataset): 0 is a total, 1 the parts of that total, 2 the parts of those, and so on. Summing across levels double counts; the description of `component` says which rows add up.",
+   "name": "component_level",
+   "title": "Component Level",
+   "type": "Integer"
+  },
+  {
+   "description": "Outstanding amount at the end of the period. In ringgit (RM), to the sen; values are not scaled to thousands or millions.",
+   "name": "value",
+   "precision": 2,
+   "title": "Value",
+   "type": "Float"
+  }
+ ],
+ "first_obs": "1975",
+ "frequency": "YEARLY",
+ "last_obs": "2025",
+ "last_updated": "2026-01-30T16:00:00+08:00",
+ "methodology": "This dataset holds total reserve money and its components at the end of each year from 1975.\n\nReserve money comprises currency in circulation, required reserves and excess reserves of banking institutions.",
+ "methodology_pending": false,
+ "next_update": "2027-01-29T16:00:00+08:00",
+ "notes": "1. Deposits of the private sector have been excluded from the definition of reserve money since 1 April 1997, when BNM had ceased to provide retail banking services (receive deposits and provide the same services as commercial banks ordinarily perform to their customers) to other financial institutions and statutory bodies.\n2. Prior to 2006, banking institutions comprised commercial banks, Islamic banks, finance companies, merchant banks and discount houses. From 2006 onwards, banking institutions comprise commercial banks, Islamic banks and investment banks.\n3. Figures for 1997 exclude exchange revaluation gains or losses of RM24.6 billion.\n4. Effective from 15 September 1998, following the fixing of the Ringgit/US Dollar exchange rate at RM3.80, all assets and liabilities in foreign currencies have been revalued into ringgit at rates of exchange prevailing on the reporting date and the exchange revaluation gain has been reflected in the Bank's records. Effective from 1999, all foreign assets and liabilities are only revalued at the end of each quarter.\n5. From May 2006, other foreign currency claims on residents are classified under other assets rather than international reserves.\n6. Figures for the latest two years are subject to revision.",
+ "partial_note": null,
+ "status": "active",
+ "title": "Annual Reserve Money"
+}

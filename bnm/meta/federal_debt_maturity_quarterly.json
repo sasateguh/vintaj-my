@@ -1,0 +1,138 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Quarterly Federal Government Debt by Remaining Maturity",
+  "url": "https://data.bnm.gov.my/data-catalogue/federal_debt_maturity_quarterly",
+  "year": "2026"
+ },
+ "coverage": "Federal Government",
+ "data_as_of": "2026-04-01T00:00:00+08:00",
+ "definitions": [
+  {
+   "definition": "Long-term bonds issued by the Government of Malaysia for financing developmental expenditure.",
+   "term": "Malaysian Government Securities (MGS)"
+  },
+  {
+   "definition": "Long-term Government securities based on Islamic principles issued by the Government of Malaysia for funding developmental expenditure. Prior to 31 March 2015, this Sukuk is known as Government Investment Issues.",
+   "term": "Malaysian Government Investment Issues (MGII)"
+  },
+  {
+   "definition": "Short-term securities issued by the Government of Malaysia to raise short-term funds for Government's working capital.",
+   "term": "Treasury bills"
+  },
+  {
+   "definition": "The period from the reference date until the final contractually scheduled payment.",
+   "term": "Remaining maturity"
+  },
+  {
+   "definition": "Redefined external debt which includes offshore borrowing and non-resident holdings of ringgit-denominated Federal Government debt (MGS, GII, T-bills and Sukuk Perumahan Kerajaan), which was revalued at prevailing exchange rates at the end of each year/quarter.",
+   "term": "External debt"
+  },
+  {
+   "definition": "Non-resident holdings of ringgit-denominated Federal Government debt which was classified as domestic debt under the previous definition.",
+   "term": "Non-resident holdings of RM-denominated debt"
+  }
+ ],
+ "description": "Federal Government debt outstanding at the end of each quarter, by instrument and by remaining maturity.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "instrument_level": 0,
+    "maturity_level": 0,
+    "value": 2
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/federal_debt_maturity_quarterly.csv",
+   "n_cols": 6,
+   "n_rows": 1480,
+   "size_bytes": 77512,
+   "url": "https://data.bnm.gov.my/dataset/federal_debt_maturity_quarterly.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/federal_debt_maturity_quarterly.parquet",
+   "n_cols": 6,
+   "n_rows": 1480,
+   "size_bytes": 17201,
+   "url": "https://data.bnm.gov.my/dataset/federal_debt_maturity_quarterly.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The reference quarter of the observation, recorded as a complete calendar date in the ISO 8601-1:2019 extended format (yyyy-mm-dd). By convention, each quarter is represented by its first day.",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "Type of debt: domestic (`domestic`, held by residents) or external (`external`, including non-resident holdings of ringgit debt), each split by instrument. `total` is all Federal Government debt. Codes are hierarchical: a child's code is usually its parent's code plus a suffix (e.g. `domestic` > `domestic_treasury_bills`); children of a single total have no prefix. Codes ending in `_others` (e.g. `domestic_others`) are the remainder of their parent. Totals and subtotals are stored alongside their parts, so filter on `instrument_level` to avoid double counting: `instrument_level == 1` gives the parts that add up to `total`.",
+   "name": "instrument",
+   "title": "Instrument",
+   "type": "String",
+   "values": {
+    "domestic": "Domestic debt",
+    "domestic_mgii": "Malaysian Government Investment Issues",
+    "domestic_mgs": "Malaysian Government Securities",
+    "domestic_others": "Others",
+    "domestic_treasury_bills": "Treasury bills",
+    "external": "External debt",
+    "external_market_loans": "Foreign currency debt (offshore borrowing): Market loans",
+    "external_non_resident_holdings": "Non-resident holdings of RM-denominated debt",
+    "external_project_loans": "Foreign currency debt (offshore borrowing): Project loans",
+    "total": "Total"
+   }
+  },
+  {
+   "description": "Depth of `instrument` in its hierarchy (levels 0–2 in this dataset): 0 is a total, 1 the parts of that total, 2 the parts of those, and so on. Summing across levels double counts; the description of `instrument` says which rows add up.",
+   "name": "instrument_level",
+   "title": "Instrument Level",
+   "type": "Integer"
+  },
+  {
+   "description": "Time left until the debt matures; split only for `domestic_mgs` and `domestic_mgii`. `total` is all maturities. Codes are hierarchical. Totals and subtotals are stored alongside their parts, so filter on `maturity_level` to avoid double counting: `maturity_level == 1` gives the parts that add up to `total`.",
+   "name": "maturity",
+   "title": "Remaining Maturity",
+   "type": "String",
+   "values": {
+    "10_to_15_years": "10 to 15 years",
+    "3_to_5_years": "3 to 5 years",
+    "5_to_10_years": "5 to 10 years",
+    "above_15_years": "Above 15 years",
+    "total": "Total",
+    "under_3_years": "Less than 3 years"
+   }
+  },
+  {
+   "description": "Depth of `maturity` in its hierarchy (levels 0–1 in this dataset): 0 is a total, 1 the parts of that total, 2 the parts of those, and so on. Summing across levels double counts; the description of `maturity` says which rows add up.",
+   "name": "maturity_level",
+   "title": "Remaining Maturity Level",
+   "type": "Integer"
+  },
+  {
+   "description": "Federal Government debt outstanding at the end of the quarter. In ringgit (RM), to the sen; values are not scaled to thousands or millions. It is a level at a point in time (a stock), so do not sum it across dates.",
+   "name": "value",
+   "precision": 2,
+   "title": "Debt Outstanding",
+   "type": "Float"
+  }
+ ],
+ "first_obs": "1Q 2008",
+ "frequency": "QUARTERLY",
+ "last_obs": "2Q 2026",
+ "last_updated": "2026-08-28T16:00:00+08:00",
+ "methodology": "This dataset holds Federal Government debt by instrument from Q1 2008, split into domestic and external debt. Malaysian Government Securities (MGS) and Malaysian Government Investment Issues (MGII) under domestic debt are further split by remaining maturity. External debt comprises non-resident holdings of RM-denominated debt and foreign-currency debt borrowed offshore, as market loans and project loans.\n\nBNM compiles the Federal Government debt statistics based on its internal systems, together with the accounting records provided by the Accountant General's Department of Malaysia.",
+ "methodology_pending": false,
+ "next_update": "2026-11-30T16:00:00+08:00",
+ "notes": "1. Following the redefinition of external debt (effective first quarter 2014), the domestic debt composition excludes non-resident holdings of ringgit-denominated Federal Government debt (MGS, GII, T-bills and Sukuk Perumahan Kerajaan)\n2. \"Other loans\" under domestic debt consist mainly of loans to the Housing Loans Fund, market loan (Market loan begins from first quarter 2008), issuance of Sukuk Simpanan Rakyat in May 2009 that has matured in 2012, Sukuk 1 Malaysia in May 2010 that has matured in 2013 and Wakala Global Sukuk beginning second quarter 2016 that has matured in 2026.\n3. Numbers may not add up to total due to rounding.\n4. An advance release calendar for this data category is published on the IMF's [Dissemination Standards Bulletin Board](https://dsbb.imf.org).\n5. Figures for the latest two years are subject to revision.",
+ "partial_note": null,
+ "status": "active",
+ "title": "Quarterly Federal Government Debt by Remaining Maturity"
+}

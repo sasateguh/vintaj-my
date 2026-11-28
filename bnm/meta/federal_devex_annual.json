@@ -1,0 +1,96 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Annual Federal Government Development Expenditure by Function",
+  "url": "https://data.bnm.gov.my/data-catalogue/federal_devex_annual",
+  "year": "2026"
+ },
+ "coverage": "Federal Government",
+ "data_as_of": "2025-01-01T00:00:00+08:00",
+ "definitions": null,
+ "description": "Federal Government gross development expenditure for each year, by function (defence and security, economic services, social services and general administration).",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "function_level": 0,
+    "value": 2
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/federal_devex_annual.csv",
+   "n_cols": 4,
+   "n_rows": 784,
+   "size_bytes": 38600,
+   "url": "https://data.bnm.gov.my/dataset/federal_devex_annual.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/federal_devex_annual.parquet",
+   "n_cols": 4,
+   "n_rows": 784,
+   "size_bytes": 9421,
+   "url": "https://data.bnm.gov.my/dataset/federal_devex_annual.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The reference year of the observation, recorded as a complete calendar date in the ISO 8601-1:2019 extended format (yyyy-mm-dd). By convention, each year is represented by its first day.",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "Purpose of the spending. `total` is all development expenditure (not provided for 2018). Codes are hierarchical: a child's code is usually its parent's code plus a suffix (e.g. `economic_services` > `economic_services_agriculture_rural_development`); children of a single total have no prefix. Codes ending in `_others` (e.g. `economic_services_others`) are the remainder of their parent. Totals and subtotals are stored alongside their parts, so filter on `function_level` to avoid double counting: `function_level == 1` gives the parts that add up to `total`.",
+   "name": "function",
+   "title": "Function",
+   "type": "String",
+   "values": {
+    "defence_security": "Defence and security",
+    "economic_services": "Economic services",
+    "economic_services_agriculture_rural_development": "Agriculture and rural development",
+    "economic_services_others": "Others",
+    "economic_services_public_utilities": "Public utilities",
+    "economic_services_trade_industry": "Trade and industry",
+    "economic_services_transport": "Transport",
+    "general_administration": "General administration",
+    "social_services": "Social services",
+    "social_services_community": "Community services",
+    "social_services_education": "Education",
+    "social_services_health": "Health",
+    "social_services_housing": "Housing",
+    "total": "Total"
+   }
+  },
+  {
+   "description": "Depth of `function` in its hierarchy (levels 0–2 in this dataset): 0 is a total, 1 the parts of that total, 2 the parts of those, and so on. Summing across levels double counts; the description of `function` says which rows add up.",
+   "name": "function_level",
+   "title": "Function Level",
+   "type": "Integer"
+  },
+  {
+   "description": "Gross development expenditure in the year. In ringgit (RM), to the sen; values are not scaled to thousands or millions.",
+   "name": "value",
+   "precision": 2,
+   "title": "Development Expenditure",
+   "type": "Float"
+  }
+ ],
+ "first_obs": "1970",
+ "frequency": "YEARLY",
+ "last_obs": "2025",
+ "last_updated": "2026-03-31T16:00:00+08:00",
+ "methodology": "This dataset holds annual data from 1970 on the Federal Government development expenditure by function. Development expenditure is classified into defence and security, economic services, social services and general administration. The economic services and social services categories are further disaggregated into their respective sub-categories. All figures are reported as flows for the respective year.\n\nFederal Government finance data are compiled on a modified cash basis using accounting records provided by the Accountant General's Department of Malaysia. The data covers all Federal Government budgetary units, including ministries, departments and judiciary, and exclude state governments, local governments and statutory bodies. Definitions and classification are in accordance with the Government Finance Statistics Manual (GFSM).",
+ "methodology_pending": false,
+ "next_update": "2027-03-31T16:00:00+08:00",
+ "notes": "1. General administration includes public services, statistics, Royal Customs and Excise, Inland Revenue Departments and Ministry of Foreign Affairs.\n2. Numbers may not add up to total due to rounding.",
+ "partial_note": null,
+ "status": "active",
+ "title": "Annual Federal Government Development Expenditure by Function"
+}

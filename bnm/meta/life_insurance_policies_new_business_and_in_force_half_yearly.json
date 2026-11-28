@@ -1,0 +1,206 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Half-Yearly Life Insurance Policies: New Business and In Force",
+  "url": "https://data.bnm.gov.my/data-catalogue/life_insurance_policies_new_business_and_in_force_half_yearly",
+  "year": "2026"
+ },
+ "coverage": "Direct insurers carrying on life insurance business",
+ "data_as_of": "2026-01-01T00:00:00+08:00",
+ "definitions": [
+  {
+   "definition": "New business transacted during the year concerned.",
+   "term": "New business"
+  },
+  {
+   "definition": "Policies that remain in force at the reporting date.",
+   "term": "In Force"
+  },
+  {
+   "definition": "Number of policy contracts falling within specified item of classification. In the case of group life insurance, it refers to the number of group life contracts.",
+   "term": "No. of Policies"
+  },
+  {
+   "definition": "Entire single premium in respect of single premium contracts, including 12-month contracts, or the \"annualised\" premiums in other cases.",
+   "term": "Premiums"
+  },
+  {
+   "definition": "The policy sum insured.",
+   "term": "Sums Insured"
+  },
+  {
+   "definition": "Life policy which covers a single life or a joint life.",
+   "term": "Individual"
+  },
+  {
+   "definition": "Life policy which covers three or more lives under a single contract and where withdrawal from the group automatically terminates the insurance contract. A group life policy will continue to be classified as group life policy even if the number of lives insured is less than three due to withdrawal of the lives insured from the group after the policy was issued.",
+   "term": "Group"
+  },
+  {
+   "definition": "Life policy which is not investment-linked or annuity business. It includes individual life and group life.",
+   "term": "Ordinary Life"
+  },
+  {
+   "definition": "Insurance products which cover the life assured for the whole of life or up to the age of 80 years or more regardless of the period over which premium is payable and regardless of any benefit payments at different terms or ages during the currency of the policy.",
+   "term": "Whole life"
+  },
+  {
+   "definition": "Insurance products which cover the life assured for a specified term and provide for payment of a maturity benefit on survival up to the end of the term regardless of how the benefits are named. An \"endowment\" policy providing for maturity at age 80 or higher age should be classified as \"whole life\".",
+   "term": "Endowment"
+  },
+  {
+   "definition": "Term life insurance contracts covering the risk of death only and includes Mortgage and Others (term life contracts not related to mortgage loans)",
+   "term": "Temporary"
+  },
+  {
+   "definition": "Other categories not included in the classifications specified.",
+   "term": "Others"
+  },
+  {
+   "definition": "Contract of insurance on human life or annuity where the benefits are, wholly or partly, to be determined by reference to the value of, or the income from, property of any description or by reference to fluctuations in, or in an index of, the value of property of any description.",
+   "term": "Investment-linked"
+  },
+  {
+   "definition": "Contract that provides periodical payments at intervals of one year or less and includes deferred annuities.",
+   "term": "Annuity"
+  }
+ ],
+ "description": "Half-yearly life insurance policies, premiums and sums insured for new business and business in force, by plan and by individual or group policyholder.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "holder_level": 0,
+    "plan_level": 0,
+    "policies": 0,
+    "premiums": 2,
+    "status_level": 0,
+    "sums_insured": 2
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/life_insurance_policies_new_business_and_in_force_half_yearly.csv",
+   "n_cols": 11,
+   "n_rows": 2940,
+   "size_bytes": 234327,
+   "url": "https://data.bnm.gov.my/dataset/life_insurance_policies_new_business_and_in_force_half_yearly.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/life_insurance_policies_new_business_and_in_force_half_yearly.parquet",
+   "n_cols": 11,
+   "n_rows": 2940,
+   "size_bytes": 40889,
+   "url": "https://data.bnm.gov.my/dataset/life_insurance_policies_new_business_and_in_force_half_yearly.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The reference half-year of the observation, recorded as a complete calendar date in the ISO 8601-1:2019 extended format (yyyy-mm-dd). By convention, each half-year is represented by its first day.",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "Geographical scope of the figures: `malaysia` is business relating to the register of Malaysian policies as defined in the Financial Services Act 2013 (FSA), and `global` is the total business within and outside Malaysia. For licensed foreign insurers, business outside Malaysia is included only where it is administered and controlled in Malaysia. Business within Malaysia forms part of global business, so the two should not be added together.",
+   "name": "business",
+   "title": "Business",
+   "type": "String",
+   "values": {
+    "global": "Global Business",
+    "malaysia": "Malaysian Business"
+   }
+  },
+  {
+   "description": "Status of the policies: `new_business` (written during the year to date) or `in_force` (in force at the end of the period). The two are different measures and must never be added together.",
+   "name": "status",
+   "title": "Status",
+   "type": "String",
+   "values": {
+    "in_force": "In Force",
+    "new_business": "New Business"
+   }
+  },
+  {
+   "description": "Depth of `status` in its hierarchy: 0 for both statuses in this dataset, as each is a total in its own right.",
+   "name": "status_level",
+   "title": "Status Level",
+   "type": "Integer"
+  },
+  {
+   "description": "Type of life insurance plan. For premiums in force, `annuity` is empty and `total` excludes annuities. Codes are hierarchical. Totals and subtotals are stored alongside their parts, so filter on `plan_level` to avoid double counting: `plan_level == 1` gives the parts that add up to `total`.",
+   "name": "plan",
+   "title": "Plan",
+   "type": "String",
+   "values": {
+    "annuity": "Annuity",
+    "endowment": "Endowment",
+    "investment_linked": "Investment-Linked",
+    "others": "Others",
+    "temporary": "Temporary",
+    "total": "Total",
+    "whole_life": "Whole Life"
+   }
+  },
+  {
+   "description": "Depth of `plan` in its hierarchy (levels 0–1 in this dataset): 0 is a total, 1 the parts of that total, 2 the parts of those, and so on. Summing across levels double counts; the description of `plan` says which rows add up.",
+   "name": "plan_level",
+   "title": "Plan Level",
+   "type": "Integer"
+  },
+  {
+   "description": "Whether the policies are individual or group policies. Codes are hierarchical. Totals and subtotals are stored alongside their parts, so filter on `holder_level` to avoid double counting: `holder_level == 1` gives the parts that add up to `total`.",
+   "name": "holder",
+   "title": "Policyholder",
+   "type": "String",
+   "values": {
+    "group": "Group",
+    "individual": "Individual",
+    "total": "Total"
+   }
+  },
+  {
+   "description": "Depth of `holder` in its hierarchy (levels 0–1 in this dataset): 0 is a total, 1 the parts of that total, 2 the parts of those, and so on. Summing across levels double counts; the description of `holder` says which rows add up.",
+   "name": "holder_level",
+   "title": "Policyholder Level",
+   "type": "Integer"
+  },
+  {
+   "description": "Number of policies: for new business, year to date (the H2 value covers the whole year); for business in force, at the end of the period. A count, in whole numbers.",
+   "name": "policies",
+   "title": "Policies",
+   "type": "Integer"
+  },
+  {
+   "description": "Premiums: for new business, premiums year to date (the H2 value covers the whole year); for business in force, annual premiums at the end of the period. Empty for annuities in force (not published). In ringgit (RM), to the sen; values are not scaled to thousands or millions.",
+   "name": "premiums",
+   "precision": 2,
+   "title": "Premiums",
+   "type": "Float"
+  },
+  {
+   "description": "Sums insured: for new business, year to date (the H2 value covers the whole year); for business in force, at the end of the period. In ringgit (RM), to the sen; values are not scaled to thousands or millions.",
+   "name": "sums_insured",
+   "precision": 2,
+   "title": "Sums Insured",
+   "type": "Float"
+  }
+ ],
+ "first_obs": "1H 2009",
+ "frequency": "HALF_YEARLY",
+ "last_obs": "1H 2026",
+ "last_updated": "2026-08-28T16:00:00+08:00",
+ "methodology": "This dataset includes new business and business in force of life insurance policies of direct insurers, by type of plan and by individual or group policy.\n\nBNM compiles insurance statistics from statistical returns submitted by licensed insurers.",
+ "methodology_pending": false,
+ "next_update": "2027-02-26T16:00:00+08:00",
+ "notes": "1. Figures for the last two preceding years are subject to revision.\n2. Life insurance refers to life insurance business undertaken by composite and life insurers.",
+ "partial_note": null,
+ "status": "active",
+ "title": "Half-Yearly Life Insurance Policies: New Business and In Force"
+}

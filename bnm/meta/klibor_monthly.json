@@ -1,0 +1,94 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Monthly KLIBOR",
+  "url": "https://data.bnm.gov.my/data-catalogue/klibor_monthly",
+  "year": "2026"
+ },
+ "coverage": null,
+ "data_as_of": "2026-10-01T00:00:00+08:00",
+ "definitions": [
+  {
+   "definition": "Rates at which banking institutions are willing to lend ringgit funds for the relevant tenors to one another in the interbank market, and are mainly used as reference for other products such as the floating leg of interest rate swaps, options, futures and structured products.",
+   "term": "Kuala Lumpur Interbank Offered Rate (KLIBOR)"
+  }
+ ],
+ "description": "Monthly Kuala Lumpur Interbank Offered Rate (KLIBOR), as the month's average and at the end of the month, by tenure.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "average": 2,
+    "end_of_period": 2
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/klibor_monthly.csv",
+   "n_cols": 4,
+   "n_rows": 1376,
+   "size_bytes": 32802,
+   "url": "https://data.bnm.gov.my/dataset/klibor_monthly.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/klibor_monthly.parquet",
+   "n_cols": 4,
+   "n_rows": 1376,
+   "size_bytes": 9272,
+   "url": "https://data.bnm.gov.my/dataset/klibor_monthly.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The reference month of the observation, recorded as a complete calendar date in the ISO 8601-1:2019 extended format (yyyy-mm-dd). By convention, each month is represented by its first day.",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "Tenure of the offered rate.",
+   "name": "tenure",
+   "title": "Tenure",
+   "type": "String",
+   "values": {
+    "12m": "12 Months",
+    "1m": "1 Month",
+    "2m": "2 Months",
+    "3m": "3 Months",
+    "6m": "6 Months",
+    "9m": "9 Months"
+   }
+  },
+  {
+   "description": "The mean of the month's daily rates for the tenure. In percent per annum, as published. It is a ratio or rate, so never sum it across rows.",
+   "name": "average",
+   "precision": 2,
+   "title": "Average",
+   "type": "Float"
+  },
+  {
+   "description": "The month's last rate for the tenure. In percent per annum, as published. It is a ratio or rate, so never sum it across rows.",
+   "name": "end_of_period",
+   "precision": 2,
+   "title": "End of Period",
+   "type": "Float"
+  }
+ ],
+ "first_obs": "Jan 2005",
+ "frequency": "MONTHLY",
+ "last_obs": "Oct 2026",
+ "last_updated": "2026-11-02T11:16:09+08:00",
+ "methodology": "These monthly rates are derived from the daily KLIBOR. For each month and tenure, the average is the mean of the month's daily rates and the end-of-period rate is the month's last rate.\n\nThis monthly dataset is provided for analytical purposes.",
+ "methodology_pending": false,
+ "next_update": "2026-12-01T12:00:00+08:00",
+ "notes": "1. The tenures quoted have changed over time: the 9-month rate is published until December 2017, and the 2-month and 12-month rates until January 2023.\n2. The daily rates include public holidays, which carry over the last submitted rate.\n3. Only complete months are included.",
+ "partial_note": null,
+ "status": "active",
+ "title": "Monthly KLIBOR"
+}

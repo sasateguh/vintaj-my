@@ -1,0 +1,118 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Monthly Factors Affecting Reserve Money",
+  "url": "https://data.bnm.gov.my/data-catalogue/reserve_money_factors_monthly",
+  "year": "2026"
+ },
+ "coverage": null,
+ "data_as_of": "2026-09-01T00:00:00+08:00",
+ "definitions": [
+  {
+   "definition": "BNM holdings of Federal Government debt instruments (Malaysian Government Securities, Treasury Bills and Government Investment Issues).",
+   "term": "Claims on government"
+  },
+  {
+   "definition": "Claims on Government - Government Deposits.",
+   "term": "Net claims on government"
+  },
+  {
+   "definition": "BNM's contributions to the special funds, and loans and advances to non-bank financial institutions.",
+   "term": "Claims on the private sector"
+  },
+  {
+   "definition": "The deposits placed by the Federal and State Governments with BNM. However, State Governments no longer place deposits with BNM with effect from April 1997.",
+   "term": "Government deposits"
+  },
+  {
+   "definition": "The net international reserves of BNM. Net International Reserves of BNM = External Assets of BNM - External Liabilities of BNM. External Assets of BNM refer to BNM holdings of gold and foreign exchange, holdings of Special Drawing Rights and its reserve position with the IMF. External Liabilities of BNM refer to deposits placed with BNM by other central banks and international organisations.",
+   "term": "External operations"
+  },
+  {
+   "definition": "The net of all other assets and liabilities in the balance sheet of BNM that have not been classified in any of the aforementioned categories. Among the major items are BNM's capital and reserves, net income of BNM and money market deposits of banking institutions.",
+   "term": "Other influences"
+  },
+  {
+   "definition": "Net claims on Government + Claims on the Private Sector + External Operations + Other Influences.",
+   "term": "Factors affecting reserve money"
+  }
+ ],
+ "description": "Monthly factors affecting reserve money in Malaysia: net claims on government, claims on the private sector, external operations and other influences, at the end of each month.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "factor_level": 0,
+    "value": 2
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/reserve_money_factors_monthly.csv",
+   "n_cols": 4,
+   "n_rows": 2415,
+   "size_bytes": 120270,
+   "url": "https://data.bnm.gov.my/dataset/reserve_money_factors_monthly.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/reserve_money_factors_monthly.parquet",
+   "n_cols": 4,
+   "n_rows": 2415,
+   "size_bytes": 27999,
+   "url": "https://data.bnm.gov.my/dataset/reserve_money_factors_monthly.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The reference month of the observation, recorded as a complete calendar date in the ISO 8601-1:2019 extended format (yyyy-mm-dd). By convention, each month is represented by its first day.",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "Factor affecting reserve money; `total` is total reserve money. Government deposits (`net_claims_on_government_deposits`, a \"Less:\" item) are stored as negative values; `net_claims_on_government` and `other_influences` can also be negative. Codes are hierarchical: a child's code is usually its parent's code plus a suffix (e.g. `net_claims_on_government` > `net_claims_on_government_gross`); children of a single total have no prefix. Totals and subtotals are stored alongside their parts, so filter on `factor_level` to avoid double counting: `factor_level == 1` gives the parts that add up to `total`.",
+   "name": "factor",
+   "title": "Factor",
+   "type": "String",
+   "values": {
+    "claims_on_private_sector": "Claims on the Private Sector",
+    "external_operations": "External Operations",
+    "net_claims_on_government": "Net Claims on Government",
+    "net_claims_on_government_deposits": "Less: Government Deposits",
+    "net_claims_on_government_gross": "Claims on Government",
+    "other_influences": "Other Influences",
+    "total": "Total Reserve Money"
+   }
+  },
+  {
+   "description": "Depth of `factor` in its hierarchy (levels 0–2 in this dataset): 0 is a total, 1 the parts of that total, 2 the parts of those, and so on. Summing across levels double counts; the description of `factor` says which rows add up.",
+   "name": "factor_level",
+   "title": "Factor Level",
+   "type": "Integer"
+  },
+  {
+   "description": "Outstanding amount at the end of the period. Negative for government deposits. In ringgit (RM), to the sen; values are not scaled to thousands or millions.",
+   "name": "value",
+   "precision": 2,
+   "title": "Value",
+   "type": "Float"
+  }
+ ],
+ "first_obs": "Jan 1998",
+ "frequency": "MONTHLY",
+ "last_obs": "Sep 2026",
+ "last_updated": "2026-10-30T16:00:00+08:00",
+ "methodology": "This dataset contains the factors affecting reserve money: Net claims on Government, claims on the private sector, external operations and other influences. Figures are at the end of each month from January 1998.\n\nReserve money comprises currency in circulation, required reserves and excess reserves of banking institutions.",
+ "methodology_pending": false,
+ "next_update": "2026-11-30T16:00:00+08:00",
+ "notes": "1. Effective from 15 September 1998, following the fixing of the Ringgit/US Dollar exchange rate at RM3.80, all assets and liabilities in foreign currencies have been revalued into ringgit at rates of exchange prevailing on the reporting date and the exchange revaluation gain has been reflected in the Bank's records. Effective from 1999, all foreign assets and liabilities are only revalued at the end of each quarter.\n2. Government Deposits refer to the deposits placed by the Federal and State Governments with BNM. However, State Governments no longer place deposits with BNM with effect from April 1997.\n3. From May 2006, other foreign currency claims on residents are classified under other assets rather than international reserves.\n4. Figures for the latest two years are subject to revision.",
+ "partial_note": null,
+ "status": "active",
+ "title": "Monthly Factors Affecting Reserve Money"
+}

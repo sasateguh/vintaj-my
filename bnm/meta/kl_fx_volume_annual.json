@@ -1,0 +1,120 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Annual Interbank Foreign Exchange Volume",
+  "url": "https://data.bnm.gov.my/data-catalogue/kl_fx_volume_annual",
+  "year": "2026"
+ },
+ "coverage": null,
+ "data_as_of": "2025-01-01T00:00:00+08:00",
+ "definitions": [
+  {
+   "definition": "Onshore market in which licensed banks trade foreign currencies against the ringgit. Source of the 0900, 1200 and 1700 rates.",
+   "term": "Kuala Lumpur Interbank Foreign Exchange Market"
+  },
+  {
+   "definition": "Transaction settled within two business days of the deal.",
+   "term": "Spot"
+  },
+  {
+   "definition": "Foreign exchange swap: a spot transaction combined with a reversing forward transaction.",
+   "term": "Swap"
+  },
+  {
+   "definition": "A currency traded and settled only onshore. Offshore trading of the ringgit is not permitted under Malaysia's foreign exchange policy.",
+   "term": "Non-internationalised currency"
+  },
+  {
+   "definition": "Offshore forward contract on the ringgit, cash-settled in another currency, usually the US dollar. Licensed onshore banks may not facilitate ringgit NDF transactions.",
+   "term": "Non-deliverable forward (NDF)"
+  }
+ ],
+ "description": "Annual volume of interbank transactions in the Kuala Lumpur foreign exchange market, by currency pair and transaction type.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "transaction_level": 0,
+    "value": 2
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/kl_fx_volume_annual.csv",
+   "n_cols": 5,
+   "n_rows": 594,
+   "size_bytes": 23034,
+   "url": "https://data.bnm.gov.my/dataset/kl_fx_volume_annual.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/kl_fx_volume_annual.parquet",
+   "n_cols": 5,
+   "n_rows": 594,
+   "size_bytes": 8306,
+   "url": "https://data.bnm.gov.my/dataset/kl_fx_volume_annual.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The reference year of the observation, recorded as a complete calendar date in the ISO 8601-1:2019 extended format (yyyy-mm-dd). By convention, each year is represented by its first day.",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "Currency pair traded, written base/quote (e.g. `usd_myr` is USD/MYR).",
+   "name": "currency_pair",
+   "title": "Currency Pair",
+   "type": "String",
+   "values": {
+    "eur_usd": "EUR/USD",
+    "gbp_usd": "GBP/USD",
+    "usd_chf": "USD/CHF",
+    "usd_jpy": "USD/JPY",
+    "usd_myr": "USD/MYR",
+    "usd_sgd": "USD/SGD"
+   }
+  },
+  {
+   "description": "Type of transaction: spot or swap, with `total` the sum of the two. Codes are hierarchical. Totals and subtotals are stored alongside their parts, so filter on `transaction_level` to avoid double counting: `transaction_level == 1` gives the parts that add up to `total`.",
+   "name": "transaction",
+   "title": "Transaction",
+   "type": "String",
+   "values": {
+    "spot": "Spot",
+    "swap": "Swap",
+    "total": "Total"
+   }
+  },
+  {
+   "description": "Depth of `transaction` in its hierarchy (levels 0–1 in this dataset): 0 is a total, 1 the parts of that total, 2 the parts of those, and so on. Summing across levels double counts; the description of `transaction` says which rows add up.",
+   "name": "transaction_level",
+   "title": "Transaction Level",
+   "type": "Integer"
+  },
+  {
+   "description": "Volume of interbank transactions in the period. In ringgit (RM), to the sen; values are not scaled to thousands or millions.",
+   "name": "value",
+   "precision": 2,
+   "title": "Value",
+   "type": "Float"
+  }
+ ],
+ "first_obs": "1993",
+ "frequency": "YEARLY",
+ "last_obs": "2025",
+ "last_updated": "2026-01-30T16:00:00+08:00",
+ "methodology": "The volume of interbank transactions in the Kuala Lumpur Interbank Foreign Exchange Market for six currency pairs is compiled from internal systems, split into spot and swap transactions. Volumes in all pairs are converted to ringgit at the 1200 USD/MYR middle rate.\n\nThe ringgit is non-internationalised: it is traded and settled only in Malaysia, under the regulation of BNM, and offshore trading is not permitted. Offshore instruments such as non-deliverable forwards (NDFs) are indicative and settled in foreign currencies, so BNM has full oversight over trading of the ringgit.",
+ "methodology_pending": false,
+ "next_update": "2027-01-29T16:00:00+08:00",
+ "notes": "1. Up to 1998, the EUR/USD series records trade in USD/DEM (Deutsche mark). From January 1999, trade in USD/DEM was replaced by trade in EUR/USD.\n2. Data on spot and swap transactions for 1993 to 2004 are obtained from brokers, and from 2005 onwards from the Ringgit Operations Monitoring System (ROMS).\n3. Figures for the latest two years are subject to revision.",
+ "partial_note": null,
+ "status": "active",
+ "title": "Annual Interbank Foreign Exchange Volume"
+}

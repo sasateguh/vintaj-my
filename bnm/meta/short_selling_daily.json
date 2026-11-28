@@ -1,0 +1,97 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Daily Short Selling",
+  "url": "https://data.bnm.gov.my/data-catalogue/short_selling_daily",
+  "year": "2026"
+ },
+ "coverage": null,
+ "data_as_of": "2026-11-27T00:00:00+08:00",
+ "definitions": [
+  {
+   "definition": "The sale of securities the seller does not own at the time of sale, delivered with securities borrowed for the purpose.",
+   "term": "Short selling"
+  },
+  {
+   "definition": "Time left until a security matures, not its original tenure.",
+   "term": "Remaining maturity"
+  }
+ ],
+ "description": "Daily amount of ringgit bonds and sukuk sold short, in total and by remaining maturity.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "maturity_level": 0,
+    "value": 2
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/short_selling_daily.csv",
+   "n_cols": 4,
+   "n_rows": 6997,
+   "size_bytes": 217140,
+   "url": "https://data.bnm.gov.my/dataset/short_selling_daily.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/short_selling_daily.parquet",
+   "n_cols": 4,
+   "n_rows": 6997,
+   "size_bytes": 56889,
+   "url": "https://data.bnm.gov.my/dataset/short_selling_daily.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The reference date of the observation, recorded as a complete calendar date in the ISO 8601-1:2019 extended format (yyyy-mm-dd).",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "Remaining maturity of the securities sold short; `total` covers all maturities. Totals are stored alongside their parts, so filter on `maturity_level` to avoid double counting: `maturity_level == 1` gives the parts that add up to `total`.",
+   "name": "maturity",
+   "title": "Remaining Maturity",
+   "type": "String",
+   "values": {
+    "10y_and_above": "10 Years and Above",
+    "1y_3y": "1 to Below 3 Years",
+    "3y_5y": "3 to Below 5 Years",
+    "5y_10y": "5 to Below 10 Years",
+    "below_1y": "Below 1 Year",
+    "total": "Total"
+   }
+  },
+  {
+   "description": "Depth of `maturity` in its hierarchy (levels 0–1 in this dataset): 0 is a total, 1 the parts of that total. Summing across levels double counts; the description of `maturity` says which rows add up.",
+   "name": "maturity_level",
+   "title": "Maturity Level",
+   "type": "Integer"
+  },
+  {
+   "description": "Amount of securities sold short on the day. In ringgit (RM), to the sen; values are not scaled to thousands or millions.",
+   "name": "value",
+   "precision": 2,
+   "title": "Value",
+   "type": "Float"
+  }
+ ],
+ "first_obs": "7 Oct 2005",
+ "frequency": "DAILY",
+ "last_obs": "27 Nov 2026",
+ "last_updated": "2026-11-27T21:00:16+08:00",
+ "methodology": "This dataset holds the amount of ringgit bonds and sukuk sold short on each business day from 1 November 2016, in total and by remaining maturity: below 1 year, 1 to below 3 years, 3 to below 5 years, 5 to below 10 years, and 10 years and above.\n\nThe amounts are published in RM million; they are given here in ringgit.",
+ "methodology_pending": false,
+ "next_update": "2026-11-30T22:00:00+08:00",
+ "notes": "1. A day with no short selling has no rows, and a maturity band with no short selling on a day has no row for that day.\n2. The parts may not add up exactly to the total due to rounding.",
+ "partial_note": null,
+ "status": "active",
+ "title": "Daily Short Selling"
+}

@@ -1,0 +1,127 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Half-Yearly Life Insurance: Income and Outgo",
+  "url": "https://data.bnm.gov.my/data-catalogue/life_insurance_income_outgo_half_yearly",
+  "year": "2026"
+ },
+ "coverage": "Insurers carrying on life insurance business",
+ "data_as_of": "2025-07-01T00:00:00+08:00",
+ "definitions": [
+  {
+   "definition": "The amount of interest, dividends, rents and other net investment income earned after deduction of investment expenses.",
+   "term": "Net investment income"
+  },
+  {
+   "definition": "Profits earned from disposal or realisation of investment in securities, properties, other property, plant and equipment after deduction of expenses relating to such disposal including accretion of discount on securities, write-back of impairment loss, unrealised gain and other income.",
+   "term": "Profit on sale of assets and miscellaneous income"
+  },
+  {
+   "definition": "All benefits payable under gross direct business plus reinsurance accepted less benefit recoverable from reinsurance ceded.",
+   "term": "Net policy benefits"
+  },
+  {
+   "definition": "Commissions paid to agents, agency leaders or other intermediaries (such as banks) in respect of single premium, premiums relating to the first policy year and renewal policy years of the insurance contracts as well as agency-related expenses.",
+   "term": "Agency remuneration"
+  },
+  {
+   "definition": "All expenses relating to insurance/investment linked business (inclusive of direct cost incurred and apportioned costs from ordinary participating and/or non-participating funds) other than claims and agency remuneration, including net expenses of bad and doubtful debts.",
+   "term": "Management expenses"
+  },
+  {
+   "definition": "Losses incurred on disposal or realisation of investment in securities, properties, other property, plant and equipment after taking into account expenses relating to such disposal including amortisation of premium on securities, impairment loss, unrealised loss, provision for taxation on unrealised capital gains, investment charges and other outgo.",
+   "term": "Loss on disposal of assets and other outgo"
+  }
+ ],
+ "description": "Half-yearly income and outgo of the life insurance funds of Malaysia's conventional life insurers.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "item_level": 0,
+    "value": 2
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/life_insurance_income_outgo_half_yearly.csv",
+   "n_cols": 5,
+   "n_rows": 680,
+   "size_bytes": 40388,
+   "url": "https://data.bnm.gov.my/dataset/life_insurance_income_outgo_half_yearly.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/life_insurance_income_outgo_half_yearly.parquet",
+   "n_cols": 5,
+   "n_rows": 680,
+   "size_bytes": 9065,
+   "url": "https://data.bnm.gov.my/dataset/life_insurance_income_outgo_half_yearly.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The reference half-year of the observation, recorded as a complete calendar date in the ISO 8601-1:2019 extended format (yyyy-mm-dd). By convention, each half-year is represented by its first day.",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "Geographical scope of the figures: `malaysia` is business relating to the register of Malaysian policies as defined in the Financial Services Act 2013 (FSA), and `global` is the total business within and outside Malaysia. For licensed foreign insurers, business outside Malaysia is included only where it is administered and controlled in Malaysia. Business within Malaysia forms part of global business, so the two should not be added together.",
+   "name": "business",
+   "title": "Business",
+   "type": "String",
+   "values": {
+    "global": "Global Business",
+    "malaysia": "Malaysian Business"
+   }
+  },
+  {
+   "description": "Life fund income and outgo item. `surplus` (excess of income over outgo) is the level-0 total. Outgo is stored as negative values: `surplus_outgo` and all its parts are negative, so that `surplus_income` plus `surplus_outgo` equals `surplus`. Codes are hierarchical: a child's code is usually its parent's code plus a suffix (e.g. `surplus` > `surplus_income`). Codes ending in `_others` (e.g. `surplus_income_asset_sales_others`) are the remainder of their parent. Totals and subtotals are stored alongside their parts, so filter on `item_level` to avoid double counting: `item_level == 1` gives the parts that add up to `surplus`.",
+   "name": "item",
+   "title": "Item",
+   "type": "String",
+   "values": {
+    "surplus": "Excess of Income over Outgo",
+    "surplus_income": "Income",
+    "surplus_income_asset_sales_others": "Gains on Sale of Assets and Others",
+    "surplus_income_net_investment": "Net Investment Income",
+    "surplus_income_premiums": "Premiums",
+    "surplus_outgo": "Outgo",
+    "surplus_outgo_agency_remuneration": "Agency Remuneration",
+    "surplus_outgo_disposal_losses_others": "Losses on Disposal of Assets and Others",
+    "surplus_outgo_management_expenses": "Management Expenses",
+    "surplus_outgo_net_policy_benefits": "Net Policy Benefits"
+   }
+  },
+  {
+   "description": "Depth of `item` in its hierarchy (levels 0–2 in this dataset): 0 is a total, 1 the parts of that total, 2 the parts of those, and so on. Summing across levels double counts; the description of `item` says which rows add up.",
+   "name": "item_level",
+   "title": "Item Level",
+   "type": "Integer"
+  },
+  {
+   "description": "Amount year to date (the H2 value covers the whole year), with outgo negative. In ringgit (RM), to the sen; values are not scaled to thousands or millions.",
+   "name": "value",
+   "precision": 2,
+   "title": "Value",
+   "type": "Float"
+  }
+ ],
+ "first_obs": "1H 2009",
+ "frequency": "HALF_YEARLY",
+ "last_obs": "2H 2025",
+ "last_updated": "2026-02-27T16:00:00+08:00",
+ "methodology": "This dataset includes the income and outgo of life insurance funds.\n\nInsurance statistics are compiled from statistical returns submitted by licensed insurers. The data are compiled and valued in line with the approved accounting standards issued by the Malaysian Accounting Standards Board (MASB) and other standards specified by BNM.",
+ "methodology_pending": false,
+ "next_update": "2027-03-31T16:00:00+08:00",
+ "notes": "1. From September 2026, publication of these statistics is deferred to as early as March 2027, following the adoption of Malaysian Financial Reporting Standard 17 (MFRS 17) Insurance Contracts by insurers and takaful operators from January 2026, in line with requirements issued by the Malaysian Accounting Standards Board (MASB). The deferral allows time to ensure the consistency and stability of the statistics compiled under MFRS 17. Statistics compiled under MFRS 17 are not directly comparable with those compiled under MFRS 4, because of significant changes in measurement and presentation requirements under the new standard.\n2. Life insurance refers to life insurance business undertaken by composite and life insurers.\n3. Figures for the last two preceding years are subject to revision.",
+ "partial_note": null,
+ "status": "active",
+ "title": "Half-Yearly Life Insurance: Income and Outgo"
+}

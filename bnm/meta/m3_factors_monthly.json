@@ -1,0 +1,126 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Monthly Factors Affecting M3",
+  "url": "https://data.bnm.gov.my/data-catalogue/m3_factors_monthly",
+  "year": "2026"
+ },
+ "coverage": "BNM, commercial banks, Islamic banks and investment banks",
+ "data_as_of": "2026-09-01T00:00:00+08:00",
+ "definitions": [
+  {
+   "definition": "The holdings of Federal Government debt instruments (Malaysian Government Securities (MGS), Treasury Bills and Government Investment Issues (GII)) and loans to the Federal and State Governments by BNM and banking institutions.",
+   "term": "Claims on government"
+  },
+  {
+   "definition": "The deposits placed by the Federal Government and State Governments with BNM and the banking institutions. However, State Governments no longer place deposits with BNM with effect from April 1997.",
+   "term": "Government deposits"
+  },
+  {
+   "definition": "The outstanding loans and advances (include loans sold to Cagamas with recourse, from December 1996 onwards) extended by BNM and the banking institutions to the non-bank private sector.",
+   "term": "Loans"
+  },
+  {
+   "definition": "The holdings of private debt securities (notes and bonds), Cagamas notes and bonds, stocks and shares, by the banking institutions.",
+   "term": "Securities"
+  },
+  {
+   "definition": "Net International Reserves of BNM + Net External Assets of the Banking System. Net External Assets of the Banking System refer to the external assets of the banking institutions net of their external liabilities. Note that deposits of foreign customers are not included since they are classified under the various components of money supply such as demand deposits, fixed deposits and foreign currency deposits.",
+   "term": "Net foreign assets"
+  },
+  {
+   "definition": "The net of all other assets and liabilities in the balance sheets of BNM and the banking institutions that cannot be classified in any of the aforementioned categories. Among the major items are paid-up capital and reserves, retained profits or losses of BNM and the banking institutions and provisions for bad and doubtful debts.",
+   "term": "Other influences"
+  },
+  {
+   "definition": "Claims on Government - Government Deposits.",
+   "term": "Net claims on government"
+  },
+  {
+   "definition": "Loans + Securities.",
+   "term": "Claims on the private sector"
+  }
+ ],
+ "description": "Monthly factors affecting broad money (M3) in Malaysia: net claims on government, claims on the private sector, net foreign assets and other influences.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "factor_level": 0,
+    "value": 2
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/m3_factors_monthly.csv",
+   "n_cols": 4,
+   "n_rows": 1815,
+   "size_bytes": 98904,
+   "url": "https://data.bnm.gov.my/dataset/m3_factors_monthly.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/m3_factors_monthly.parquet",
+   "n_cols": 4,
+   "n_rows": 1815,
+   "size_bytes": 21176,
+   "url": "https://data.bnm.gov.my/dataset/m3_factors_monthly.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The reference month of the observation, recorded as a complete calendar date in the ISO 8601-1:2019 extended format (yyyy-mm-dd). By convention, each month is represented by its first day.",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "Factor affecting M3; `total` is M3. Government deposits (`net_claims_on_government_deposits`, a \"Less:\" item) are stored as negative values; `other_influences` can also be negative. Codes are hierarchical: a child's code is usually its parent's code plus a suffix (e.g. `net_claims_on_government` > `net_claims_on_government_gross`); children of a single total have no prefix. Totals and subtotals are stored alongside their parts, so filter on `factor_level` to avoid double counting: `factor_level == 1` gives the parts that add up to `total`.",
+   "name": "factor",
+   "title": "Factor",
+   "type": "String",
+   "values": {
+    "claims_on_private_sector": "Claims on the Private Sector",
+    "claims_on_private_sector_loans": "Loans",
+    "claims_on_private_sector_securities": "Securities",
+    "net_claims_on_government": "Net Claims on Government",
+    "net_claims_on_government_deposits": "Less: Government Deposits",
+    "net_claims_on_government_gross": "Claims on Government",
+    "net_foreign_assets": "Net Foreign Assets",
+    "net_foreign_assets_banking_system": "Banking System",
+    "net_foreign_assets_bnm": "BNM",
+    "other_influences": "Other Influences",
+    "total": "M3"
+   }
+  },
+  {
+   "description": "Depth of `factor` in its hierarchy (levels 0–2 in this dataset): 0 is a total, 1 the parts of that total, 2 the parts of those, and so on. Summing across levels double counts; the description of `factor` says which rows add up.",
+   "name": "factor_level",
+   "title": "Factor Level",
+   "type": "Integer"
+  },
+  {
+   "description": "Outstanding amount at the end of the month. Negative for government deposits. In ringgit (RM), to the sen; values are not scaled to thousands or millions.",
+   "name": "value",
+   "precision": 2,
+   "title": "Value",
+   "type": "Float"
+  }
+ ],
+ "first_obs": "Jan 2013",
+ "frequency": "MONTHLY",
+ "last_obs": "Sep 2026",
+ "last_updated": "2026-10-30T16:00:00+08:00",
+ "methodology": "This dataset contains the factors affecting M3, its counterparts in the balance sheets of BNM and banking institutions: net claims on government, claims on the private sector, net foreign assets and other influences, which together equal M3. Figures are at the end of each month from January 2013.",
+ "methodology_pending": false,
+ "next_update": "2026-11-30T16:00:00+08:00",
+ "notes": "1. From January 2014, the aggregates are compiled from data collected on the IFRS-aligned statistical taxonomy, which breaks the series. The series here begin in January 2013, with a one-year back series compiled on the January 2014 basis.\n2. In June 2019, the data was revised arising from the 'acquisition exercise' of Asian Finance Bank Berhad by Malaysia Building Society Berhad to form MBSB Bank Berhad. The revised data refers to data from April 2018 onwards.\n3. Beginning from July 2022, there is a reclassification of entities between the government and private sectors for loan data.\n4. Figures for the latest two years are subject to revision.",
+ "partial_note": null,
+ "status": "active",
+ "title": "Monthly Factors Affecting M3"
+}

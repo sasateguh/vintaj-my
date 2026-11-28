@@ -1,0 +1,98 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Monthly Repo Rates",
+  "url": "https://data.bnm.gov.my/data-catalogue/repo_rates_monthly",
+  "year": "2026"
+ },
+ "coverage": null,
+ "data_as_of": "2026-10-01T00:00:00+08:00",
+ "definitions": [
+  {
+   "definition": "Sale of securities with an agreement to buy them back at a set price on a later date; in effect, a loan secured on the securities.",
+   "term": "Repurchase agreement (repo)"
+  }
+ ],
+ "description": "Monthly repurchase (repo) rates in the ringgit market, as the month's average and at the end of the month, by tenure.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "average": 2,
+    "end_of_period": 2
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/repo_rates_monthly.csv",
+   "n_cols": 4,
+   "n_rows": 2050,
+   "size_bytes": 50080,
+   "url": "https://data.bnm.gov.my/dataset/repo_rates_monthly.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/repo_rates_monthly.parquet",
+   "n_cols": 4,
+   "n_rows": 2050,
+   "size_bytes": 8415,
+   "url": "https://data.bnm.gov.my/dataset/repo_rates_monthly.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The reference month of the observation, recorded as a complete calendar date in the ISO 8601-1:2019 extended format (yyyy-mm-dd). By convention, each month is represented by its first day.",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "Tenure of the repo rate.",
+   "name": "tenure",
+   "title": "Tenure",
+   "type": "String",
+   "values": {
+    "1m": "1 Month",
+    "1w": "1 Week",
+    "2m": "2 Months",
+    "2w": "2 Weeks",
+    "3m": "3 Months",
+    "3w": "3 Weeks",
+    "4m": "4 Months",
+    "5m": "5 Months",
+    "6m": "6 Months",
+    "overnight": "Overnight"
+   }
+  },
+  {
+   "description": "The mean of the month's daily rates for the tenure. In percent per annum, as published. It is a ratio or rate, so never sum it across rows.",
+   "name": "average",
+   "precision": 2,
+   "title": "Average",
+   "type": "Float"
+  },
+  {
+   "description": "The month's last rate for the tenure. In percent per annum, as published. It is a ratio or rate, so never sum it across rows.",
+   "name": "end_of_period",
+   "precision": 2,
+   "title": "End of Period",
+   "type": "Float"
+  }
+ ],
+ "first_obs": "Oct 2006",
+ "frequency": "MONTHLY",
+ "last_obs": "Oct 2026",
+ "last_updated": "2026-11-25T09:25:23+08:00",
+ "methodology": "These monthly rates are derived from the daily repo rates. For each month and tenure, the average is the mean of the month's daily rates and the end-of-period rate is the month's last rate.\n\nThe daily dataset holds the repo rates for each business day from October 2006, by tenure from overnight to 6 months, as published through the Bond Info Hub.\n\nThis monthly dataset is provided for analytical purposes.",
+ "methodology_pending": false,
+ "next_update": "2026-12-01T12:00:00+08:00",
+ "notes": "1. The 5-month and 6-month rates are quoted from 18 October 2021, so their October 2021 figures cover only the days from then.\n2. Some business days have no rates, mostly between 2011 and 2019; the averages are taken over the days with rates.\n3. Only complete months are included.",
+ "partial_note": null,
+ "status": "active",
+ "title": "Monthly Repo Rates"
+}

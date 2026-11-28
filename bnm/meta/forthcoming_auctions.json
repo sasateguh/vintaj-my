@@ -1,0 +1,170 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Forthcoming Auctions",
+  "url": "https://data.bnm.gov.my/data-catalogue/forthcoming_auctions",
+  "year": "2026"
+ },
+ "coverage": null,
+ "data_as_of": "2026-11-27T00:00:00+08:00",
+ "definitions": null,
+ "description": "Auctions of government securities and bills, BNM bills, money market tenders, repos and reverse repos, and some private debt securities, one row per auction by closing date, with the issue size offered.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "issue_size": 0,
+    "marc_rating": 0
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/forthcoming_auctions.csv",
+   "n_cols": 15,
+   "n_rows": 5025,
+   "size_bytes": 871563,
+   "url": "https://data.bnm.gov.my/dataset/forthcoming_auctions.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/forthcoming_auctions.parquet",
+   "n_cols": 15,
+   "n_rows": 5025,
+   "size_bytes": 167569,
+   "url": "https://data.bnm.gov.my/dataset/forthcoming_auctions.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The date the auction closes, in YYYY-MM-DD format",
+   "name": "date",
+   "title": "Closing Date",
+   "type": "Date"
+  },
+  {
+   "description": "Identifier for the auction.",
+   "name": "auction_code",
+   "title": "Auction Code",
+   "type": "String"
+  },
+  {
+   "description": "Description of the auction, as given: the security or operation, its tenure and maturity date.",
+   "name": "description",
+   "title": "Description",
+   "type": "String"
+  },
+  {
+   "description": "Type of security or operation auctioned.",
+   "name": "instrument",
+   "title": "Instrument",
+   "type": "String",
+   "values": {
+    "BNIB": "Bank Negara Interbank Bills (BNIB)",
+    "BNIBF-DB": "Bank Negara Interbank Bills FC (BNIBF-DB)",
+    "BNIBFI-DB": "Bank Negara Interbank Bills FC-Islamic (BNIBFI-DB)",
+    "BNIBI": "Bank Negara Interbank Bills-Islamic (BNIBI)",
+    "CP": "Commercial Papers (CP)",
+    "GII": "Government Investment Issues (GII)",
+    "ICP": "Islamic Commercial Papers (ICP)",
+    "IMTN": "Islamic Medium-Term Notes (IMTN)",
+    "MGS": "Malaysian Government Securities (MGS)",
+    "MITB": "Malaysian Islamic Treasury Bills (MITB)",
+    "MMTB": "Money Market Tenders (Borrowing) (MMTB)",
+    "MMTMO": "Money Market Tenders (Murabahah)-MA (MMTMO)",
+    "MMTO": "Money Market Tenders, Overnight (MMTO)",
+    "MMTQ": "Money Market Tenders (Qard) (MMTQ)",
+    "MTB": "Malaysian Treasury Bills (MTB)",
+    "MTN": "Medium-Term Notes (MTN)",
+    "REPO": "Repos (REPO)",
+    "REVCCM": "Reverse CCM (REVCCM)",
+    "REVREPO": "Reverse Repos (REVREPO)",
+    "REVSBBA": "Reverse Sell-Buy-Back Agreements (REVSBBA)",
+    "SMGS": "MGS Switch Auctions (SMGS)",
+    "SPK": "Government Housing Sukuk (SPK)"
+   }
+  },
+  {
+   "description": "Name of the instrument, as given.",
+   "name": "instrument_name",
+   "title": "Instrument Name",
+   "type": "String"
+  },
+  {
+   "description": "Stock code for the security. Empty for repos, reverse repos, reverse SBBA and reverse CCM, and switch auctions.",
+   "name": "stock_code",
+   "title": "Stock Code",
+   "type": "String"
+  },
+  {
+   "description": "Issuer of the security, as given.",
+   "name": "issuer",
+   "title": "Issuer",
+   "type": "String"
+  },
+  {
+   "description": "Facility agent for the auction, as given.",
+   "name": "facility_agent",
+   "title": "Facility Agent",
+   "type": "String"
+  },
+  {
+   "description": "Date the auction opens, in YYYY-MM-DD format.",
+   "name": "open_date",
+   "title": "Opening Date",
+   "type": "String"
+  },
+  {
+   "description": "Time the auction closes, in HH:MM format.",
+   "name": "close_time",
+   "title": "Closing Time",
+   "type": "String"
+  },
+  {
+   "description": "Issue (settlement) date of the auction, in YYYY-MM-DD format.",
+   "name": "issue_date",
+   "title": "Issue Date",
+   "type": "String"
+  },
+  {
+   "description": "Date the security or operation matures, in YYYY-MM-DD format.",
+   "name": "maturity_date",
+   "title": "Maturity Date",
+   "type": "String"
+  },
+  {
+   "description": "Rating by Malaysian Rating Corporation Berhad (MARC), where given. Empty otherwise.",
+   "name": "marc_rating",
+   "title": "MARC Rating",
+   "type": "Integer"
+  },
+  {
+   "description": "Rating by RAM Rating Services Berhad (RAM), where given. Empty otherwise.",
+   "name": "ram_rating",
+   "title": "RAM Rating",
+   "type": "String"
+  },
+  {
+   "description": "Size of the issue offered. In ringgit (RM); values are not scaled to thousands or millions.",
+   "name": "issue_size",
+   "precision": 0,
+   "title": "Issue Size",
+   "type": "Float"
+  }
+ ],
+ "first_obs": "28 Aug 2003",
+ "frequency": "EVENT",
+ "last_obs": "27 Nov 2026",
+ "last_updated": "2026-11-27T17:01:07+08:00",
+ "methodology": null,
+ "methodology_pending": true,
+ "next_update": null,
+ "notes": null,
+ "partial_note": null,
+ "status": "active",
+ "title": "Forthcoming Auctions"
+}

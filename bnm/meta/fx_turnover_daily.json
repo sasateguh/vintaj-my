@@ -1,0 +1,76 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Daily Foreign Exchange Market Turnover",
+  "url": "https://data.bnm.gov.my/data-catalogue/fx_turnover_daily",
+  "year": "2026"
+ },
+ "coverage": null,
+ "data_as_of": "2026-11-27T00:00:00+08:00",
+ "definitions": [
+  {
+   "definition": "A currency traded and settled only onshore. Offshore trading of the ringgit is not permitted under Malaysia's foreign exchange policy.",
+   "term": "Non-internationalised currency"
+  },
+  {
+   "definition": "Offshore forward contract on the ringgit, cash-settled in another currency, usually the US dollar. Licensed onshore banks may not facilitate ringgit NDF transactions.",
+   "term": "Non-deliverable forward (NDF)"
+  }
+ ],
+ "description": "Daily total turnover in the onshore ringgit foreign exchange market, in US dollars.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "value": 2
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/fx_turnover_daily.csv",
+   "n_cols": 2,
+   "n_rows": 2913,
+   "size_bytes": 66347,
+   "url": "https://data.bnm.gov.my/dataset/fx_turnover_daily.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/fx_turnover_daily.parquet",
+   "n_cols": 2,
+   "n_rows": 2913,
+   "size_bytes": 30002,
+   "url": "https://data.bnm.gov.my/dataset/fx_turnover_daily.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The reference date of the observation, recorded as a complete calendar date in the ISO 8601-1:2019 extended format (yyyy-mm-dd).",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "Total turnover in the foreign exchange market on the day. In US dollars (USD); values are not scaled to thousands or millions.",
+   "name": "value",
+   "precision": 2,
+   "title": "Value",
+   "type": "Float"
+  }
+ ],
+ "first_obs": "2 Jan 2015",
+ "frequency": "DAILY",
+ "last_obs": "27 Nov 2026",
+ "last_updated": "2026-11-27T18:51:03+08:00",
+ "methodology": "This dataset holds each business day's total turnover in the onshore ringgit foreign exchange market for all currencies, including interbank and customer deals, in US dollar equivalent, from January 2015.\n\nThe ringgit is non-internationalised: it is traded and settled only in Malaysia, under the regulation of BNM, and offshore trading is not permitted. Offshore instruments such as non-deliverable forwards (NDFs) are indicative and settled in foreign currencies, so BNM has full oversight over trading of the ringgit.",
+ "methodology_pending": false,
+ "next_update": "2026-11-30T20:00:00+08:00",
+ "notes": "1. Monthly turnover by instrument is published as Monthly Foreign Currency Market Turnover.\n2. Turnover is recorded on business days only, with no observations on weekends or public holidays.",
+ "partial_note": null,
+ "status": "active",
+ "title": "Daily Foreign Exchange Market Turnover"
+}

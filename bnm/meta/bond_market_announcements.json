@@ -1,0 +1,132 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Bond Market Announcements",
+  "url": "https://data.bnm.gov.my/data-catalogue/bond_market_announcements",
+  "year": "2026"
+ },
+ "coverage": null,
+ "data_as_of": "2026-11-27T00:00:00+08:00",
+ "definitions": null,
+ "description": "Announcements to the ringgit bond and sukuk market, including rating actions and notices from BNM, issuers and market participants, one row per announcement.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {}
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/bond_market_announcements.csv",
+   "n_cols": 11,
+   "n_rows": 28573,
+   "size_bytes": 16340320,
+   "url": "https://data.bnm.gov.my/dataset/bond_market_announcements.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/bond_market_announcements.parquet",
+   "n_cols": 11,
+   "n_rows": 28573,
+   "size_bytes": 1446476,
+   "url": "https://data.bnm.gov.my/dataset/bond_market_announcements.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The date the announcement was posted, in YYYY-MM-DD format",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "Identifier for the announcement.",
+   "name": "id",
+   "title": "Announcement ID",
+   "type": "String"
+  },
+  {
+   "description": "Time the announcement was posted, in HH:MM:SS format.",
+   "name": "time",
+   "title": "Time",
+   "type": "String"
+  },
+  {
+   "description": "Type of announcement.",
+   "name": "type",
+   "title": "Type",
+   "type": "String",
+   "values": {
+    "BNM SPECIAL ANNOUNCEMENT": "BNM Special Announcement",
+    "GENERAL ANNOUNCEMENT": "General Announcement",
+    "NEWS FROM MEMBERS": "News from Members",
+    "RATING ANNOUNCEMENT": "Rating Announcement",
+    "STOCK ABORTION": "Stock Abortion",
+    "SWITCH AUCTION TENDER RESULT": "Switch Auction Tender Result",
+    "TENDER CANCELLATION": "Tender Cancellation"
+   }
+  },
+  {
+   "description": "Organisation that made the announcement.",
+   "name": "organisation",
+   "title": "Organisation",
+   "type": "String"
+  },
+  {
+   "description": "Subject of the announcement.",
+   "name": "subject",
+   "title": "Subject",
+   "type": "String"
+  },
+  {
+   "description": "Summary of the announcement.",
+   "name": "summary",
+   "title": "Summary",
+   "type": "String"
+  },
+  {
+   "description": "Link to the announcement, as given by the source.",
+   "name": "link",
+   "title": "Link",
+   "type": "String"
+  },
+  {
+   "description": "Expiry date of the announcement, in YYYY-MM-DD format, as given by the source.",
+   "name": "expiry_date",
+   "title": "Expiry Date",
+   "type": "String"
+  },
+  {
+   "description": "Priority of the announcement, as given by the source.",
+   "name": "priority",
+   "title": "Priority",
+   "type": "String",
+   "values": {
+    "High": "High",
+    "Low": "Low",
+    "Medium": "Medium"
+   }
+  },
+  {
+   "description": "Disclaimer the announcement carries.",
+   "name": "disclaimer",
+   "title": "Disclaimer",
+   "type": "String"
+  }
+ ],
+ "first_obs": "20 Jun 2005",
+ "frequency": "EVENT",
+ "last_obs": "27 Nov 2026",
+ "last_updated": "2026-11-27T21:30:03+08:00",
+ "methodology": null,
+ "methodology_pending": true,
+ "next_update": null,
+ "notes": null,
+ "partial_note": null,
+ "status": "active",
+ "title": "Bond Market Announcements"
+}

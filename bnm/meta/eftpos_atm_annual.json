@@ -1,0 +1,97 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Annual EFTPOS Terminals and ATMs",
+  "url": "https://data.bnm.gov.my/data-catalogue/eftpos_atm_annual",
+  "year": "2026"
+ },
+ "coverage": "Reporting entities as per methodology section",
+ "data_as_of": "2026-01-01T00:00:00+08:00",
+ "definitions": [
+  {
+   "definition": "An electronic device located at a merchant’s premise that enables a cardholder to make a transaction for the purchase of goods or services or withdraw cash using a payment instrument.",
+   "term": "Electronic funds transfer at point of sale (EFTPOS) terminal"
+  },
+  {
+   "definition": "A self-service electronic terminal that enables customers to perform banking transactions such as cash withdrawals, fund transfers and other payment transactions using a card or cardless method.",
+   "term": "Automated teller machine (ATM)"
+  },
+  {
+   "definition": "ATM owned and operated by a non-bank entity.",
+   "term": "White-label ATM"
+  }
+ ],
+ "description": "Number of EFTPOS terminals and ATMs in Malaysia at the end of each year.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "number": 0,
+    "per_1000_inhabitants": 1
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/eftpos_atm_annual.csv",
+   "n_cols": 4,
+   "n_rows": 10,
+   "size_bytes": 338,
+   "url": "https://data.bnm.gov.my/dataset/eftpos_atm_annual.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/eftpos_atm_annual.parquet",
+   "n_cols": 4,
+   "n_rows": 10,
+   "size_bytes": 3065,
+   "url": "https://data.bnm.gov.my/dataset/eftpos_atm_annual.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The reference year of the observation, recorded as a complete calendar date in the ISO 8601-1:2019 extended format (yyyy-mm-dd). By convention, each year is represented by its first day. For the year in progress, the row is as at the latest month available, not end-year.",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "Type of terminal: EFTPOS terminals at merchants (`eftpos`) or automated teller machines (`atm`).",
+   "name": "terminal",
+   "title": "Terminal",
+   "type": "String",
+   "values": {
+    "atm": "ATMs",
+    "eftpos": "EFTPOS terminals"
+   }
+  },
+  {
+   "description": "Number of terminals in operation at the end of the year, or at the latest month for the year in progress. A count, in whole numbers. It is a level at a point in time (a stock), so do not sum it across dates.",
+   "name": "number",
+   "title": "Number of Terminals",
+   "type": "Integer"
+  },
+  {
+   "description": "Number of terminals per 1,000 inhabitants at the end of the year, or at the latest month for the year in progress. Per 1,000 inhabitants. It is a ratio or rate, so never sum it across rows.",
+   "name": "per_1000_inhabitants",
+   "precision": 1,
+   "title": "Terminals per 1,000 Inhabitants",
+   "type": "Float"
+  }
+ ],
+ "first_obs": "2022",
+ "frequency": "YEARLY",
+ "last_obs": "2026",
+ "last_updated": "2026-10-30T16:00:00+08:00",
+ "methodology": "BNM compiles statistics on EFTPOS terminals and ATMs based on data reported by merchant acquirers and ATM providers, comprising commercial banks, Islamic banks and development financial institutions, including non-bank acquirers and ATM providers.\n\nThe dataset includes the density of EFTPOS terminals and ATMs per 1,000 inhabitants based on population figures from the Department of Statistics, Malaysia (DOSM).",
+ "methodology_pending": false,
+ "next_update": "2026-11-30T16:00:00+08:00",
+ "notes": "1. ATM data from December 2024 onward include new sources, so figures from end-2024 are not fully comparable with earlier years.\n2. Densities are published to three decimal places.\n3. EFTPOS terminals include terminals that accept international brand payment cards and/or domestic debit cards, including terminals acquired by non-bank acquirers.\n4. ATMs include branch and white-label ATMs.\n5. The current year's period refers to year-to-date data, updated on a monthly basis.\n6. Figures for the latest two years are subject to revision.",
+ "partial_note": "Figures for 2026 are up to Sep 2026.",
+ "status": "active",
+ "title": "Annual EFTPOS Terminals and ATMs"
+}

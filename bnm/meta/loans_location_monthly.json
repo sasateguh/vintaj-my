@@ -1,0 +1,133 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Monthly Loans/Financing by Location",
+  "url": "https://data.bnm.gov.my/data-catalogue/loans_location_monthly",
+  "year": "2026"
+ },
+ "coverage": "Commercial banks, Islamic banks and investment banks",
+ "data_as_of": "2026-09-01T00:00:00+08:00",
+ "definitions": [
+  {
+   "definition": "Proceeds of the loan/financing utilised within the geographical boundaries of Malaysia, which comprise 13 states (Johor, Kedah, Kelantan, Melaka, Negeri Sembilan, Pahang, Perak, Perlis, Pulau Pinang, Sabah, Sarawak, Selangor and Terengganu) and 3 federal territories (Wilayah Persekutuan Kuala Lumpur, Putrajaya and Labuan).",
+   "term": "Malaysia"
+  },
+  {
+   "definition": "Proceeds of the loan/financing utilised outside the geographical boundaries of Malaysia.",
+   "term": "Abroad"
+  },
+  {
+   "definition": "Gross loans/financing outstanding, including housing loans/financing sold to Cagamas.",
+   "term": "Total Loans/Financing"
+  }
+ ],
+ "description": "Monthly statistics on loans/financing outstanding in the banking system, by location, covering Malaysia's states and federal territories as well as abroad.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "institution_level": 0,
+    "location_level": 0,
+    "outstanding": 2
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/loans_location_monthly.csv",
+   "n_cols": 6,
+   "n_rows": 4788,
+   "size_bytes": 261053,
+   "url": "https://data.bnm.gov.my/dataset/loans_location_monthly.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/loans_location_monthly.parquet",
+   "n_cols": 6,
+   "n_rows": 4788,
+   "size_bytes": 51380,
+   "url": "https://data.bnm.gov.my/dataset/loans_location_monthly.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The reference month of the observation, recorded as a complete calendar date in the ISO 8601-1:2019 extended format (yyyy-mm-dd). By convention, each month is represented by its first day.",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "Type of banking institution: the banking system as a whole (`banking_system`) and its parts, commercial banks, Islamic banks and investment banks. Codes are hierarchical. Totals and subtotals are stored alongside their parts, so filter on `institution_level` to avoid double counting: `institution_level == 1` gives the parts that add up to `banking_system`.",
+   "name": "institution",
+   "title": "Institution",
+   "type": "String",
+   "values": {
+    "banking_system": "Banking System",
+    "commercial_banks": "Commercial Banks",
+    "investment_banks": "Investment Banks",
+    "islamic_banks": "Islamic Banks"
+   }
+  },
+  {
+   "description": "Depth of `institution` in its hierarchy (levels 0–1 in this dataset): 0 is a total, 1 the parts of that total, 2 the parts of those, and so on. Summing across levels double counts; the description of `institution` says which rows add up.",
+   "name": "institution_level",
+   "title": "Institution Level",
+   "type": "Integer"
+  },
+  {
+   "description": "Location of the loans: Malaysia (`Malaysia`), split into the 13 states and 3 federal territories, and outside Malaysia (`Abroad`). Values are names, not codes, so a state's parent cannot be read from its value: every `location_level == 2` row is a state or federal territory of `Malaysia`. Totals and subtotals are stored alongside their parts, so filter on `location_level` to avoid double counting: `location_level == 1` gives the parts that add up to `Total`.",
+   "name": "location",
+   "title": "Location",
+   "type": "String",
+   "values": {
+    "Abroad": "Abroad",
+    "Johor": "Johor",
+    "Kedah": "Kedah",
+    "Kelantan": "Kelantan",
+    "Malaysia": "Malaysia",
+    "Melaka": "Melaka",
+    "Negeri Sembilan": "Negeri Sembilan",
+    "Pahang": "Pahang",
+    "Perak": "Perak",
+    "Perlis": "Perlis",
+    "Pulau Pinang": "Pulau Pinang",
+    "Sabah": "Sabah",
+    "Sarawak": "Sarawak",
+    "Selangor": "Selangor",
+    "Terengganu": "Terengganu",
+    "Total": "Total",
+    "W.P. Kuala Lumpur": "W.P. Kuala Lumpur",
+    "W.P. Labuan": "W.P. Labuan",
+    "W.P. Putrajaya": "W.P. Putrajaya"
+   }
+  },
+  {
+   "description": "Depth of `location` in its hierarchy (levels 0–2 in this dataset): 0 is a total, 1 the parts of that total, 2 the parts of those, and so on. Summing across levels double counts; the description of `location` says which rows add up.",
+   "name": "location_level",
+   "title": "Location Level",
+   "type": "Integer"
+  },
+  {
+   "description": "Loans/financing outstanding at the end of the month. In ringgit (RM), to the sen; values are not scaled to thousands or millions.",
+   "name": "outstanding",
+   "precision": 2,
+   "title": "Loans Outstanding",
+   "type": "Float"
+  }
+ ],
+ "first_obs": "Jul 2021",
+ "frequency": "MONTHLY",
+ "last_obs": "Sep 2026",
+ "last_updated": "2026-10-30T16:00:00+08:00",
+ "methodology": "This dataset covers the banking system, consisting of commercial banks, Islamic banks and investment banks. It provides monthly statistics on total outstanding loans and financing at month-end, classified by location, covering Malaysia's 13 states, three federal territories and abroad.\n\nThe statistics are compiled under the reporting requirements introduced in August 2022, which has been revised and expanded the coverage of loan and financing statistics to better reflect developments in the financial sector. The requirements set more accurate data definitions and reporting methodologies, improving the quality, granularity and comparability of the data for analysis and decision-making. The revised series extends back to July 2021 to provide a reasonable time series for the analysis of historical trends.",
+ "methodology_pending": false,
+ "next_update": "2026-11-30T16:00:00+08:00",
+ "notes": "1. Series begin in July 2021, the earliest month compiled under the reporting requirements introduced in August 2022. Most loan/financing series show a level shift against data before July 2021 owing to changes in data definitions and reporting methodology, although underlying growth trends remain largely consistent.\n2. Subtotals may not add up to the grand total due to rounding.\n3. Data in Ringgit Malaysia (RM) as reported by reporting institutions.\n4. Latest 6-month data are refreshed monthly, and 12-month data are refreshed on an annual basis in January publication (December data) in order to take into account any historical resubmission performed by reporting institutions.",
+ "partial_note": null,
+ "status": "active",
+ "title": "Monthly Loans/Financing by Location"
+}

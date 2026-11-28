@@ -1,0 +1,138 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Annual Payment Transactions per Capita",
+  "url": "https://data.bnm.gov.my/data-catalogue/payments_per_capita_annual",
+  "year": "2026"
+ },
+ "coverage": null,
+ "data_as_of": "2025-01-01T00:00:00+08:00",
+ "definitions": [
+  {
+   "definition": "Real-time interbank funds transfer. Includes DuitNow transactions from December 2018.",
+   "term": "Instant Transfer"
+  },
+  {
+   "definition": "Payment transactions through ATMs, including own-account and third-party funds transfers. Excludes cash withdrawals.",
+   "term": "ATM"
+  },
+  {
+   "definition": "Banking service for payments or funds transfers through mobile devices, such as phones, tablets and wearables.",
+   "term": "Mobile banking"
+  },
+  {
+   "definition": "Government, customs duty and third-party payments through the Interbank Funds Transfer System of RENTAS. Third-party payments are of at least RM10,000, where the beneficiary or ordering party is not a RENTAS member.",
+   "term": "RENTAS third-party transactions"
+  },
+  {
+   "definition": "Recurring payments debited by a bank from its own customers' accounts, under a direct debit mandate or a standing instruction.",
+   "term": "Intrabank direct debit and standing instructions"
+  },
+  {
+   "definition": "Payment card whose outstanding balance must be settled in full by the due date, with no revolving credit.",
+   "term": "Charge card"
+  },
+  {
+   "definition": "Payment instrument that stores funds electronically in exchange for funds paid to the issuer, and can be used to pay persons other than the issuer.",
+   "term": "E-money"
+  },
+  {
+   "definition": "National Electronic Cheque Information Clearing System, the image-based cheque clearing system. Implemented in 2008 to replace SPICK and rolled out nationwide in July 2009.",
+   "term": "eSPICK"
+  }
+ ],
+ "description": "Annual number and value of payment transactions per person in Malaysia, by payment method, with currency in circulation per person.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "method_level": 0,
+    "value": 1,
+    "volume": 1
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/payments_per_capita_annual.csv",
+   "n_cols": 5,
+   "n_rows": 90,
+   "size_bytes": 4336,
+   "url": "https://data.bnm.gov.my/dataset/payments_per_capita_annual.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/payments_per_capita_annual.parquet",
+   "n_cols": 5,
+   "n_rows": 90,
+   "size_bytes": 4736,
+   "url": "https://data.bnm.gov.my/dataset/payments_per_capita_annual.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The reference year of the observation, recorded as a complete calendar date in the ISO 8601-1:2019 extended format (yyyy-mm-dd). By convention, each year is represented by its first day.",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "Payment method: cash in circulation, cheques, or e-payments split by method. `cash_in_circulation`, `cheques` and `e_payments` are separate items, not parts of one total; the e-payment methods add up to `e_payments`. `cash_in_circulation` has a value but no volume. Codes are hierarchical: a child's code is usually its parent's code plus a suffix (e.g. `e_payments` > `e_payments_credit_card`); children of a single total have no prefix. Totals and subtotals are stored alongside their parts, so filter on `method_level` to avoid double counting: `method_level == 1` gives the parts that add up to their level-0 totals.",
+   "name": "method",
+   "title": "Payment Method",
+   "type": "String",
+   "values": {
+    "cash_in_circulation": "Cash in Circulation",
+    "cheques": "Cheques",
+    "e_payments": "E-Payments",
+    "e_payments_atm": "ATM",
+    "e_payments_charge_card": "Charge Card",
+    "e_payments_credit_card": "Credit Card",
+    "e_payments_debit_card": "Debit Card",
+    "e_payments_emoney": "E-Money",
+    "e_payments_instant_transfer": "Instant Transfer",
+    "e_payments_interbank_direct_debit": "Interbank Direct Debit",
+    "e_payments_interbank_giro": "Interbank GIRO",
+    "e_payments_internet_banking": "Internet Banking",
+    "e_payments_intrabank_direct_debit": "Intrabank Direct Debit and Standing Instructions",
+    "e_payments_mobile_banking": "Mobile Banking",
+    "e_payments_rentas_third_party": "RENTAS Third Party Transactions"
+   }
+  },
+  {
+   "description": "Depth of `method` in its hierarchy (levels 0–1 in this dataset): 0 is a total, 1 the parts of that total, 2 the parts of those, and so on. Summing across levels double counts; the description of `method` says which rows add up.",
+   "name": "method_level",
+   "title": "Payment Method Level",
+   "type": "Integer"
+  },
+  {
+   "description": "Number of transactions in the year per person. Empty for `cash_in_circulation`. Number per person (per head of population). It is a ratio or rate, so never sum it across rows.",
+   "name": "volume",
+   "precision": 1,
+   "title": "Transactions per Capita",
+   "type": "Float"
+  },
+  {
+   "description": "Value of transactions in the year per person; for `cash_in_circulation`, currency in circulation per person. In ringgit per person (per head of population). It is a ratio or rate, so never sum it across rows.",
+   "name": "value",
+   "precision": 1,
+   "title": "Value per Capita",
+   "type": "Float"
+  }
+ ],
+ "first_obs": "2020",
+ "frequency": "YEARLY",
+ "last_obs": "2025",
+ "last_updated": "2026-01-30T16:00:00+08:00",
+ "methodology": "This dataset holds the number and value of payment transactions per person in each year from 2020, for cheques and for electronic payments by method, together with currency in circulation per person. The volume and value of transactions in the year are divided by the population from the Department of Statistics, Malaysia (DOSM).\n\nAggregated data on the volume and value of payment transactions are collected from reporting entities in the financial industry, including banking institutions, payment card issuers, e-money issuers and payment system operators. Every electronic payment is made with a payment instrument, such as a card or e-money, through a payment channel, such as an ATM or internet or mobile banking, and is processed by a payment system, such as Interbank GIRO or DuitNow.",
+ "methodology_pending": false,
+ "next_update": "2027-01-29T16:00:00+08:00",
+ "notes": "1. Internet banking and mobile banking exclude non-financial transactions, payment card transactions and interbank transfers through Interbank GIRO, Instant Transfer, DuitNow and RENTAS made online.\n2. Instant Transfer includes DuitNow transactions, and mobile banking includes mobile payment.\n3. Cheques are those cleared through eSPICK.\n4. Figures are published to one decimal place, so the e-payment methods may not add up exactly to e-payments.\n5. Figures for the latest two years are subject to revision.",
+ "partial_note": null,
+ "status": "active",
+ "title": "Annual Payment Transactions per Capita"
+}

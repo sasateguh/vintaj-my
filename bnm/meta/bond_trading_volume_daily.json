@@ -1,0 +1,155 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Daily Bond Trading Volume",
+  "url": "https://data.bnm.gov.my/data-catalogue/bond_trading_volume_daily",
+  "year": "2026"
+ },
+ "coverage": null,
+ "data_as_of": "2026-11-27T00:00:00+08:00",
+ "definitions": [
+  {
+   "definition": "An outright sale of securities with a simultaneous agreement to buy them back at a set price on a future date.",
+   "term": "Sell and buy back agreement (SBBA)"
+  },
+  {
+   "definition": "The temporary transfer of securities from a lender to a borrower, who returns the same or equivalent securities later and pays the lender a fee.",
+   "term": "Securities borrowing and lending (SBL)"
+  },
+  {
+   "definition": "Conventional ringgit bonds issued by the Federal Government, paying interest periodically, usually twice a year.",
+   "term": "Malaysian Government Securities (MGS)"
+  },
+  {
+   "definition": "Shariah-compliant securities issued by the Federal Government, with an original maturity of more than one year and profit paid periodically.",
+   "term": "Government Investment Issues (GII)"
+  }
+ ],
+ "description": "Daily volume traded in the ringgit bond and sukuk market, by instrument, in outright sales and purchases, repos and sell-buy-backs, and securities borrowing and lending.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "repo_sbba": 2,
+    "sale_purchase": 2,
+    "sbl": 2,
+    "total": 2
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/bond_trading_volume_daily.csv",
+   "n_cols": 6,
+   "n_rows": 58678,
+   "size_bytes": 2423690,
+   "url": "https://data.bnm.gov.my/dataset/bond_trading_volume_daily.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/bond_trading_volume_daily.parquet",
+   "n_cols": 6,
+   "n_rows": 58678,
+   "size_bytes": 653261,
+   "url": "https://data.bnm.gov.my/dataset/bond_trading_volume_daily.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The reference date of the observation, recorded as a complete calendar date in the ISO 8601-1:2019 extended format (yyyy-mm-dd).",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "Type of security traded.",
+   "name": "instrument",
+   "title": "Instrument",
+   "type": "String",
+   "values": {
+    "abs": "Asset-Backed Securities (ABS)",
+    "abs_imtn": "Asset-Backed Islamic Medium-Term Notes (ABS-IMTN)",
+    "absmtn": "Asset-Backed Medium-Term Notes (ABSMTN)",
+    "bnb": "Bank Negara Bills (BNB)",
+    "bnib": "Bank Negara Interbank Bills (BNIB)",
+    "bnibf_db": "Bank Negara Interbank Bills (BNIBF-DB)",
+    "bnibi": "Bank Negara Interbank Bills-Islamic (BNIBI)",
+    "bnmn_cb": "Bank Negara Monetary Notes, Coupon-Based (BNMN-CB)",
+    "bnmn_db": "Bank Negara Monetary Notes, Discount-Based (BNMN-DB)",
+    "bnmn_idb": "Bank Negara Monetary Notes-Islamic, Discount-Based (BNMN-IDB)",
+    "bnmn_idm": "Bank Negara Monetary Notes-Islamic (BNMN-IDM)",
+    "bnmn_ipb": "Bank Negara Monetary Notes-Islamic, Profit-Based (BNMN-IPB)",
+    "bnmn_ipi": "Bank Negara Monetary Notes-Islamic (BNMN-IPI)",
+    "bnmnf": "Bank Negara Monetary Notes (BNMNF)",
+    "bnnn": "Bank Negara Negotiable Notes (BNNN)",
+    "bonds": "Bonds",
+    "cagabais": "Cagamas Bai Bithaman Ajil Islamic Securities (CAGABAIS)",
+    "cagb": "Cagamas Bonds (CAGB)",
+    "cagn": "Cagamas Notes (CAGN)",
+    "cp": "Commercial Papers (CP)",
+    "cp_cpn": "Commercial Papers (CP-CPN)",
+    "gii": "Government Investment Issues (GII)",
+    "iabs": "Islamic Asset-Backed Securities (IABS)",
+    "ibonds": "Islamic Bonds",
+    "icp": "Islamic Commercial Papers (ICP)",
+    "icp_cpn": "Islamic Commercial Papers (ICP-CPN)",
+    "imtn": "Islamic Medium-Term Notes (IMTN)",
+    "kha": "Khazanah Bonds (KHA)",
+    "loanstock": "Loan Stocks",
+    "mgs": "Malaysian Government Securities (MGS)",
+    "mgsc": "Callable Malaysian Government Securities (MGSC)",
+    "mitb": "Malaysian Islamic Treasury Bills (MITB)",
+    "mtb": "Malaysian Treasury Bills (MTB)",
+    "mtn": "Medium-Term Notes (MTN)",
+    "others": "Others",
+    "sac": "Sanadat ABBA Cagamas (SAC)",
+    "sbnmi": "Sukuk Bank Negara Malaysia Ijarah (SBNMI)",
+    "smc": "Sanadat Mudharabah Cagamas (SMC)",
+    "spk": "Government Housing Sukuk (SPK)"
+   }
+  },
+  {
+   "description": "Volume traded in outright sales and purchases on the day. In ringgit (RM), to the sen; values are not scaled to thousands or millions.",
+   "name": "sale_purchase",
+   "precision": 2,
+   "title": "Sale/Purchase",
+   "type": "Float"
+  },
+  {
+   "description": "Volume traded in repurchase and sell-buy-back agreements on the day. In ringgit (RM), to the sen; values are not scaled to thousands or millions.",
+   "name": "repo_sbba",
+   "precision": 2,
+   "title": "Repo/SBBA",
+   "type": "Float"
+  },
+  {
+   "description": "Volume traded in securities borrowing and lending on the day. In ringgit (RM), to the sen; values are not scaled to thousands or millions.",
+   "name": "sbl",
+   "precision": 2,
+   "title": "SBL",
+   "type": "Float"
+  },
+  {
+   "description": "Total volume traded on the day: sales and purchases, repo/SBBA and SBL. In ringgit (RM), to the sen; values are not scaled to thousands or millions.",
+   "name": "total",
+   "precision": 2,
+   "title": "Total",
+   "type": "Float"
+  }
+ ],
+ "first_obs": "1 Oct 1997",
+ "frequency": "DAILY",
+ "last_obs": "27 Nov 2026",
+ "last_updated": "2026-11-27T20:46:05+08:00",
+ "methodology": "This dataset holds each business day's volume traded in the ringgit bond and sukuk market from 1 October 1997, by instrument: government securities and bills, BNM papers, Cagamas and Khazanah papers, and corporate bonds, notes and papers. Each instrument's volume is split into outright sales and purchases, repurchase and sell-buy-back agreements (repo/SBBA), and securities borrowing and lending (SBL), with their total.\n\nThe volumes are published in RM million, to two decimals; they are given here in ringgit.",
+ "methodology_pending": false,
+ "next_update": "2026-11-30T20:00:00+08:00",
+ "notes": "1. An instrument with no trading on a day has no row for that day. There is no total across instruments.\n2. `others` is reported up to April 2016.\n3. The parts may not add up exactly to the total due to rounding.",
+ "partial_note": null,
+ "status": "active",
+ "title": "Daily Bond Trading Volume"
+}

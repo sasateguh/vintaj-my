@@ -1,0 +1,121 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Monthly Islamic Investment Accounts by Type and Holder",
+  "url": "https://data.bnm.gov.my/data-catalogue/islamic_investment_accounts_monthly",
+  "year": "2026"
+ },
+ "coverage": "Islamic banks and the Islamic Banking Scheme of commercial and investment banks",
+ "data_as_of": "2026-09-01T00:00:00+08:00",
+ "definitions": [
+  {
+   "definition": "Shariah-compliant account in which funds are placed with an Islamic banking institution for investment. Principal and returns are not guaranteed.",
+   "term": "Investment account"
+  },
+  {
+   "definition": "Investment account whose funds may be used only within the investment mandate agreed with the account holder, such as a specified purpose, asset class, sector or period.",
+   "term": "Restricted investment account"
+  },
+  {
+   "definition": "Investment account whose funds the Islamic banking institution may invest at its discretion.",
+   "term": "Unrestricted investment account"
+  },
+  {
+   "definition": "Act governing Islamic financial institutions, in force from 30 June 2013. Requires Islamic deposits, which are principal-guaranteed, to be distinguished from investment accounts.",
+   "term": "Islamic Financial Services Act 2013 (IFSA)"
+  }
+ ],
+ "description": "Outstanding investment accounts in the Islamic banking system by type of investment account and holder category. Investment accounts are classified into restricted investment accounts (RIA) and unrestricted investment accounts (UIA), with selected holder categories also reported, including financial institutions, business enterprises and individuals.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "holder_level": 0,
+    "type_level": 0,
+    "value": 2
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/islamic_investment_accounts_monthly.csv",
+   "n_cols": 6,
+   "n_rows": 810,
+   "size_bytes": 47388,
+   "url": "https://data.bnm.gov.my/dataset/islamic_investment_accounts_monthly.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/islamic_investment_accounts_monthly.parquet",
+   "n_cols": 6,
+   "n_rows": 810,
+   "size_bytes": 12592,
+   "url": "https://data.bnm.gov.my/dataset/islamic_investment_accounts_monthly.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The reference month of the observation, recorded as a complete calendar date in the ISO 8601-1:2019 extended format (yyyy-mm-dd). By convention, each month is represented by its first day.",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "Type of investment account: restricted or unrestricted. `total` is the sum of the two. Codes are hierarchical. Totals and subtotals are stored alongside their parts, so filter on `type_level` to avoid double counting: `type_level == 1` gives the parts that add up to `total`.",
+   "name": "type",
+   "title": "Investment Account Type",
+   "type": "String",
+   "values": {
+    "restricted": "Restricted Investment Account",
+    "total": "Total",
+    "unrestricted": "Unrestricted Investment Account"
+   }
+  },
+  {
+   "description": "Depth of `type` in its hierarchy (levels 0–1 in this dataset): 0 is a total, 1 the parts of that total, 2 the parts of those, and so on. Summing across levels double counts; the description of `type` says which rows add up.",
+   "name": "type_level",
+   "title": "Investment Account Type Level",
+   "type": "Integer"
+  },
+  {
+   "description": "Holder of the investment account. Only `total` covers all holders; the other codes are selected holders published as \"of which\" items (financial institutions for restricted accounts; business enterprises and individuals for unrestricted accounts), so they do not add up to `total`. Codes are hierarchical. Level-0 codes are separate items with no parts stored below them. Codes containing `_of_which_` (e.g. `total_of_which_financial_institutions`) are memo ('of which') items: a subset of their parent shown for information. They have no level (`holder_level` is empty) and are not part of any sum.",
+   "name": "holder",
+   "title": "Holder",
+   "type": "String",
+   "values": {
+    "total": "Total",
+    "total_of_which_business_enterprises": "Of which: Business Enterprises",
+    "total_of_which_financial_institutions": "Of which: Financial Institutions",
+    "total_of_which_individuals": "Of which: Individuals"
+   }
+  },
+  {
+   "description": "Depth of `holder` in its hierarchy (only level 0 in this dataset): 0 is a total, 1 the parts of that total, 2 the parts of those, and so on. Summing across levels double counts; the description of `holder` says which rows add up. Memo ('of which') items have no level: the value is empty.",
+   "name": "holder_level",
+   "title": "Holder Level",
+   "type": "Integer"
+  },
+  {
+   "description": "Outstanding investment accounts at the end of the month. In ringgit (RM), to the sen; values are not scaled to thousands or millions.",
+   "name": "value",
+   "precision": 2,
+   "title": "Value",
+   "type": "Float"
+  }
+ ],
+ "first_obs": "Jul 2015",
+ "frequency": "MONTHLY",
+ "last_obs": "Sep 2026",
+ "last_updated": "2026-10-30T16:00:00+08:00",
+ "methodology": "This dataset contains Islamic investment accounts at the end of each month from July 2015, by type, with selected holders. Investment accounts are presented separately from Islamic deposits from 1 July 2015 under the Islamic Financial Services Act 2013 (IFSA), and were first published in May 2016. Investment accounts recognised both on and off the balance sheet are included.",
+ "methodology_pending": false,
+ "next_update": "2026-11-30T16:00:00+08:00",
+ "notes": "1. The total by type is larger than the total by original maturity in Monthly Islamic Investment Accounts by Original Maturity.\n2. Investment deposits deemed Islamic deposits under section 288 of the IFSA remain in the deposit statistics until they mature, and are not investment accounts.\n3. In July 2022, restricted profit-sharing investment accounts (RPSIA) were reclassified off the balance sheet in the balance sheet statistics, in line with BNM's Investment Account policy document and MFRS 9. The investment account statistics include accounts recognised both on and off the balance sheet.\n4. In June 2019, data from April 2018 onwards were revised due to the acquisition of Asian Finance Bank Berhad by Malaysia Building Society Berhad to form MBSB Bank Berhad.\n5. Figures for the latest two years are subject to revision.",
+ "partial_note": null,
+ "status": "active",
+ "title": "Monthly Islamic Investment Accounts by Type and Holder"
+}

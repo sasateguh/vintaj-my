@@ -1,0 +1,209 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Quarterly Insurance Assets and Liabilities",
+  "url": "https://data.bnm.gov.my/data-catalogue/insurance_balance_sheet_quarterly",
+  "year": "2026"
+ },
+ "coverage": "Malaysian-incorporated insurers",
+ "data_as_of": "2026-01-01T00:00:00+08:00",
+ "definitions": [
+  {
+   "definition": "Licensed insurer that underwrites life or general insurance policies and assumes risks directly from the policy owners.",
+   "term": "Direct insurer"
+  },
+  {
+   "definition": "Licensed insurer that underwrites both life and general insurance policies and assumes risks directly from the policy owners.",
+   "term": "Composite insurer"
+  },
+  {
+   "definition": "Licensed insurer that carries on reinsurance business by accepting insurance risks ceded by other insurers.",
+   "term": "Professional reinsurer"
+  },
+  {
+   "definition": "Fund maintained by insurer for its insurance business and to meet obligations arising from insurance policies.",
+   "term": "Insurance fund"
+  },
+  {
+   "definition": "Includes items Paid-up Capital, Share Premium Account, Reserves and Retained Profit/(Loss).",
+   "term": "Shareholders' Equity"
+  },
+  {
+   "definition": "Issued and fully paid-up capital and should include both the ordinary and preference shares for a licensed local insurer.",
+   "term": "Paid-up Capital"
+  },
+  {
+   "definition": "Amount of premium realised in respect of the shares subscribed.",
+   "term": "Share Premium Account"
+  },
+  {
+   "definition": "Correspond with the sum of \"Revaluation Reserves, Available-for-Sale Reserves, Capital Reserves, General Reserves and Hedging & Translation Reserves\"",
+   "term": "Reserves"
+  },
+  {
+   "definition": "Unappropriated profit or the accumulated losses carried forward in respect of the shareholders'/working fund.",
+   "term": "Retained Profit/(Loss)"
+  },
+  {
+   "definition": "Reserves created from revaluation of property, plant and equipment and/or other investments (e.g. investments in subsidiary).",
+   "term": "Assets Revaluation Reserves"
+  },
+  {
+   "definition": "Include items Claims liabilities, Amount due to clients/intermediaries, Amounts due to reinsurers/ceding companies, Reinsurance deposits, Deposit premiums, Dividend payables, Provision for taxation, Debt instruments, Deferred taxation, Staff retirement benefits, Derivative financial liabilities and Sundry creditors and other liabilities.",
+   "term": "Other Liabilities"
+  },
+  {
+   "definition": "Include items Self-occupied properties and Other property, plant and equipment.",
+   "term": "Property, Plant and Equipment"
+  },
+  {
+   "definition": "Include policy loans, other secured loans, staff loans and unsecured loans.",
+   "term": "Loans"
+  },
+  {
+   "definition": "Include items Malaysian Government papers, Malaysian Government guaranteed loans, Corporate/debt securities, Derivatives financial assets and Other investments.",
+   "term": "Investments"
+  },
+  {
+   "definition": "Malaysian Government Securities, Treasury bills, government investment issues, Bank Negara bills and other financial instruments issued by BNM.",
+   "term": "Malaysian Government Papers/Guaranteed Loans"
+  },
+  {
+   "definition": "Investments in items Cagamas papers, Debentures, bonds and loan stocks, Warrants and TSRs, Redeemable Convertible Loan Stocks (RCLS), Irredeemable Convertible Loan Stocks (ICLS), Shares, Amount in default and Arrears Position.",
+   "term": "Corporate Debt/Securities"
+  },
+  {
+   "definition": "Investments which do not fall under the specified investment categories.",
+   "term": "Other Investments"
+  },
+  {
+   "definition": "Property (land or a building or part of a building or both) held (by the owner or by the lessee under a finance lease) to earn rentals or for capital appreciation or both.",
+   "term": "Investment Properties"
+  },
+  {
+   "definition": "Include items Fixed deposit/Money market and Cash and bank balances.",
+   "term": "Cash and Deposits"
+  },
+  {
+   "definition": "Include outstanding premiums and agents' balances, amount due from reinsurers/ceding companies, reinsurance deposits, interest, dividends, rent receivables and sundry debtors and other assets.",
+   "term": "Other assets"
+  },
+  {
+   "definition": "Investments in a foreign jurisdiction and includes securities, bills and certificates or any papers issued or guaranteed by the Malaysian Federal Government or issued by any other entity established in Malaysia, but which are denominated in a foreign currency and/or issued and traded in a foreign jurisdiction.",
+   "term": "Foreign assets"
+  }
+ ],
+ "description": "Quarterly balance sheet of Malaysia's conventional insurers, by type of insurer, showing their assets, insurance funds, shareholders' equity and other liabilities.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "item_level": 0,
+    "value": 2
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/insurance_balance_sheet_quarterly.csv",
+   "n_cols": 6,
+   "n_rows": 2940,
+   "size_bytes": 210890,
+   "url": "https://data.bnm.gov.my/dataset/insurance_balance_sheet_quarterly.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/insurance_balance_sheet_quarterly.parquet",
+   "n_cols": 6,
+   "n_rows": 2940,
+   "size_bytes": 15635,
+   "url": "https://data.bnm.gov.my/dataset/insurance_balance_sheet_quarterly.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The reference quarter of the observation, recorded as a complete calendar date in the ISO 8601-1:2019 extended format (yyyy-mm-dd). By convention, each quarter is represented by its first day.",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "Geographical scope of the figures: `malaysia` is business relating to the register of Malaysian policies as defined in the Financial Services Act 2013 (FSA), and `global` is the total business within and outside Malaysia. For licensed foreign insurers, business outside Malaysia is included only where it is administered and controlled in Malaysia. Business within Malaysia forms part of global business, so the two should not be added together.",
+   "name": "business",
+   "title": "Business",
+   "type": "String",
+   "values": {
+    "global": "Global Business",
+    "malaysia": "Malaysian Business"
+   }
+  },
+  {
+   "description": "Type of licensed insurer. The types are reported separately and there is no total row; `composite_insurers` (insurers writing both life and general business) are shown as zero once none remained.",
+   "name": "insurer",
+   "title": "Type of Insurer",
+   "type": "String",
+   "values": {
+    "composite_insurers": "Composite Insurers",
+    "general_insurers": "General Insurers",
+    "life_insurers": "Life Insurers",
+    "professional_reinsurers": "Professional Reinsurers"
+   }
+  },
+  {
+   "description": "Balance sheet item. There are two level-0 totals, `liabilities` (total liabilities, including `liabilities_insurance_fund` (insurance funds) and shareholders' equity) and `assets` (total assets), which should be equal; never add them together. `assets_foreign` (foreign assets) is one of the parts of `assets`, not a memo item. Some equity items (reserves and revaluation reserves) are negative in some periods; these are deficits as published, not deductions. Codes are hierarchical: a child's code is usually its parent's code plus a suffix (e.g. `liabilities` > `liabilities_insurance_fund`); children of a single total have no prefix. Codes ending in `_others` (e.g. `liabilities_others`) are the remainder of their parent. Totals and subtotals are stored alongside their parts, so filter on `item_level` to avoid double counting: `item_level == 1` gives the parts that add up to their level-0 totals.",
+   "name": "item",
+   "title": "Balance Sheet Item",
+   "type": "String",
+   "values": {
+    "assets": "Total Assets",
+    "assets_cash_deposits": "Cash and Deposits",
+    "assets_foreign": "Foreign Assets",
+    "assets_investment_properties": "Investment Properties",
+    "assets_investments": "Investments",
+    "assets_investments_corporate_debt_securities": "Investments: Corporate Debt/Securities",
+    "assets_investments_government_papers": "Investments: Government Papers",
+    "assets_investments_others": "Investments: Others",
+    "assets_loans": "Loans",
+    "assets_others": "Other Assets",
+    "assets_property_plant_equipment": "Property, Plant and Equipment",
+    "liabilities": "Total Liabilities",
+    "liabilities_equity": "Shareholders' Equity",
+    "liabilities_equity_paid_up_capital": "Paid-up Capital",
+    "liabilities_equity_reserves": "Reserves",
+    "liabilities_equity_retained_profit": "Retained Profits",
+    "liabilities_equity_share_premium": "Share Premium",
+    "liabilities_insurance_fund": "Insurance Funds",
+    "liabilities_others": "Other Liabilities",
+    "liabilities_revaluation_reserves": "Assets Revaluation Reserves"
+   }
+  },
+  {
+   "description": "Depth of `item` in its hierarchy (levels 0–2 in this dataset): 0 is a total, 1 the parts of that total, 2 the parts of those, and so on. Summing across levels double counts; the description of `item` says which rows add up.",
+   "name": "item_level",
+   "title": "Balance Sheet Item Level",
+   "type": "Integer"
+  },
+  {
+   "description": "Balance at the end of the period. In ringgit (RM), to the sen; values are not scaled to thousands or millions.",
+   "name": "value",
+   "precision": 2,
+   "title": "Value",
+   "type": "Float"
+  }
+ ],
+ "first_obs": "1Q 2021",
+ "frequency": "QUARTERLY",
+ "last_obs": "1Q 2026",
+ "last_updated": "2026-06-30T16:00:00+08:00",
+ "methodology": "This dataset includes the assets and liabilities of Malaysian-incorporated insurers by type of insurer, for business within Malaysia and for global business.\n\nBNM compiles insurance statistics from statistical returns submitted by licensed insurers. The data are compiled and valued in line with the approved accounting standards issued by the Malaysian Accounting Standards Board (MASB) and other standards specified by BNM.",
+ "methodology_pending": false,
+ "next_update": "2027-03-31T16:00:00+08:00",
+ "notes": "1. From September 2026, publication of these statistics is deferred to as early as March 2027, following the adoption of Malaysian Financial Reporting Standard 17 (MFRS 17) Insurance Contracts by insurers and takaful operators from January 2026, in line with requirements issued by the Malaysian Accounting Standards Board (MASB). The deferral allows time to ensure the consistency and stability of the statistics compiled under MFRS 17. Statistics compiled under MFRS 17 are not directly comparable with those compiled under MFRS 4, because of significant changes in measurement and presentation requirements under the new standard.\n2. Figures for the last two preceding years are subject to revision.\n3. Other assets include outstanding premiums and miscellaneous assets.\n4. Data on composite direct insurers are reclassified to direct insurers from 1H 2018.",
+ "partial_note": null,
+ "status": "active",
+ "title": "Quarterly Insurance Assets and Liabilities"
+}

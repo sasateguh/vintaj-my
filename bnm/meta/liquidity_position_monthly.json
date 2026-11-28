@@ -1,0 +1,115 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Monthly Money Market Liquidity Position",
+  "url": "https://data.bnm.gov.my/data-catalogue/liquidity_position_monthly",
+  "year": "2026"
+ },
+ "coverage": null,
+ "data_as_of": "2026-10-01T00:00:00+08:00",
+ "definitions": [
+  {
+   "definition": "BNM's forecast of the liquidity in the banking system for the day: the aggregate opening balance plus the day's flows from BNM's operations, government operations, securities redemptions, coupon and dividend payments, statutory reserves and net payments between the conventional and Islamic markets.",
+   "term": "Money market liquidity position"
+  }
+ ],
+ "description": "Monthly average and end-of-month money market liquidity position in the conventional and Islamic money markets, by item.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "average": 2,
+    "end_of_period": 2,
+    "item_level": 0
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/liquidity_position_monthly.csv",
+   "n_cols": 6,
+   "n_rows": 5140,
+   "size_bytes": 357824,
+   "url": "https://data.bnm.gov.my/dataset/liquidity_position_monthly.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/liquidity_position_monthly.parquet",
+   "n_cols": 6,
+   "n_rows": 5140,
+   "size_bytes": 82081,
+   "url": "https://data.bnm.gov.my/dataset/liquidity_position_monthly.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The reference month of the observation, recorded as a complete calendar date in the ISO 8601-1:2019 extended format (yyyy-mm-dd). By convention, each month is represented by its first day.",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "Conventional or Islamic money market.",
+   "name": "market",
+   "title": "Market",
+   "type": "String",
+   "values": {
+    "conventional": "Conventional",
+    "islamic": "Islamic"
+   }
+  },
+  {
+   "description": "The aggregate opening balance or one of the daily flows that add to (positive) or drain (negative) liquidity; `total` is the grand total, their sum. The total is stored alongside its parts, so filter on `item_level` to avoid double counting: `item_level == 1` gives the parts that add up to `total`.",
+   "name": "item",
+   "title": "Item",
+   "type": "String",
+   "values": {
+    "aggregate_opening_balance": "Aggregate Opening Balance",
+    "bnm_money_market_repo_initiation": "New BNM Money Market and Repo Operations",
+    "bnm_money_market_repo_maturities": "Maturing BNM Money Market and Repo Operations",
+    "coupon_dividend_payments": "Coupon and Dividend Payments",
+    "government_operations": "Government Operations",
+    "net_payment_conventional_islamic": "Net Payments between Conventional and Islamic Markets",
+    "other_bnm_activities": "Other BNM Activities",
+    "securities_redemption": "Redemption of Government and BNM Securities",
+    "statutory_reserve": "Statutory Reserves",
+    "total": "Grand Total"
+   }
+  },
+  {
+   "description": "Depth of `item` in its hierarchy (levels 0–1 in this dataset): 0 is the grand total, 1 its parts. Summing across levels double counts.",
+   "name": "item_level",
+   "title": "Item Level",
+   "type": "Integer"
+  },
+  {
+   "description": "The mean of the month's daily final positions for the item. In ringgit (RM), to the sen; values are not scaled to thousands or millions. It is a monthly average, so never sum it across months.",
+   "name": "average",
+   "precision": 2,
+   "title": "Average",
+   "type": "Float"
+  },
+  {
+   "description": "The final position for the item on the month's last business day. In ringgit (RM), to the sen; values are not scaled to thousands or millions.",
+   "name": "end_of_period",
+   "precision": 2,
+   "title": "End of Period",
+   "type": "Float"
+  }
+ ],
+ "first_obs": "Jun 2005",
+ "frequency": "MONTHLY",
+ "last_obs": "Oct 2026",
+ "last_updated": "2026-11-02T15:30:28+08:00",
+ "methodology": "These monthly figures are derived from the daily money market liquidity position, using each day's final position. For each month, market and item, the average is the mean over the month's business days and the end-of-period value is the month's last final position.\n\nBNM forecasts the liquidity of the banking system each business day, in the conventional and Islamic money markets, building up from the aggregate opening balance through the day's flows (BNM's money market and repo operations, government operations, securities redemptions, coupon and dividend payments, statutory reserves and net payments between the two markets) to a grand total, their sum.\n\nThis monthly dataset is provided for analytical purposes.",
+ "methodology_pending": false,
+ "next_update": "2026-12-01T12:00:00+08:00",
+ "notes": "1. The series begins in June 2005, a month covered from 20 June.\n2. Only complete months are included.",
+ "partial_note": null,
+ "status": "active",
+ "title": "Monthly Money Market Liquidity Position"
+}

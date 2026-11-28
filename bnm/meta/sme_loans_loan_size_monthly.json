@@ -1,0 +1,128 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Monthly SME Loans/Financing by Loan/Financing Size",
+  "url": "https://data.bnm.gov.my/data-catalogue/sme_loans_loan_size_monthly",
+  "year": "2026"
+ },
+ "coverage": "Commercial banks, Islamic banks, investment banks and development financial institutions",
+ "data_as_of": "2026-09-01T00:00:00+08:00",
+ "definitions": [
+  {
+   "definition": "Loans/financing granted to individuals for business purposes and to small and medium enterprises (SMEs), with an approved loan/financing limit of less than RM500,000.",
+   "term": "Gross loans of below RM500,000"
+  },
+  {
+   "definition": "Loans/financing granted to individuals for business purposes and to small and medium enterprises (SMEs), with an approved loan/financing limit of RM1 million or more but less than RM5 million.",
+   "term": "Gross loans of RM1 million to below RM5 million"
+  },
+  {
+   "definition": "Loans/financing granted to individuals for business purposes and to small and medium enterprises (SMEs), with an approved loan/financing limit of RM5 million or more.",
+   "term": "Gross loans of RM5 million and above"
+  },
+  {
+   "definition": "Loans/financing granted to individuals for business purposes and to small and medium enterprises (SMEs), with an approved loan/financing limit of RM500,000 or more but less than RM1 million.",
+   "term": "Gross loans of RM500,000 to below RM1 million"
+  },
+  {
+   "definition": "Gross loans/financing outstanding, including housing loans/financing sold to Cagamas.",
+   "term": "Total Loans/Financing"
+  }
+ ],
+ "description": "Monthly statistics on outstanding loans/financing in the banking system and development financial institutions (DFIs), granted to small and medium enterprises (SMEs), grouped by the approved loan/financing limit.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "institution_level": 0,
+    "loan_size_level": 0,
+    "outstanding": 2
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/sme_loans_loan_size_monthly.csv",
+   "n_cols": 6,
+   "n_rows": 1575,
+   "size_bytes": 95620,
+   "url": "https://data.bnm.gov.my/dataset/sme_loans_loan_size_monthly.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/sme_loans_loan_size_monthly.parquet",
+   "n_cols": 6,
+   "n_rows": 1575,
+   "size_bytes": 19658,
+   "url": "https://data.bnm.gov.my/dataset/sme_loans_loan_size_monthly.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The reference month of the observation, recorded as a complete calendar date in the ISO 8601-1:2019 extended format (yyyy-mm-dd). By convention, each month is represented by its first day.",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "Type of lender: all financial institutions covered (`financial_institutions`) and their parts, commercial banks, Islamic banks, investment banks and development financial institutions. Unlike most banking tables, the total includes development financial institutions. Codes are hierarchical. Totals and subtotals are stored alongside their parts, so filter on `institution_level` to avoid double counting: `institution_level == 1` gives the parts that add up to `financial_institutions`.",
+   "name": "institution",
+   "title": "Institution",
+   "type": "String",
+   "values": {
+    "commercial_banks": "Commercial Banks",
+    "development_financial_institutions": "Development Financial Institutions",
+    "financial_institutions": "Financial Institutions",
+    "investment_banks": "Investment Banks",
+    "islamic_banks": "Islamic Banks"
+   }
+  },
+  {
+   "description": "Depth of `institution` in its hierarchy (levels 0–1 in this dataset): 0 is a total, 1 the parts of that total, 2 the parts of those, and so on. Summing across levels double counts; the description of `institution` says which rows add up.",
+   "name": "institution_level",
+   "title": "Institution Level",
+   "type": "Integer"
+  },
+  {
+   "description": "Size band of gross loans/financing. Codes are hierarchical. Totals and subtotals are stored alongside their parts, so filter on `loan_size_level` to avoid double counting: `loan_size_level == 1` gives the parts that add up to `total`.",
+   "name": "loan_size",
+   "title": "Loan Size",
+   "type": "String",
+   "values": {
+    "1m_to_5m": "Gross Loans of RM1m to < RM5m",
+    "500k_to_1m": "Gross Loans of RM500k to < RM1m",
+    "5m_and_above": "Gross Loans of >= RM5m",
+    "below_500k": "Gross Loans of < RM500k",
+    "total": "Total"
+   }
+  },
+  {
+   "description": "Depth of `loan_size` in its hierarchy (levels 0–1 in this dataset): 0 is a total, 1 the parts of that total, 2 the parts of those, and so on. Summing across levels double counts; the description of `loan_size` says which rows add up.",
+   "name": "loan_size_level",
+   "title": "Loan Size Level",
+   "type": "Integer"
+  },
+  {
+   "description": "SME loans/financing outstanding at the end of the month. In ringgit (RM), to the sen; values are not scaled to thousands or millions.",
+   "name": "outstanding",
+   "precision": 2,
+   "title": "Loans Outstanding",
+   "type": "Float"
+  }
+ ],
+ "first_obs": "Jul 2021",
+ "frequency": "MONTHLY",
+ "last_obs": "Sep 2026",
+ "last_updated": "2026-10-30T16:00:00+08:00",
+ "methodology": "This dataset covers the banking system, comprising commercial banks, Islamic banks and investment banks, as well as development financial institutions (DFIs). It provides monthly statistics on total outstanding loans and financing to small and medium enterprises (SMEs) at month-end, grouped by the approved loan/financing limit.\n\nThe statistics are compiled in accordance with the reporting requirements introduced in August 2022, which has been revised and expanded the coverage of loan/financing statistics to better reflect developments in the financial sector. The requirements set out more accurate data definitions and reporting methodologies, which enhance data quality, granularity and comparability to support data analysis and informed decision-making. The revised series has been extended back to July 2021 to provide a reasonable time series for the analysis of historical trends.",
+ "methodology_pending": false,
+ "next_update": "2026-11-30T16:00:00+08:00",
+ "notes": "1. Series begin in July 2021, the earliest month compiled under the reporting requirements introduced in August 2022. Most loan/financing series show a level shift against data before July 2021 owing to changes in data definitions and reporting methodology, although underlying growth trends remain largely consistent.\n2. Subtotals may not add up to the grand total due to rounding.\n3. Data in Ringgit Malaysia (RM) as reported by reporting institutions.\n4. Small and medium enterprises (SMEs), which encompass micro, small and medium enterprises, are defined in accordance with the Guideline for SME Definition published by SME Corporation Malaysia.\n5. Latest 6-month data are refreshed monthly, and 12-month data are refreshed on an annual basis in January publication (December data) in order to take into account any historical resubmission performed by reporting institutions.",
+ "partial_note": null,
+ "status": "active",
+ "title": "Monthly SME Loans/Financing by Loan/Financing Size"
+}

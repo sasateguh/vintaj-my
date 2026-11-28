@@ -1,0 +1,210 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Tender Results",
+  "url": "https://data.bnm.gov.my/data-catalogue/tender_results",
+  "year": "2026"
+ },
+ "coverage": null,
+ "data_as_of": "2026-12-02T00:00:00+08:00",
+ "definitions": null,
+ "description": "Results of tenders of debt securities and sukuk on FAST, mostly private and agency issues, one row per security, with the amounts issued, bid and accepted, the number of bids, and the successful yields and prices.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "amount_accepted": 2,
+    "amount_bid": 2,
+    "average_price": 2,
+    "average_yield": 2,
+    "bids": 0,
+    "coupon": 2,
+    "high_price": 2,
+    "high_yield": 2,
+    "issue_amount": 2,
+    "low_price": 2,
+    "low_yield": 2
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/tender_results.csv",
+   "n_cols": 22,
+   "n_rows": 7705,
+   "size_bytes": 1605257,
+   "url": "https://data.bnm.gov.my/dataset/tender_results.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/tender_results.parquet",
+   "n_cols": 22,
+   "n_rows": 7705,
+   "size_bytes": 529803,
+   "url": "https://data.bnm.gov.my/dataset/tender_results.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The issue date of the security, in YYYY-MM-DD format",
+   "name": "date",
+   "title": "Issue Date",
+   "type": "Date"
+  },
+  {
+   "description": "Identifier for the tender of each security, as given. Each row has its own code, so a tender's rows are grouped by `date` and `description`, not by this code.",
+   "name": "tender_code",
+   "title": "Tender Code",
+   "type": "String"
+  },
+  {
+   "description": "Description of the tender, as given: the issuer and security, its coupon or tenure and maturity date.",
+   "name": "description",
+   "title": "Description",
+   "type": "String"
+  },
+  {
+   "description": "Stock code for the security.",
+   "name": "stock_code",
+   "title": "Stock Code",
+   "type": "String"
+  },
+  {
+   "description": "International Securities Identification Number of the security.",
+   "name": "isin",
+   "title": "ISIN",
+   "type": "String"
+  },
+  {
+   "description": "Description of the security, as published (issuer, instrument, coupon and maturity). For a tender of several securities, such as a sukuk's profit strips (`SN`), it names each of them.",
+   "name": "stock_description",
+   "title": "Stock Description",
+   "type": "String"
+  },
+  {
+   "description": "Date the tender opens, in YYYY-MM-DD format.",
+   "name": "open_date",
+   "title": "Opening Date",
+   "type": "String"
+  },
+  {
+   "description": "Date the tender closes, in YYYY-MM-DD format.",
+   "name": "closing_date",
+   "title": "Closing Date",
+   "type": "String"
+  },
+  {
+   "description": "Date the security matures, in YYYY-MM-DD format.",
+   "name": "maturity_date",
+   "title": "Maturity Date",
+   "type": "String"
+  },
+  {
+   "description": "Whether the security is conventional or Islamic.",
+   "name": "principle",
+   "title": "Principle",
+   "type": "String",
+   "values": {
+    "conventional": "Conventional",
+    "islamic": "Islamic"
+   }
+  },
+  {
+   "description": "Currency of the security, as an ISO 4217 code (`MYR` or `USD`).",
+   "name": "currency",
+   "title": "Currency",
+   "type": "String"
+  },
+  {
+   "description": "Amount issued of the security. In the currency given in `currency`, to the cent; values are not scaled to thousands or millions.",
+   "name": "issue_amount",
+   "precision": 2,
+   "title": "Amount Issued",
+   "type": "Float"
+  },
+  {
+   "description": "Total amount bid at the tender; empty where not reported. In the currency given in `currency`, to the cent; values are not scaled to thousands or millions. A tender's figures repeat on each of its securities' rows, so amounts do not add up across rows.",
+   "name": "amount_bid",
+   "precision": 2,
+   "title": "Amount Bid",
+   "type": "Float"
+  },
+  {
+   "description": "Amount of bids accepted. In the currency given in `currency`, to the cent; values are not scaled to thousands or millions. A tender's figures repeat on each of its securities' rows, so amounts do not add up across rows.",
+   "name": "amount_accepted",
+   "precision": 2,
+   "title": "Amount Accepted",
+   "type": "Float"
+  },
+  {
+   "description": "Number of bids received.",
+   "name": "bids",
+   "title": "Number of Bids",
+   "type": "Integer"
+  },
+  {
+   "description": "Coupon or profit rate of the security. In percent per annum, as published; 0 for discounted papers. It is a ratio or rate, so never sum it across rows.",
+   "name": "coupon",
+   "precision": 2,
+   "title": "Coupon",
+   "type": "Float"
+  },
+  {
+   "description": "Highest successful yield at the tender. In percent per annum, as published; empty where not given. It is a ratio or rate, so never sum it across rows.",
+   "name": "high_yield",
+   "precision": 2,
+   "title": "High Yield",
+   "type": "Float"
+  },
+  {
+   "description": "Average successful yield at the tender. In percent per annum, as published; empty where not given. It is a ratio or rate, so never sum it across rows.",
+   "name": "average_yield",
+   "precision": 2,
+   "title": "Average Yield",
+   "type": "Float"
+  },
+  {
+   "description": "Lowest successful yield at the tender. In percent per annum, as published; empty where not given. It is a ratio or rate, so never sum it across rows.",
+   "name": "low_yield",
+   "precision": 2,
+   "title": "Low Yield",
+   "type": "Float"
+  },
+  {
+   "description": "Highest successful price at the tender. Per 100 of nominal value, as published; empty where not given. It is a price, so never sum it across rows.",
+   "name": "high_price",
+   "precision": 2,
+   "title": "High Price",
+   "type": "Float"
+  },
+  {
+   "description": "Average successful price at the tender. Per 100 of nominal value, as published; empty where not given. It is a price, so never sum it across rows.",
+   "name": "average_price",
+   "precision": 2,
+   "title": "Average Price",
+   "type": "Float"
+  },
+  {
+   "description": "Lowest successful price at the tender. Per 100 of nominal value, as published; empty where not given. It is a price, so never sum it across rows.",
+   "name": "low_price",
+   "precision": 2,
+   "title": "Low Price",
+   "type": "Float"
+  }
+ ],
+ "first_obs": "28 Feb 2002",
+ "frequency": "EVENT",
+ "last_obs": "2 Dec 2026",
+ "last_updated": "2026-11-27T18:03:18+08:00",
+ "methodology": null,
+ "methodology_pending": true,
+ "next_update": null,
+ "notes": null,
+ "partial_note": null,
+ "status": "active",
+ "title": "Tender Results"
+}

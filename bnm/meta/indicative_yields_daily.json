@@ -1,0 +1,147 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Daily Indicative Yields",
+  "url": "https://data.bnm.gov.my/data-catalogue/indicative_yields_daily",
+  "year": "2026"
+ },
+ "coverage": null,
+ "data_as_of": "2026-11-26T00:00:00+08:00",
+ "definitions": null,
+ "description": "Daily indicative yields to maturity of government securities by tenor, and of corporate bonds by credit rating and for selected papers.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "yield": 2
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/indicative_yields_daily.csv",
+   "n_cols": 5,
+   "n_rows": 289413,
+   "size_bytes": 18202532,
+   "url": "https://data.bnm.gov.my/dataset/indicative_yields_daily.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/indicative_yields_daily.parquet",
+   "n_cols": 5,
+   "n_rows": 289413,
+   "size_bytes": 474755,
+   "url": "https://data.bnm.gov.my/dataset/indicative_yields_daily.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The reference date of the observation, recorded as a complete calendar date in the ISO 8601-1:2019 extended format (yyyy-mm-dd).",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "Group of securities, under the name used at the time.",
+   "name": "category",
+   "title": "Category",
+   "type": "String",
+   "values": {
+    "Corporate Bond Ratings": "Corporate Bond Ratings",
+    "Corporate Bond Selected Papers": "Corporate Bond Selected Papers",
+    "Government Securities (Conventional)": "Government Securities (Conventional)",
+    "Government Securities (Conventional) New": "Government Securities (Conventional) New",
+    "Government Securities (Islamic)": "Government Securities (Islamic)",
+    "Government Securities (Islamic) New": "Government Securities (Islamic) New",
+    "PDS Ratings": "PDS Ratings",
+    "PDS Selected Papers": "PDS Selected Papers"
+   }
+  },
+  {
+   "description": "Security, or credit rating for corporate bonds, as published.",
+   "name": "description",
+   "title": "Description",
+   "type": "String",
+   "values": {
+    "A": "A",
+    "A(BG)": "A(BG)",
+    "A1 / A+": "A1 / A+",
+    "A2 / A": "A2 / A",
+    "A3 / A-": "A3 / A-",
+    "AA": "AA",
+    "AA(BG)": "AA(BG)",
+    "AA1 / AA+": "AA1 / AA+",
+    "AA2 / AA": "AA2 / AA",
+    "AA3 / AA-": "AA3 / AA-",
+    "AAA": "AAA",
+    "AAA(BG)": "AAA(BG)",
+    "BB & BELOW": "BB and Below",
+    "BBB": "BBB",
+    "BBB(BG)": "BBB(BG)",
+    "BNB": "Bank Negara Bills (BNB)",
+    "BNMN": "Bank Negara Monetary Notes (BNMN)",
+    "BNMNI": "Bank Negara Monetary Notes - Islamic (BNMNI)",
+    "BNNN": "Bank Negara Negotiable Notes (BNNN)",
+    "CAGAMAS BOND": "Cagamas Bonds",
+    "CAGAMAS SECURITIES (NEW)": "Cagamas Securities (New)",
+    "CAGAMAS SECURITIES (OLD)": "Cagamas Securities (Old)",
+    "GII": "Government Investment Issues (GII)",
+    "KHAZANAH BOND": "Khazanah Bonds",
+    "MGS": "Malaysian Government Securities (MGS)",
+    "MITB": "Malaysian Islamic Treasury Bills (MITB)",
+    "MTB": "Malaysian Treasury Bills (MTB)"
+   }
+  },
+  {
+   "description": "Remaining tenor of the security, in years, or band for bills and BNM papers, as published.",
+   "name": "tenor",
+   "title": "Tenor",
+   "type": "String",
+   "values": {
+    "- BAND 1": "Band 1",
+    "- BAND 10": "Band 10",
+    "- BAND 4": "Band 4",
+    "- BAND 7": "Band 7",
+    "1 YEAR": "1 Year",
+    "10 YEARS": "10 Years",
+    "15 YEARS": "15 Years",
+    "2 YEARS": "2 Years",
+    "20 YEARS": "20 Years",
+    "3 YEARS": "3 Years",
+    "30 YEARS": "30 Years",
+    "4 YEARS": "4 Years",
+    "5 YEARS": "5 Years",
+    "6 YEARS": "6 Years",
+    "7 YEARS": "7 Years",
+    "8 YEARS": "8 Years",
+    "9 YEARS": "9 Years",
+    "BAND 1": "Band 1",
+    "BAND 10": "Band 10",
+    "BAND 4": "Band 4",
+    "BAND 7": "Band 7"
+   }
+  },
+  {
+   "description": "Indicative yield to maturity for the security and tenor, as published. In percent per annum, as published. It is a ratio or rate, so never sum it across rows.",
+   "name": "yield",
+   "precision": 2,
+   "title": "Yield",
+   "type": "Float"
+  }
+ ],
+ "first_obs": "30 Aug 2001",
+ "frequency": "DAILY",
+ "last_obs": "26 Nov 2026",
+ "last_updated": "2026-11-27T13:05:45+08:00",
+ "methodology": null,
+ "methodology_pending": true,
+ "next_update": "2026-11-30T14:00:00+08:00",
+ "notes": null,
+ "partial_note": null,
+ "status": "active",
+ "title": "Daily Indicative Yields"
+}

@@ -1,0 +1,119 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Daily Interbank Money Market Volume",
+  "url": "https://data.bnm.gov.my/data-catalogue/interbank_volume_daily",
+  "year": "2026"
+ },
+ "coverage": null,
+ "data_as_of": "2026-11-27T00:00:00+08:00",
+ "definitions": [
+  {
+   "definition": "Market in which banking institutions lend and borrow short-term funds among themselves, from overnight to 12 months.",
+   "term": "Interbank money market"
+  },
+  {
+   "definition": "BNM's borrowing and lending in the money market to manage liquidity in the banking system.",
+   "term": "Money market operations"
+  }
+ ],
+ "description": "Daily volume of conventional and Islamic money market transactions, for BNM's money market operations and the interbank market, by tenure.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "product_level": 0,
+    "value": 2
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/interbank_volume_daily.csv",
+   "n_cols": 6,
+   "n_rows": 47193,
+   "size_bytes": 2561132,
+   "url": "https://data.bnm.gov.my/dataset/interbank_volume_daily.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/interbank_volume_daily.parquet",
+   "n_cols": 6,
+   "n_rows": 47193,
+   "size_bytes": 226960,
+   "url": "https://data.bnm.gov.my/dataset/interbank_volume_daily.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The reference date of the observation, recorded as a complete calendar date in the ISO 8601-1:2019 extended format (yyyy-mm-dd).",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "Conventional or Islamic money market.",
+   "name": "market",
+   "title": "Market",
+   "type": "String",
+   "values": {
+    "conventional": "Conventional",
+    "islamic": "Islamic"
+   }
+  },
+  {
+   "description": "BNM's money market operations or the interbank market; `total` is the two together, their sum, and is published for the conventional market only. Totals are stored alongside their parts, so filter on `product_level` to avoid double counting: `product_level == 1` gives the parts.",
+   "name": "product",
+   "title": "Product",
+   "type": "String",
+   "values": {
+    "interbank": "Interbank",
+    "money_market_operations": "BNM Money Market Operations",
+    "total": "Total"
+   }
+  },
+  {
+   "description": "Depth of `product` in its hierarchy (levels 0–1 in this dataset): 0 is the total, 1 its parts. Summing across levels double counts.",
+   "name": "product_level",
+   "title": "Product Level",
+   "type": "Integer"
+  },
+  {
+   "description": "Tenure of the deposit; `others` is the remainder at tenures not listed. The tenures add up to the day's volume.",
+   "name": "tenure",
+   "title": "Tenure",
+   "type": "String",
+   "values": {
+    "12m": "12 Months",
+    "1m": "1 Month",
+    "1w": "1 Week",
+    "3m": "3 Months",
+    "6m": "6 Months",
+    "others": "Other Tenures",
+    "overnight": "Overnight"
+   }
+  },
+  {
+   "description": "Volume of transactions at the tenure on the day. In ringgit (RM), to the sen; values are not scaled to thousands or millions.",
+   "name": "value",
+   "precision": 2,
+   "title": "Value",
+   "type": "Float"
+  }
+ ],
+ "first_obs": "5 Jun 2015",
+ "frequency": "DAILY",
+ "last_obs": "27 Nov 2026",
+ "last_updated": "2026-11-27T18:03:29+08:00",
+ "methodology": "This dataset holds, for each business day from June 2015, the volume of deposit transactions at each tenure from overnight to 12 months, and at other tenures, for BNM's money market operations and for the interbank market, in the conventional and Islamic money markets. The conventional total is the sum of the two. Monthly volumes are in Monthly Interbank Money Market Volume.\n\nThe volume of transactions in the money market is compiled from internal systems.",
+ "methodology_pending": false,
+ "next_update": "2026-11-30T20:00:00+08:00",
+ "notes": "1. A volume is published only for days with trading at that tenure.\n2. Islamic figures for BNM's money market operations begin in October 2021, and there is no Islamic total.",
+ "partial_note": null,
+ "status": "active",
+ "title": "Daily Interbank Money Market Volume"
+}

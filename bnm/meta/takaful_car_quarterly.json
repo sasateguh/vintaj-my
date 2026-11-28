@@ -1,0 +1,122 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Quarterly Takaful Capital Adequacy Ratio",
+  "url": "https://data.bnm.gov.my/data-catalogue/takaful_car_quarterly",
+  "year": "2026"
+ },
+ "coverage": "Direct takaful operators",
+ "data_as_of": "2026-04-01T00:00:00+08:00",
+ "definitions": [
+  {
+   "definition": "Licensed takaful operator that underwrites family or general takaful certificates and assumes risks directly from the certificate owners.",
+   "term": "Direct takaful operator"
+  },
+  {
+   "definition": "Licensed takaful operator that underwrites both family and general takaful certificates and assumes risks directly from the certificate owners.",
+   "term": "Composite takaful operator"
+  },
+  {
+   "definition": "Tier 1 and Tier 2 capital, less goodwill and other intangible assets, deferred tax, assets pledged, investments in subsidiaries, qard to takaful funds and other deduction.",
+   "term": "Total capital available (TCA)"
+  },
+  {
+   "definition": "Capital required for the takaful funds and shareholders’ fund, taking into account the applicable risk capital charges and surrender value capital charges.",
+   "term": "Total capital required (TCR)"
+  },
+  {
+   "definition": "Capital Adequacy Ratio (CAR) is computed based on (TCA/TCR)*100. It measures the adequacy of capital available in the takaful and shareholders' funds of a licensed takaful operator to support the Total Capital Required (TCR).",
+   "term": "Capital Adequacy Ratio"
+  }
+ ],
+ "description": "Quarterly capital adequacy ratio of Malaysia's takaful industry and of family and general takaful operators, with the capital available and capital required behind it.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "capital_adequacy_ratio": 1,
+    "capital_available": 2,
+    "capital_required": 2,
+    "operator_level": 0
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/takaful_car_quarterly.csv",
+   "n_cols": 6,
+   "n_rows": 66,
+   "size_bytes": 3780,
+   "url": "https://data.bnm.gov.my/dataset/takaful_car_quarterly.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/takaful_car_quarterly.parquet",
+   "n_cols": 6,
+   "n_rows": 66,
+   "size_bytes": 5812,
+   "url": "https://data.bnm.gov.my/dataset/takaful_car_quarterly.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The reference quarter of the observation, recorded as a complete calendar date in the ISO 8601-1:2019 extended format (yyyy-mm-dd). By convention, each quarter is represented by its first day.",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "The takaful industry (`industry`) and its breakdown by type of operator. Codes are hierarchical. Totals and subtotals are stored alongside their parts, so filter on `operator_level` to avoid double counting: `operator_level == 1` gives the parts that add up to `industry`.",
+   "name": "operator",
+   "title": "Type of Takaful Operator",
+   "type": "String",
+   "values": {
+    "family_operators": "Family Takaful Operators",
+    "general_operators": "General Takaful Operators",
+    "industry": "Takaful Industry"
+   }
+  },
+  {
+   "description": "Depth of `operator` in its hierarchy (levels 0–1 in this dataset): 0 is a total, 1 the parts of that total, 2 the parts of those, and so on. Summing across levels double counts; the description of `operator` says which rows add up.",
+   "name": "operator_level",
+   "title": "Type of Takaful Operator Level",
+   "type": "Integer"
+  },
+  {
+   "description": "Total capital available at the end of the period. In ringgit (RM), to the sen; values are not scaled to thousands or millions.",
+   "name": "capital_available",
+   "precision": 2,
+   "title": "Capital Available",
+   "type": "Float"
+  },
+  {
+   "description": "Total capital required at the end of the period. In ringgit (RM), to the sen; values are not scaled to thousands or millions.",
+   "name": "capital_required",
+   "precision": 2,
+   "title": "Capital Required",
+   "type": "Float"
+  },
+  {
+   "description": "Capital adequacy ratio at the end of the period: capital available as a percentage of capital required. In percent, as published (12.5 means 12.5%). It is a ratio or rate, so never sum it across rows.",
+   "name": "capital_adequacy_ratio",
+   "precision": 1,
+   "title": "Capital Adequacy Ratio",
+   "type": "Float"
+  }
+ ],
+ "first_obs": "1Q 2021",
+ "frequency": "QUARTERLY",
+ "last_obs": "2Q 2026",
+ "last_updated": "2026-08-28T16:00:00+08:00",
+ "methodology": "This dataset includes total capital available, total capital required and the capital adequacy ratio for the takaful industry and by type of takaful operator.\n\nThe dataset is compiled using Risk-Based Capital Framework for Takaful Operators (RBCT).",
+ "methodology_pending": false,
+ "next_update": "2026-11-30T16:00:00+08:00",
+ "notes": "1. Figures for the last two preceding years are subject to revision.\n2. Capital Adequacy Ratio: Based on consolidated data including retakaful.\n3. Composite Takaful Operators: Data on composite takaful operators are reclassified to family takaful operators and general takaful operators since 2H 2018.",
+ "partial_note": null,
+ "status": "active",
+ "title": "Quarterly Takaful Capital Adequacy Ratio"
+}

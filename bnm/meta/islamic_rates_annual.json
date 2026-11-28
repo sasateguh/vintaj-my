@@ -1,0 +1,137 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Annual Islamic Banking Rates",
+  "url": "https://data.bnm.gov.my/data-catalogue/islamic_rates_annual",
+  "year": "2026"
+ },
+ "coverage": "Islamic banks and the Islamic Banking Schemes of commercial and investment banks",
+ "data_as_of": "2025-01-01T00:00:00+08:00",
+ "definitions": [
+  {
+   "definition": "Islamic banking business carried on by a licensed commercial or investment bank, approved under section 15 of the Financial Services Act 2013.",
+   "term": "Islamic Banking Scheme (IBS)"
+  },
+  {
+   "definition": "Money placed for investment, including financing, in accordance with Shariah, with no obligation on the institution to repay it in full. Profits, or profits and losses, are shared with the account holder.",
+   "term": "Investment account"
+  },
+  {
+   "definition": "Islamic counterpart of the Base Lending Rate. Main reference rate for floating-rate financing from 1983 to 2014, covering cost of funds, SRR cost, liquidity risk premium, operating costs and profit margin.",
+   "term": "Base Financing Rate (BFR)"
+  },
+  {
+   "definition": "Reference rate for new retail floating-rate loans and financing from 2 January 2015 to 31 July 2022, set by each institution from its benchmark cost of funds and Statutory Reserve Requirement (SRR) cost. Credit risk, liquidity risk premium, operating costs and profit margin are priced in the spread above it.",
+   "term": "Base Rate (BR)"
+  },
+  {
+   "definition": "Reference rate for new retail floating-rate loans and financing from 1 August 2022. It is the same for all institutions and equal to the OPR, so it is not published separately.",
+   "term": "Standardised Base Rate (SBR)"
+  },
+  {
+   "definition": "Average rate on all outstanding financing, not only on new financing.",
+   "term": "Average financing rate"
+  },
+  {
+   "definition": "Average across institutions, weighted by each institution's deposits or outstanding loans or financing. Reference rates are weighted by the outstanding loans or financing priced on them.",
+   "term": "Weighted average rate"
+  }
+ ],
+ "description": "Annual deposit, investment account and financing rates of Islamic banks and the Islamic Banking Schemes (IBS) of commercial and investment banks.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "value": 2
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/islamic_rates_annual.csv",
+   "n_cols": 4,
+   "n_rows": 388,
+   "size_bytes": 26462,
+   "url": "https://data.bnm.gov.my/dataset/islamic_rates_annual.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/islamic_rates_annual.parquet",
+   "n_cols": 4,
+   "n_rows": 388,
+   "size_bytes": 4884,
+   "url": "https://data.bnm.gov.my/dataset/islamic_rates_annual.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The reference year of the observation, recorded as a complete calendar date in the ISO 8601-1:2019 extended format (yyyy-mm-dd). By convention, each year is represented by its first day.",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "Type of institution: Islamic banks together with the IBS of commercial banks, or the IBS of investment banks.",
+   "name": "institution",
+   "title": "Institution",
+   "type": "String",
+   "values": {
+    "ibs_investment_banks": "IBS of Investment (Merchant) Banks",
+    "islamic_banks_and_ibs_commercial_banks": "Islamic Banks and IBS of Commercial Banks"
+   }
+  },
+  {
+   "description": "Type of deposit, investment account or financing rate. Codes beginning with `weighted_` are the weighted-average versions of the corresponding rates.",
+   "name": "rate",
+   "title": "Rate",
+   "type": "String",
+   "values": {
+    "average_financing_rate": "Average Financing Rate",
+    "base_financing_rate": "Base Financing Rate (BFR)",
+    "base_rate": "Base Rate (BR)",
+    "fixed_deposit_12m": "Fixed Deposit: 12 Months",
+    "fixed_deposit_1m": "Fixed Deposit: 1 Month",
+    "fixed_deposit_3m": "Fixed Deposit: 3 Months",
+    "fixed_deposit_6m": "Fixed Deposit: 6 Months",
+    "fixed_deposit_9m": "Fixed Deposit: 9 Months",
+    "investment_account_12m": "Investment Account: 12 Months",
+    "investment_account_1m": "Investment Account: 1 Month",
+    "investment_account_3m": "Investment Account: 3 Months",
+    "investment_account_6m": "Investment Account: 6 Months",
+    "investment_account_9m": "Investment Account: 9 Months",
+    "savings_deposit": "Savings Deposit",
+    "weighted_average_financing_rate": "Weighted Average Financing Rate",
+    "weighted_base_financing_rate": "Weighted Average Base Financing Rate",
+    "weighted_base_rate": "Weighted Average Base Rate",
+    "weighted_fixed_deposit_12m": "Weighted Average Fixed Deposit: 12 Months",
+    "weighted_fixed_deposit_1m": "Weighted Average Fixed Deposit: 1 Month",
+    "weighted_fixed_deposit_3m": "Weighted Average Fixed Deposit: 3 Months",
+    "weighted_fixed_deposit_6m": "Weighted Average Fixed Deposit: 6 Months",
+    "weighted_fixed_deposit_9m": "Weighted Average Fixed Deposit: 9 Months",
+    "weighted_savings_deposit": "Weighted Average Savings Deposit"
+   }
+  },
+  {
+   "description": "Rate for the institution type, as published. In percent per annum, as published. It is a ratio or rate, so never sum it across rows.",
+   "name": "value",
+   "precision": 2,
+   "title": "Value",
+   "type": "Float"
+  }
+ ],
+ "first_obs": "2002",
+ "frequency": "YEARLY",
+ "last_obs": "2025",
+ "last_updated": "2026-01-30T16:00:00+08:00",
+ "methodology": "This dataset contains the annual average rates of Islamic banks together with the Islamic Banking Schemes (IBS) of commercial banks, and the IBS of investment banks, from 2002. Each annual figure is the mean of the year's monthly average rates. The dataset covers fixed deposit rates at tenures of 1 to 12 months, rates of return on investment accounts at the same tenures, the savings deposit rate, the reference rates for floating-rate financing (the Base Financing Rate (BFR) and the Base Rate (BR)) and the average financing rate on outstanding financing. Fixed deposits of more than 12 months carry negotiated rates and are not included. The IBS of investment banks report fixed deposit rates only.",
+ "methodology_pending": false,
+ "next_update": "2027-01-29T16:00:00+08:00",
+ "notes": "1. The BFR was the main reference rate for floating-rate financing from 1983 to 2014. Under the Reference Rate Framework, the BR replaced it for new retail floating-rate financing from 2 January 2015, and the Standardised Base Rate (SBR), equal to the Overnight Policy Rate (OPR), replaced the BR from 1 August 2022. Existing financing continues to be priced on the BFR and BR, so both are still published.\n2. Coverage varies by rate: deposit rates from 2002, the BFR and average financing rate from 2009, the BR from 2015, investment account rates from 2017 and weighted averages from 2022. From 1 July 2015, under the Islamic Financial Services Act 2013, Islamic deposits and investment accounts are presented separately.\n3. Investment account rates include isolated extreme values, notably the 6-month rate in May 2024 and the 9-month rate in July 2024, which are well above the usual range. The 2024 annual averages of those rates include them.\n4. The annual averages of the 12-month rate of the IBS of investment banks for 2014 and the 6-month rate for 2016 are taken over all twelve months, including two months with no rate, and are below the mean of the published monthly rates.\n5. In June 2019, data from April 2018 onwards were revised due to the acquisition of Asian Finance Bank Berhad by Malaysia Building Society Berhad to form MBSB Bank Berhad.\n6. Figures for the latest two years are subject to revision.",
+ "partial_note": null,
+ "status": "active",
+ "title": "Annual Islamic Banking Rates"
+}

@@ -1,0 +1,123 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Monthly Foreign Holdings in Debt Securities and Sukuk",
+  "url": "https://data.bnm.gov.my/data-catalogue/foreign_holdings_debt_monthly",
+  "year": "2026"
+ },
+ "coverage": "Non-resident holdings",
+ "data_as_of": "2026-09-01T00:00:00+08:00",
+ "definitions": [
+  {
+   "definition": "Malaysia's real time gross settlement system that was launched in 1999.",
+   "term": "RENTAS"
+  },
+  {
+   "definition": "Securities issued by Bank Negara Malaysia replacing the existing Bank Negara Bills (BNB) for purposes of managing liquidity in the conventional financial market.",
+   "term": "Bank Negara Monetary Notes (BNMN)"
+  },
+  {
+   "definition": "Short-term securities issued by the Government of Malaysia to raise short-term funds for Government's working capital.",
+   "term": "Malaysian Treasury Bills (MTB)"
+  },
+  {
+   "definition": "Long-term bonds issued by the Government of Malaysia for financing developmental expenditure.",
+   "term": "Malaysian Government Securities (MGS)"
+  },
+  {
+   "definition": "Islamic securities issued by Bank Negara Malaysia replacing the previous Bank Negara Negotiable Notes (BNNN) for purposes of managing liquidity in the Islamic financial market.",
+   "term": "Bank Negara Monetary Note - Islamic (BNMN-i)"
+  },
+  {
+   "definition": "Short-term securities issued by the Government of Malaysia based on Islamic principles.",
+   "term": "Malaysian Islamic Treasury Bills (MITB)"
+  },
+  {
+   "definition": "Long-term Government securities based on Islamic principles issued by the Government of Malaysia for funding developmental expenditure. Prior to 31 March 2015, this Sukuk is known as Government Investment Issues.",
+   "term": "Malaysian Government Investment Issues (MGII)"
+  }
+ ],
+ "description": "Monthly non-resident holdings in debt securities and sukuk, ringgit-denominated by type of security and foreign currency-denominated in total.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "security_level": 0,
+    "value": 2
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/foreign_holdings_debt_monthly.csv",
+   "n_cols": 4,
+   "n_rows": 2268,
+   "size_bytes": 102756,
+   "url": "https://data.bnm.gov.my/dataset/foreign_holdings_debt_monthly.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/foreign_holdings_debt_monthly.parquet",
+   "n_cols": 4,
+   "n_rows": 2268,
+   "size_bytes": 17874,
+   "url": "https://data.bnm.gov.my/dataset/foreign_holdings_debt_monthly.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The reference month of the observation, recorded as a complete calendar date in the ISO 8601-1:2019 extended format (yyyy-mm-dd). By convention, each month is represented by its first day.",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "Type of debt security or sukuk held by non-residents. There are two totals: `ringgit` (ringgit-denominated securities, with its breakdown by type) and `foreign_currency` (foreign currency-denominated securities, which has no breakdown). Codes are hierarchical: a child's code is usually its parent's code plus a suffix (e.g. `ringgit` > `ringgit_bank_negara_bills`); children of a single total have no prefix. Totals and subtotals are stored alongside their parts, so filter on `security_level` to avoid double counting: `security_level == 1` gives the parts that add up to their level-0 totals.",
+   "name": "security",
+   "title": "Security",
+   "type": "String",
+   "values": {
+    "foreign_currency": "Total Foreign Currency-denominated Debt Securities",
+    "ringgit": "Total Ringgit-denominated Debt Securities",
+    "ringgit_bank_negara_bills": "Bank Negara Bills / Bank Negara Monetary Note",
+    "ringgit_bank_negara_negotiable_notes": "Bank Negara Negotiable Notes / Bank Negara Monetary Note - Islamic",
+    "ringgit_bnm_sukuk_ijarah": "Bank Negara Malaysia Sukuk Ijarah",
+    "ringgit_gii": "Malaysian Government Investment Issues",
+    "ringgit_government_housing_sukuk": "Government Housing Sukuk",
+    "ringgit_islamic_treasury_bills": "Malaysian Islamic Treasury Bills",
+    "ringgit_mgs": "Malaysian Government Securities",
+    "ringgit_private_conventional": "Private Sector: Corporate Bonds",
+    "ringgit_private_sukuk": "Private Sector: Sukuk",
+    "ringgit_treasury_bills": "Malaysian Treasury Bills"
+   }
+  },
+  {
+   "description": "Depth of `security` in its hierarchy (levels 0–1 in this dataset): 0 is a total, 1 the parts of that total, 2 the parts of those, and so on. Summing across levels double counts; the description of `security` says which rows add up.",
+   "name": "security_level",
+   "title": "Security Level",
+   "type": "Integer"
+  },
+  {
+   "description": "Amount held by non-residents, outstanding at the end of the month. In ringgit (RM), to the sen; values are not scaled to thousands or millions.",
+   "name": "value",
+   "precision": 2,
+   "title": "Value",
+   "type": "Float"
+  }
+ ],
+ "first_obs": "Jan 2011",
+ "frequency": "MONTHLY",
+ "last_obs": "Sep 2026",
+ "last_updated": "2026-10-30T16:00:00+08:00",
+ "methodology": "BNM compiles foreign holdings in debt securities and sukuk from RENTAS (Real Time Electronic Transfer of Funds and Securities).",
+ "methodology_pending": false,
+ "next_update": "2026-11-30T16:00:00+08:00",
+ "notes": "1. Debt securities and sukuk refer to all government and corporate bond and/or sukuk as deposited in RENTAS, issued by residents and non-residents.\n2. Figures for the latest two years are subject to revision.",
+ "partial_note": null,
+ "status": "active",
+ "title": "Monthly Foreign Holdings in Debt Securities and Sukuk"
+}

@@ -1,0 +1,98 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Government Securities Auction Calendar",
+  "url": "https://data.bnm.gov.my/data-catalogue/gov_securities_auction_calendar",
+  "year": "2026"
+ },
+ "coverage": null,
+ "data_as_of": null,
+ "definitions": null,
+ "description": "Calendar of auctions of Malaysian government securities, including MGS, GII and Government Housing Sukuk, one row per auction, with the issue offered and its size.",
+ "display_options": {
+  "freeze_columns": [],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "amount": 0,
+    "month": 0,
+    "quarter": 0,
+    "year": 0
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/gov_securities_auction_calendar.csv",
+   "n_cols": 7,
+   "n_rows": 690,
+   "size_bytes": 66403,
+   "url": "https://data.bnm.gov.my/dataset/gov_securities_auction_calendar.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/gov_securities_auction_calendar.parquet",
+   "n_cols": 7,
+   "n_rows": 690,
+   "size_bytes": 18303,
+   "url": "https://data.bnm.gov.my/dataset/gov_securities_auction_calendar.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "Year the auction is planned for.",
+   "name": "year",
+   "title": "Year",
+   "type": "Integer"
+  },
+  {
+   "description": "Quarter of the year the auction is planned for, from 1 to 4.",
+   "name": "quarter",
+   "title": "Quarter",
+   "type": "Integer"
+  },
+  {
+   "description": "Month the auction is planned for, from 1 to 12.",
+   "name": "month",
+   "title": "Month",
+   "type": "Integer"
+  },
+  {
+   "description": "Issue (settlement) date of the auction, in YYYY-MM-DD format. Empty for auctions not yet scheduled.",
+   "name": "issue_date",
+   "title": "Issue Date",
+   "type": "String"
+  },
+  {
+   "description": "Issue offered, as described: its tenure, whether it is a new issue or a reopening, and the security. A marker such as * refers to the remark.",
+   "name": "issue",
+   "title": "Issue",
+   "type": "String"
+  },
+  {
+   "description": "Remark on the auction, as given, such as an additional amount of the same stock to be placed privately. A dash or empty where there is none.",
+   "name": "remark",
+   "title": "Remark",
+   "type": "String"
+  },
+  {
+   "description": "Size of the issue offered at the auction; 0 until the size is set. In ringgit (RM); values are not scaled to thousands or millions.",
+   "name": "amount",
+   "precision": 0,
+   "title": "Amount",
+   "type": "Float"
+  }
+ ],
+ "first_obs": null,
+ "frequency": "SNAPSHOT",
+ "last_obs": null,
+ "last_updated": "2026-11-24T18:01:20+08:00",
+ "methodology": null,
+ "methodology_pending": true,
+ "next_update": null,
+ "notes": null,
+ "partial_note": null,
+ "status": "active",
+ "title": "Government Securities Auction Calendar"
+}

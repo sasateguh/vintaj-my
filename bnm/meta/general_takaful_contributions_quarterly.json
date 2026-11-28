@@ -1,0 +1,168 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Quarterly General Takaful Gross Contributions by Class of Business",
+  "url": "https://data.bnm.gov.my/data-catalogue/general_takaful_contributions_quarterly",
+  "year": "2026"
+ },
+ "coverage": "Direct takaful operators",
+ "data_as_of": "2026-04-01T00:00:00+08:00",
+ "definitions": [
+  {
+   "definition": "Basis on which contributions are reported: the rate charged to participants, without deduction for commission or brokerage.",
+   "term": "Original Gross Rate (OGR)"
+  },
+  {
+   "definition": "Contributions on takaful business written directly with participants, excluding retakaful accepted.",
+   "term": "Gross direct contributions"
+  },
+  {
+   "definition": "Gross contributions less contributions on retakaful ceded.",
+   "term": "Net contributions"
+  },
+  {
+   "definition": "Net contributions as a percentage of gross contributions.",
+   "term": "Retention ratio"
+  },
+  {
+   "definition": "Net contributions less the change in contribution liabilities over the period.",
+   "term": "Earned contributions"
+  },
+  {
+   "definition": "Arrangement in which a takaful operator cedes part of its risks to a retakaful operator.",
+   "term": "Retakaful"
+  },
+  {
+   "definition": "Class of business comprises Aviation, Cargo, Marine Hull and Offshore Oil-related takaful business.",
+   "term": "Marine, Aviation and Transit"
+  },
+  {
+   "definition": "All business underwritten in the Engineering Department including Contractor's All Risks, Erection All Risks, Advance Loss of Profits, Machinery Breakdown, Boiler Explosion, Related Loss of Profits, Computer All Risks and Storage Vessels but excluding contract bonds.",
+   "term": "Contractor's All Risk and Engineering"
+  },
+  {
+   "definition": "All business underwritten in the Fire Department including Industrial All Risks, Fire and Allied Perils Material Damage and Loss of Profits, Houseowners/Householders takaful coverage.",
+   "term": "Fire"
+  },
+  {
+   "definition": "A certificate that provides specified benefits against risks of person becoming totally or partially incapacitated as a result of sickness or infirmity. Medical and health takaful coverage packaged with personal accident certificates where the medical and health portion constitutes the major proportion of the takaful shall be included here.",
+   "term": "Medical and Health, and Personal Accident"
+  },
+  {
+   "definition": "A certificate providing takaful cover on a motor vehicle, including liabilities arising and other specified benefits against risks from the use of the motor vehicle.",
+   "term": "Motor"
+  },
+  {
+   "definition": "Motor \"Act\" refers to the following takaful cover and claims made in respect of such takaful cover: i. Liabilities to third parties corresponding to the requirements under the Road Transport Act 1987; ii. Legal liability to passengers (liabilities to passengers in the vehicle); and iii. Legal liability of passengers (liabilities of passengers for negligent acts).",
+   "term": "'Act' Cover"
+  },
+  {
+   "definition": "Any motor takaful other than Motor \"Act\" and claims made in respect of such takaful cover.",
+   "term": "Others"
+  },
+  {
+   "definition": "All takaful coverage of liabilities such as Public Liability or General Third Party Liability, Products Liability, Professional Indemnity, Errors and Omissions Cover, Directors' and Officers' Liability and other forms of liability.",
+   "term": "Liability"
+  },
+  {
+   "definition": "All takaful coverage indemnifying employers in respect of their liabilities to workmen either under Workmen's Compensation Act or under common law.",
+   "term": "Workmen's Compensation and Employers' Liability"
+  },
+  {
+   "definition": "All other types of miscellaneous takaful coverage not falling within any of the above classifications.",
+   "term": "Miscellaneous"
+  }
+ ],
+ "description": "Quarterly gross contributions of general takaful in Malaysia, by class of business, year to date.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "class_level": 0,
+    "value": 2
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/general_takaful_contributions_quarterly.csv",
+   "n_cols": 5,
+   "n_rows": 484,
+   "size_bytes": 21710,
+   "url": "https://data.bnm.gov.my/dataset/general_takaful_contributions_quarterly.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/general_takaful_contributions_quarterly.parquet",
+   "n_cols": 5,
+   "n_rows": 484,
+   "size_bytes": 5697,
+   "url": "https://data.bnm.gov.my/dataset/general_takaful_contributions_quarterly.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The reference quarter of the observation, recorded as a complete calendar date in the ISO 8601-1:2019 extended format (yyyy-mm-dd). By convention, each quarter is represented by its first day.",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "Geographical scope of the figures: `malaysia` is business relating to the register of Malaysian takaful certificates as defined in the Islamic Financial Services Act 2013 (IFSA), and `global` is the total business within and outside Malaysia. For licensed foreign takaful operators, business outside Malaysia is included only where it is administered and controlled in Malaysia. Business within Malaysia forms part of global business, so the two should not be added together.",
+   "name": "business",
+   "title": "Business",
+   "type": "String",
+   "values": {
+    "global": "Global Business",
+    "malaysia": "Business within Malaysia"
+   }
+  },
+  {
+   "description": "Class of general takaful business, following the classes used for general insurance. `total` covers all classes; `motor` is split into `motor_act_cover` (the compulsory cover under the Road Transport Act) and `motor_others`. Codes are hierarchical: a child's code is usually its parent's code plus a suffix (e.g. `motor` > `motor_act_cover`); children of a single total have no prefix. Codes ending in `_others` (e.g. `motor_others`) are the remainder of their parent. Totals and subtotals are stored alongside their parts, so filter on `class_level` to avoid double counting: `class_level == 1` gives the parts that add up to `total`.",
+   "name": "class",
+   "title": "Class of Business",
+   "type": "String",
+   "values": {
+    "engineering": "Contractor's All Risk and Engineering",
+    "fire": "Fire",
+    "liability": "Liability",
+    "marine_aviation_transit": "Marine, Aviation and Transit",
+    "medical_personal_accident": "Medical and Health, and Personal Accident",
+    "miscellaneous": "Miscellaneous",
+    "motor": "Motor",
+    "motor_act_cover": "Motor: 'Act' Cover",
+    "motor_others": "Motor: Others",
+    "total": "Total",
+    "workmens_compensation": "Workmen's Compensation and Employers' Liability"
+   }
+  },
+  {
+   "description": "Depth of `class` in its hierarchy (levels 0–2 in this dataset): 0 is a total, 1 the parts of that total, 2 the parts of those, and so on. Summing across levels double counts; the description of `class` says which rows add up.",
+   "name": "class_level",
+   "title": "Class of Business Level",
+   "type": "Integer"
+  },
+  {
+   "description": "Gross contributions, year to date. The Q4 value covers the whole year. In ringgit (RM), to the sen; values are not scaled to thousands or millions.",
+   "name": "value",
+   "precision": 2,
+   "title": "Gross Contributions",
+   "type": "Float"
+  }
+ ],
+ "first_obs": "1Q 2021",
+ "frequency": "QUARTERLY",
+ "last_obs": "2Q 2026",
+ "last_updated": "2026-08-28T16:00:00+08:00",
+ "methodology": "This dataset contains the gross contributions of the general takaful business of direct takaful operators by class of business, for business within Malaysia and for global business. Contributions are reported at the Original Gross Rate (OGR) and are cumulative from the start of the year, where 4Q covers the full year.\n\nTakaful statistics are compiled from statistical returns submitted by licensed takaful operators. The data are compiled and valued in line with the approved accounting standards issued by the Malaysian Accounting Standards Board (MASB) and other standards specified by BNM.",
+ "methodology_pending": false,
+ "next_update": "2026-11-30T16:00:00+08:00",
+ "notes": "1. The statistics are quarterly from 2021; earlier figures are half-yearly.\n2. General takaful refers to general takaful business undertaken by composite and general takaful operators.\n3. Figures for the last two preceding years are subject to revision.",
+ "partial_note": null,
+ "status": "active",
+ "title": "Quarterly General Takaful Gross Contributions by Class of Business"
+}

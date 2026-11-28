@@ -1,0 +1,88 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Daily USDMYR Interbank Intraday Rate",
+  "url": "https://data.bnm.gov.my/data-catalogue/usd_interbank_intraday_daily",
+  "year": "2026"
+ },
+ "coverage": null,
+ "data_as_of": "2026-11-27T00:00:00+08:00",
+ "definitions": [
+  {
+   "definition": "Onshore market in which licensed banks trade foreign currencies against the ringgit. Source of the 0900, 1200 and 1700 rates.",
+   "term": "Kuala Lumpur Interbank Foreign Exchange Market"
+  },
+  {
+   "definition": "A currency traded and settled only onshore. Offshore trading of the ringgit is not permitted under Malaysia's foreign exchange policy.",
+   "term": "Non-internationalised currency"
+  },
+  {
+   "definition": "Offshore forward contract on the ringgit, cash-settled in another currency, usually the US dollar. Licensed onshore banks may not facilitate ringgit NDF transactions.",
+   "term": "Non-deliverable forward (NDF)"
+  }
+ ],
+ "description": "Daily highest and lowest USDMYR rates traded in the Kuala Lumpur interbank foreign exchange market.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "high": 4,
+    "low": 4
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/usd_interbank_intraday_daily.csv",
+   "n_cols": 3,
+   "n_rows": 3994,
+   "size_bytes": 92152,
+   "url": "https://data.bnm.gov.my/dataset/usd_interbank_intraday_daily.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/usd_interbank_intraday_daily.parquet",
+   "n_cols": 3,
+   "n_rows": 3994,
+   "size_bytes": 52199,
+   "url": "https://data.bnm.gov.my/dataset/usd_interbank_intraday_daily.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The reference date of the observation, recorded as a complete calendar date in the ISO 8601-1:2019 extended format (yyyy-mm-dd).",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "The highest USDMYR rate traded in the interbank market on the day. In ringgit per US dollar; higher values indicate a weaker ringgit. It is a ratio or rate, so never sum it across rows.",
+   "name": "high",
+   "precision": 4,
+   "title": "High",
+   "type": "Float"
+  },
+  {
+   "description": "The lowest USDMYR rate traded in the interbank market on the day. In ringgit per US dollar; higher values indicate a weaker ringgit. It is a ratio or rate, so never sum it across rows.",
+   "name": "low",
+   "precision": 4,
+   "title": "Low",
+   "type": "Float"
+  }
+ ],
+ "first_obs": "15 Mar 2010",
+ "frequency": "DAILY",
+ "last_obs": "27 Nov 2026",
+ "last_updated": "2026-11-27T19:01:03+08:00",
+ "methodology": "The interbank intraday rates are the best highest and lowest USDMYR rates dealt by commercial banks in the Kuala Lumpur interbank foreign exchange market on each business day, in ringgit per US dollar.\n\nThe ringgit is non-internationalised: it is traded and settled only in Malaysia, under the regulation of BNM, and offshore trading is not permitted. Offshore instruments such as non-deliverable forwards (NDFs) are indicative and settled in foreign currencies, so BNM has full oversight over trading of the ringgit.",
+ "methodology_pending": false,
+ "next_update": "2026-11-30T20:00:00+08:00",
+ "notes": "1. The high and low are traded rates, so they are not comparable with the 0900 and 1700 rates, which can lie outside the day's range.\n2. Rates are available from 15 March 2010.\n3. Rates are recorded on business days only, with no observations on weekends or public holidays.",
+ "partial_note": null,
+ "status": "active",
+ "title": "Daily USDMYR Interbank Intraday Rate"
+}

@@ -1,0 +1,96 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Monthly Public Sector Capital Raised",
+  "url": "https://data.bnm.gov.my/data-catalogue/capital_raised_public_monthly",
+  "year": "2026"
+ },
+ "coverage": null,
+ "data_as_of": "2026-09-01T00:00:00+08:00",
+ "definitions": null,
+ "description": "Monthly funds raised by the public sector through government debt securities, net of redemptions and government holdings.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "component_level": 0,
+    "value": 2
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/capital_raised_public_monthly.csv",
+   "n_cols": 4,
+   "n_rows": 3096,
+   "size_bytes": 125152,
+   "url": "https://data.bnm.gov.my/dataset/capital_raised_public_monthly.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/capital_raised_public_monthly.parquet",
+   "n_cols": 4,
+   "n_rows": 3096,
+   "size_bytes": 14341,
+   "url": "https://data.bnm.gov.my/dataset/capital_raised_public_monthly.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The reference month of the observation, recorded as a complete calendar date in the ISO 8601-1:2019 extended format (yyyy-mm-dd). By convention, each month is represented by its first day.",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "Component of funds raised by the public sector: new issues of debt securities by instrument, less redemptions by instrument and less government holdings. The codes `redeemed_mgs`, `redeemed_khazanah_bonds`, `redeemed_mgii`, `redeemed_savings_bonds`, `redeemed_government_housing_sukuk` and `government_holdings`, which the source shows as amounts to subtract, are stored with their sign reversed so that the components add up to `net_funds_raised`: redemptions are negative, and `government_holdings` is negative when holdings rose (positive in the few early years the source shows a negative amount). `new_issues_advance_subscriptions` is kept as published and is negative in some early years. Government Housing Sukuk issues start in 2012. Codes are hierarchical: a child's code is usually its parent's code plus a suffix (e.g. `new_issues` > `new_issues_mgs`); children of a single total have no prefix. Totals and subtotals are stored alongside their parts, so filter on `component_level` to avoid double counting: `component_level == 1` gives the parts that add up to `net_funds_raised`.",
+   "name": "component",
+   "title": "Component",
+   "type": "String",
+   "values": {
+    "government_holdings": "Less: Government Holdings",
+    "net_funds_raised": "Net Funds Raised by the Public Sector",
+    "new_issues": "New Issues of Debt Securities",
+    "new_issues_advance_subscriptions": "MGS Advance Subscriptions",
+    "new_issues_government_housing_sukuk": "Government Housing Sukuk",
+    "new_issues_khazanah_bonds": "Khazanah Bonds",
+    "new_issues_mgii": "Malaysian Government Investment Issues",
+    "new_issues_mgs": "Malaysian Government Securities",
+    "new_issues_savings_bonds": "Savings Bonds",
+    "redeemed_government_housing_sukuk": "Less: Redemptions of Government Housing Sukuk",
+    "redeemed_khazanah_bonds": "Less: Redemptions of Khazanah Bonds",
+    "redeemed_mgii": "Less: Redemptions of Malaysian Government Investment Issues",
+    "redeemed_mgs": "Less: Redemptions of Malaysian Government Securities",
+    "redeemed_savings_bonds": "Less: Redemptions of Savings Bonds"
+   }
+  },
+  {
+   "description": "Depth of `component` in its hierarchy (levels 0–2 in this dataset): 0 is a total, 1 the parts of that total, 2 the parts of those, and so on. Summing across levels double counts; the description of `component` says which rows add up.",
+   "name": "component_level",
+   "title": "Component Level",
+   "type": "Integer"
+  },
+  {
+   "description": "Amount raised in the period; redemptions are negative. In ringgit (RM), to the sen; values are not scaled to thousands or millions.",
+   "name": "value",
+   "precision": 2,
+   "title": "Value",
+   "type": "Float"
+  }
+ ],
+ "first_obs": "Jan 2008",
+ "frequency": "MONTHLY",
+ "last_obs": "Sep 2026",
+ "last_updated": "2026-10-30T16:00:00+08:00",
+ "methodology": null,
+ "methodology_pending": true,
+ "next_update": "2026-11-30T16:00:00+08:00",
+ "notes": null,
+ "partial_note": null,
+ "status": "active",
+ "title": "Monthly Public Sector Capital Raised"
+}

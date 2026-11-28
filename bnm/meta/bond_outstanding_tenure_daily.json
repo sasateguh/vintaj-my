@@ -1,0 +1,104 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Daily Debt Securities Outstanding by Tenure",
+  "url": "https://data.bnm.gov.my/data-catalogue/bond_outstanding_tenure_daily",
+  "year": "2026"
+ },
+ "coverage": null,
+ "data_as_of": "2026-11-27T00:00:00+08:00",
+ "definitions": [
+  {
+   "definition": "Time left until a security matures, not its original tenure.",
+   "term": "Remaining tenure"
+  }
+ ],
+ "description": "Daily amount of ringgit and US dollar debt securities outstanding, by remaining tenure, with each tenure's share of the total.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "amount": 0,
+    "percent": 2
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/bond_outstanding_tenure_daily.csv",
+   "n_cols": 5,
+   "n_rows": 34529,
+   "size_bytes": 1423684,
+   "url": "https://data.bnm.gov.my/dataset/bond_outstanding_tenure_daily.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/bond_outstanding_tenure_daily.parquet",
+   "n_cols": 5,
+   "n_rows": 34529,
+   "size_bytes": 229972,
+   "url": "https://data.bnm.gov.my/dataset/bond_outstanding_tenure_daily.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The reference date of the observation, recorded as a complete calendar date in the ISO 8601-1:2019 extended format (yyyy-mm-dd).",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "Currency in which the securities are denominated.",
+   "name": "currency",
+   "title": "Currency",
+   "type": "String",
+   "values": {
+    "myr": "Ringgit",
+    "usd": "US Dollar"
+   }
+  },
+  {
+   "description": "Time left until the securities mature, as banded.",
+   "name": "tenure",
+   "title": "Remaining Tenure",
+   "type": "String",
+   "values": {
+    "10y_15y": "10 to 15 Years",
+    "15y_20y": "15 to 20 Years",
+    "1y_5y": "1 to 5 Years",
+    "20y_and_above": "20 Years and Above",
+    "5y_10y": "5 to 10 Years",
+    "below_1y": "Below 1 Year"
+   }
+  },
+  {
+   "description": "Amount of securities outstanding in the currency and tenure, on the day. In ringgit (RM) for ringgit securities and US dollars (USD) for US dollar securities; values are not scaled to thousands or millions.",
+   "name": "amount",
+   "precision": 0,
+   "title": "Amount",
+   "type": "Float"
+  },
+  {
+   "description": "The tenure's share of all securities outstanding in the currency, as published. In percent. It is a ratio or rate, so never sum it across rows.",
+   "name": "percent",
+   "precision": 2,
+   "title": "Share of Total",
+   "type": "Float"
+  }
+ ],
+ "first_obs": "9 Mar 2011",
+ "frequency": "DAILY",
+ "last_obs": "27 Nov 2026",
+ "last_updated": "2026-11-27T20:45:03+08:00",
+ "methodology": "This dataset holds the amount of ringgit and US dollar debt securities outstanding from March 2011, by remaining tenure, with each tenure's share of its currency's total, as published.\n\nThe outstanding amounts by remaining tenure are published each business day through the Bond Info Hub, in millions, to two decimals; they are given here in ringgit and US dollars.",
+ "methodology_pending": false,
+ "next_update": "2026-11-30T22:00:00+08:00",
+ "notes": "1. A tenure with no securities outstanding in a currency has no row for that day; US dollar securities are outstanding in only some tenures. There is no total across tenures.\n2. The shares may not add up exactly to 100 due to rounding.",
+ "partial_note": null,
+ "status": "active",
+ "title": "Daily Debt Securities Outstanding by Tenure"
+}

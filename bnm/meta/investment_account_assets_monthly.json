@@ -1,0 +1,99 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Monthly Assets Funded by Islamic Investment Accounts",
+  "url": "https://data.bnm.gov.my/data-catalogue/investment_account_assets_monthly",
+  "year": "2026"
+ },
+ "coverage": "Islamic banks and the Islamic Banking Scheme of commercial and investment banks",
+ "data_as_of": "2026-09-01T00:00:00+08:00",
+ "definitions": [
+  {
+   "definition": "Shariah-compliant account in which funds are placed with an Islamic banking institution for investment. Principal and returns are not guaranteed.",
+   "term": "Investment account"
+  },
+  {
+   "definition": "Interbank claims and liabilities in ringgit and foreign currency, booked in nostro and vostro accounts, interbank placements and borrowings, including those of the Islamic Banking Scheme.",
+   "term": "Amount due from or to designated financial institutions"
+  },
+  {
+   "definition": "Financing and credit facilities extended to customers, comprising loans, advances, overdrafts and other financing facilities outstanding at the reporting date.",
+   "term": "Loans and advances"
+  }
+ ],
+ "description": "Monthly assets funded through Islamic investment accounts, split into loans and advances, amounts due from designated financial institutions and other assets.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "asset_level": 0,
+    "value": 2
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/investment_account_assets_monthly.csv",
+   "n_cols": 4,
+   "n_rows": 540,
+   "size_bytes": 22906,
+   "url": "https://data.bnm.gov.my/dataset/investment_account_assets_monthly.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/investment_account_assets_monthly.parquet",
+   "n_cols": 4,
+   "n_rows": 540,
+   "size_bytes": 8775,
+   "url": "https://data.bnm.gov.my/dataset/investment_account_assets_monthly.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The reference month of the observation, recorded as a complete calendar date in the ISO 8601-1:2019 extended format (yyyy-mm-dd). By convention, each month is represented by its first day.",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "Type of asset funded through investment accounts. `total` is total assets. Codes are hierarchical. Totals and subtotals are stored alongside their parts, so filter on `asset_level` to avoid double counting: `asset_level == 1` gives the parts that add up to `total`.",
+   "name": "asset",
+   "title": "Asset",
+   "type": "String",
+   "values": {
+    "due_from_designated_institutions": "Amount Due from Designated Financial Institutions",
+    "loans_advances": "Loans and Advances",
+    "other_assets": "Other Assets",
+    "total": "Total Assets"
+   }
+  },
+  {
+   "description": "Depth of `asset` in its hierarchy (levels 0–1 in this dataset): 0 is a total, 1 the parts of that total, 2 the parts of those, and so on. Summing across levels double counts; the description of `asset` says which rows add up.",
+   "name": "asset_level",
+   "title": "Asset Level",
+   "type": "Integer"
+  },
+  {
+   "description": "Amount at the end of the month. In ringgit (RM); values are not scaled to thousands or millions.",
+   "name": "value",
+   "precision": 2,
+   "title": "Amount",
+   "type": "Float"
+  }
+ ],
+ "first_obs": "Jul 2015",
+ "frequency": "MONTHLY",
+ "last_obs": "Sep 2026",
+ "last_updated": "2026-10-30T16:00:00+08:00",
+ "methodology": "This dataset contains the assets funded through Islamic investment accounts at the end of each month from July 2015. Investment accounts are presented separately from Islamic deposits from 1 July 2015 under the Islamic Financial Services Act 2013 (IFSA), and were first published in May 2016. Investment accounts recognised both on and off the balance sheet are included.",
+ "methodology_pending": false,
+ "next_update": "2026-11-30T16:00:00+08:00",
+ "notes": "1. Total assets exceed total financing funded through investment accounts, as they also include amounts due from designated financial institutions and other assets.\n2. In July 2022, restricted profit-sharing investment accounts (RPSIA) were reclassified off-the-balance sheet in the balance sheet statistics, in line with BNM's Investment Account policy document and MFRS 9. The investment account statistics include accounts recognised both on and off the balance sheet.\n3. In June 2019, data from April 2018 onwards were revised due to the acquisition of Asian Finance Bank Berhad by Malaysia Building Society Berhad to form MBSB Bank Berhad.\n4. Figures for the latest two years are subject to revision.",
+ "partial_note": null,
+ "status": "active",
+ "title": "Monthly Assets Funded by Islamic Investment Accounts"
+}

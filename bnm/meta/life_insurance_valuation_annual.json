@@ -1,0 +1,109 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Annual Life Insurance Valuation Results and Surplus Distribution",
+  "url": "https://data.bnm.gov.my/data-catalogue/life_insurance_valuation_annual",
+  "year": "2026"
+ },
+ "coverage": "Insurers carrying on life insurance business",
+ "data_as_of": "2025-01-01T00:00:00+08:00",
+ "definitions": [
+  {
+   "definition": "Insurance fund established and maintained for the policyowners of an insurance business.",
+   "term": "Policyowners' fund"
+  },
+  {
+   "definition": "Gross provisions after deducting amount of provisions ceded to reinsurance.",
+   "term": "Net liabilities"
+  },
+  {
+   "definition": "Includes interim bonus, cash bonus, reversionary bonus and terminal bonus.",
+   "term": "Allocation to policyowners"
+  },
+  {
+   "definition": "Surplus retained in the policyowners' fund after the allocation to shareholders, allocations to policyholders and other surplus appropriations.",
+   "term": "Surplus carried forward"
+  },
+  {
+   "definition": "Portion of surplus from the policyowners' fund to the shareholders' fund for the purpose of managing the insurance business.",
+   "term": "Allocation to shareholders"
+  }
+ ],
+ "description": "Annual actuarial valuation results of Malaysia's life insurance funds: the policyowners' fund, net liabilities, the surplus and how it is distributed.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "item_level": 0,
+    "value": 2
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/life_insurance_valuation_annual.csv",
+   "n_cols": 4,
+   "n_rows": 60,
+   "size_bytes": 2827,
+   "url": "https://data.bnm.gov.my/dataset/life_insurance_valuation_annual.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/life_insurance_valuation_annual.parquet",
+   "n_cols": 4,
+   "n_rows": 60,
+   "size_bytes": 3552,
+   "url": "https://data.bnm.gov.my/dataset/life_insurance_valuation_annual.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The reference year of the observation, recorded as a complete calendar date in the ISO 8601-1:2019 extended format (yyyy-mm-dd). By convention, each year is represented by its first day.",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "Valuation item. `policyowners_fund` is the total; it splits into `net_liabilities` and `surplus`, and the surplus splits into `surplus_to_shareholders` and `surplus_carried_forward`. Codes are hierarchical: a child's code is usually its parent's code plus a suffix (e.g. `surplus` > `surplus_to_shareholders`); children of a single total have no prefix. Totals and subtotals are stored alongside their parts, so filter on `item_level` to avoid double counting: `item_level == 1` gives the parts that add up to `policyowners_fund`. Codes containing `_of_which_` (e.g. `net_liabilities_of_which_to_policyowners`) are memo ('of which') items: a subset of their parent shown for information. They have no level (`item_level` is empty) and are not part of any sum.",
+   "name": "item",
+   "title": "Item",
+   "type": "String",
+   "values": {
+    "net_liabilities": "Net Liabilities (inclusive of allocation to policyowners)",
+    "net_liabilities_of_which_to_policyowners": "Of Which: Allocation to Policyowners",
+    "policyowners_fund": "Policyowners' Fund",
+    "surplus": "Surplus",
+    "surplus_carried_forward": "Surplus Distribution: Surplus Carried Forward",
+    "surplus_to_shareholders": "Surplus Distribution: To Shareholders"
+   }
+  },
+  {
+   "description": "Depth of `item` in its hierarchy (levels 0–2 in this dataset): 0 is a total, 1 the parts of that total, 2 the parts of those, and so on. Summing across levels double counts; the description of `item` says which rows add up. Memo ('of which') items have no level: the value is empty.",
+   "name": "item_level",
+   "title": "Item Level",
+   "type": "Integer"
+  },
+  {
+   "description": "Amount as at the annual valuation. In ringgit (RM), to the sen; values are not scaled to thousands or millions.",
+   "name": "value",
+   "precision": 2,
+   "title": "Value",
+   "type": "Float"
+  }
+ ],
+ "first_obs": "2016",
+ "frequency": "YEARLY",
+ "last_obs": "2025",
+ "last_updated": "2026-02-27T16:00:00+08:00",
+ "methodology": "This dataset includes the annual valuation result of life insurance funds and the distribution of the surplus.\n\nInsurance statistics are compiled from statistical returns submitted by licensed insurers. The data are compiled and valued in line with the approved accounting standards issued by the Malaysian Accounting Standards Board (MASB) and other standards specified by BNM.",
+ "methodology_pending": false,
+ "next_update": "2027-02-26T16:00:00+08:00",
+ "notes": "1. Valuation Result and Surplus Distribution are based on Risk Based Capital (RBC) Valuation.\n2. Net Liabilities is inclusive of Allocation to policyowners.\n3. Figures for the last two preceding years are subject to revision.",
+ "partial_note": null,
+ "status": "active",
+ "title": "Annual Life Insurance Valuation Results and Surplus Distribution"
+}

@@ -1,0 +1,115 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Monthly Liquidity Coverage Ratio",
+  "url": "https://data.bnm.gov.my/data-catalogue/lcr_monthly",
+  "year": "2026"
+ },
+ "coverage": "Commercial banks, Islamic banks and investment banks",
+ "data_as_of": "2026-09-01T00:00:00+08:00",
+ "definitions": [
+  {
+   "definition": "Stock of HQLA divided by net cash outflows over a 30-day stress scenario. Basel III standard to ensure banks can withstand an acute liquidity stress.",
+   "term": "Liquidity coverage ratio (LCR)"
+  },
+  {
+   "definition": "Level 1, Level 2A and Level 2B assets as defined in the LCR framework, after haircuts. Include cash, central bank reserves, sovereign bonds and sukuk, AAA-rated corporate bonds and sukuk, and Cagamas residential mortgage-backed securities.",
+   "term": "High-quality liquid assets (HQLA)"
+  },
+  {
+   "definition": "Total expected cash outflows less inflows over a 30-day stress scenario, calculated with the run-off and inflow rates set in the LCR framework.",
+   "term": "Net cash outflows"
+  }
+ ],
+ "description": "Monthly liquidity coverage ratio (LCR) of the banking system and of commercial, Islamic and investment banks, with the high-quality liquid assets and net cash outflows.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "hqla": 2,
+    "institution_level": 0,
+    "lcr": 2,
+    "net_cash_outflows": 2
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/lcr_monthly.csv",
+   "n_cols": 6,
+   "n_rows": 544,
+   "size_bytes": 33913,
+   "url": "https://data.bnm.gov.my/dataset/lcr_monthly.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/lcr_monthly.parquet",
+   "n_cols": 6,
+   "n_rows": 544,
+   "size_bytes": 18078,
+   "url": "https://data.bnm.gov.my/dataset/lcr_monthly.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The reference month of the observation, recorded as a complete calendar date in the ISO 8601-1:2019 extended format (yyyy-mm-dd). By convention, each month is represented by its first day.",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "Type of banking institution; `banking_system` is the total of commercial, Islamic and investment banks. Codes are hierarchical. Totals and subtotals are stored alongside their parts, so filter on `institution_level` to avoid double counting: `institution_level == 1` gives the parts that add up to `banking_system`.",
+   "name": "institution",
+   "title": "Institution Type",
+   "type": "String",
+   "values": {
+    "banking_system": "Banking System",
+    "commercial_banks": "Commercial Banks",
+    "investment_banks": "Investment Banks",
+    "islamic_banks": "Islamic Banks"
+   }
+  },
+  {
+   "description": "Depth of `institution` in its hierarchy (levels 0–1 in this dataset): 0 is a total, 1 the parts of that total, 2 the parts of those, and so on. Summing across levels double counts; the description of `institution` says which rows add up.",
+   "name": "institution_level",
+   "title": "Institution Type Level",
+   "type": "Integer"
+  },
+  {
+   "description": "Liquidity coverage ratio: high-quality liquid assets as a percentage of total net cash outflows over 30 days. In percent, as published (12.5 means 12.5%). It is a ratio or rate, so never sum it across rows.",
+   "name": "lcr",
+   "precision": 2,
+   "title": "Liquidity Coverage Ratio",
+   "type": "Float"
+  },
+  {
+   "description": "Stock of high-quality liquid assets (HQLA), the numerator of the LCR. In ringgit (RM), to the sen; values are not scaled to thousands or millions.",
+   "name": "hqla",
+   "precision": 2,
+   "title": "High-Quality Liquid Assets",
+   "type": "Float"
+  },
+  {
+   "description": "Total net cash outflows over a 30-day stress period, the denominator of the LCR. In ringgit (RM), to the sen; values are not scaled to thousands or millions.",
+   "name": "net_cash_outflows",
+   "precision": 2,
+   "title": "Net Cash Outflows",
+   "type": "Float"
+  }
+ ],
+ "first_obs": "Jun 2015",
+ "frequency": "MONTHLY",
+ "last_obs": "Sep 2026",
+ "last_updated": "2026-10-30T16:00:00+08:00",
+ "methodology": "This dataset contains the liquidity coverage ratio (LCR) of the banking system and of each type of bank, with the stock of high-quality liquid assets (HQLA) and net cash outflows, at the end of each month from June 2015. The LCR framework took effect on 1 June 2015 as part of the Basel III reforms, superseding the Liquidity Framework and Liquidity Framework-i issued on 1 July 1998.",
+ "methodology_pending": false,
+ "next_update": "2026-11-30T16:00:00+08:00",
+ "notes": "1. The minimum LCR was phased in from 60% on 1 June 2015, rising by 10 percentage points a year to 100% from 1 January 2019.\n2. The LCR replaced the New Liquidity Framework, for which the statistics are available up to May 2015 and are not comparable with the LCR.\n3. Figures for the latest two years are subject to revision.",
+ "partial_note": null,
+ "status": "active",
+ "title": "Monthly Liquidity Coverage Ratio"
+}

@@ -1,0 +1,89 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Monthly Credit Cards in Circulation",
+  "url": "https://data.bnm.gov.my/data-catalogue/credit_cards_circulation_monthly",
+  "year": "2026"
+ },
+ "coverage": "Reporting entities as per methodology section",
+ "data_as_of": "2026-09-01T00:00:00+08:00",
+ "definitions": [
+  {
+   "definition": "Payment card issued with a line of credit or financing, including financing based on Shariah principles, that enables the cardholder to make purchases or other transactions. Any amount utilised but not fully settled by the specified payment date may be subject to interest, profit or other charges.",
+   "term": "Credit Card"
+  },
+  {
+   "definition": "Credit card issued to the primary holder of the credit card account.",
+   "term": "Principal card"
+  },
+  {
+   "definition": "Additional credit card issued on a principal cardholder's credit card account.",
+   "term": "Supplementary card"
+  }
+ ],
+ "description": "Monthly number of credit cards in circulation by card type.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "cards": 0
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/credit_cards_circulation_monthly.csv",
+   "n_cols": 3,
+   "n_rows": 474,
+   "size_bytes": 14589,
+   "url": "https://data.bnm.gov.my/dataset/credit_cards_circulation_monthly.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/credit_cards_circulation_monthly.parquet",
+   "n_cols": 3,
+   "n_rows": 474,
+   "size_bytes": 6692,
+   "url": "https://data.bnm.gov.my/dataset/credit_cards_circulation_monthly.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The reference month of the observation, recorded as a complete calendar date in the ISO 8601-1:2019 extended format (yyyy-mm-dd). By convention, each month is represented by its first day.",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "Principal cards (issued to the main account holder) or supplementary cards (additional cards on the same account).",
+   "name": "card_type",
+   "title": "Card Type",
+   "type": "String",
+   "values": {
+    "principal": "Principal Cards",
+    "supplementary": "Supplementary Cards"
+   }
+  },
+  {
+   "description": "Number of credit cards in circulation at end of month. A count, in whole numbers.",
+   "name": "cards",
+   "title": "Cards in Circulation",
+   "type": "Integer"
+  }
+ ],
+ "first_obs": "Jan 2007",
+ "frequency": "MONTHLY",
+ "last_obs": "Sep 2026",
+ "last_updated": "2026-10-30T16:00:00+08:00",
+ "methodology": "BNM compiles statistics on credit cards in circulation based on data reported by credit card issuers, comprising commercial banks, Islamic banks, development financial institutions and non-bank issuers.\n\nThe dataset covers the number of credit cards in circulation as at the end of reporting month, classified into principal and supplementary cards.",
+ "methodology_pending": false,
+ "next_update": "2026-11-30T16:00:00+08:00",
+ "notes": "1. Figures for the latest two years are subject to revision.",
+ "partial_note": null,
+ "status": "active",
+ "title": "Monthly Credit Cards in Circulation"
+}

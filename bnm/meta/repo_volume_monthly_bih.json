@@ -1,0 +1,87 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Monthly Repo Volume (Bond Info Hub)",
+  "url": "https://data.bnm.gov.my/data-catalogue/repo_volume_monthly_bih",
+  "year": "2026"
+ },
+ "coverage": null,
+ "data_as_of": "2026-01-01T00:00:00+08:00",
+ "definitions": [
+  {
+   "definition": "Sale of securities with an agreement to buy them back at a set price on a later date; in effect, a loan secured on the securities.",
+   "term": "Repurchase agreement (repo)"
+  },
+  {
+   "definition": "Outright sale of securities with a separate agreement to buy them back on a later date.",
+   "term": "Sell-buy-back agreement (SBBA)"
+  }
+ ],
+ "description": "Monthly value of repurchase (repo) and sell-buy-back agreements, by type of security, as published on the Bond Info Hub.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "value": 0
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/repo_volume_monthly_bih.csv",
+   "n_cols": 3,
+   "n_rows": 738,
+   "size_bytes": 25240,
+   "url": "https://data.bnm.gov.my/dataset/repo_volume_monthly_bih.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/repo_volume_monthly_bih.parquet",
+   "n_cols": 3,
+   "n_rows": 738,
+   "size_bytes": 8537,
+   "url": "https://data.bnm.gov.my/dataset/repo_volume_monthly_bih.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The reference month of the observation, recorded as a complete calendar date in the ISO 8601-1:2019 extended format (yyyy-mm-dd). By convention, each month is represented by its first day.",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "Type of security in the agreements. The three types add up to the total volume.",
+   "name": "instrument",
+   "title": "Instrument",
+   "type": "String",
+   "values": {
+    "bnm_securities": "BNM Securities",
+    "government_securities": "Government Securities",
+    "others": "Others"
+   }
+  },
+  {
+   "description": "Value of repo and sell-buy-back agreements in the type of security in the month, as published; from 2022, on January's first business day. In ringgit (RM); values are not scaled to thousands or millions.",
+   "name": "value",
+   "precision": 0,
+   "title": "Value",
+   "type": "Float"
+  }
+ ],
+ "first_obs": "Dec 2001",
+ "frequency": "MONTHLY",
+ "last_obs": "Jan 2026",
+ "last_updated": "2026-10-20T04:11:33+08:00",
+ "methodology": "This dataset holds the monthly repo volumes as published on the Bond Info Hub, by type of security: government securities, BNM securities and others, for each month from December 2001 to December 2021, and for each January from 2022. Monthly Repo Volume holds each complete month's total of the daily repo volumes.\n\nThe volumes are published in RM million, to three decimals; they are given here in ringgit.",
+ "methodology_pending": false,
+ "next_update": null,
+ "notes": "1. From 2022, figures are published only for January, and each covers only the month's first business day.\n2. The figures may differ from the totals in Monthly Repo Volume.",
+ "partial_note": null,
+ "status": "active",
+ "title": "Monthly Repo Volume (Bond Info Hub)"
+}

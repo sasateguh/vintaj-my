@@ -1,0 +1,232 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Auction Results",
+  "url": "https://data.bnm.gov.my/data-catalogue/auction_results",
+  "year": "2026"
+ },
+ "coverage": null,
+ "data_as_of": "2026-11-30T00:00:00+08:00",
+ "definitions": null,
+ "description": "Results of auctions of government securities and bills, BNM bills, money market tenders, repos and reverse repos, and some private debt securities, one row per auction, with the amounts issued, bid and accepted, the number of bids and the bid-to-cover ratio.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "amount_accepted": 0,
+    "amount_bid": 0,
+    "auction": 0,
+    "average_yield": 2,
+    "bid_to_cover": 2,
+    "bids": 0,
+    "coupon": 3,
+    "cut_off": 2,
+    "high_yield": 2,
+    "issue_amount": 0,
+    "low_yield": 2
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/auction_results.csv",
+   "n_cols": 19,
+   "n_rows": 5149,
+   "size_bytes": 612762,
+   "url": "https://data.bnm.gov.my/dataset/auction_results.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/auction_results.parquet",
+   "n_cols": 19,
+   "n_rows": 5149,
+   "size_bytes": 213078,
+   "url": "https://data.bnm.gov.my/dataset/auction_results.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The issue date of the auction, in YYYY-MM-DD format",
+   "name": "date",
+   "title": "Issue Date",
+   "type": "Date"
+  },
+  {
+   "description": "Description of the auction, as given: the security or operation, its tenure and maturity date.",
+   "name": "description",
+   "title": "Description",
+   "type": "String"
+  },
+  {
+   "description": "Number of the auction among those sharing its date, description and stock code, in the order of their figures, from 1. With `date`, `description` and `stock_code`, it identifies an auction.",
+   "name": "auction",
+   "title": "Auction Number",
+   "type": "Integer"
+  },
+  {
+   "description": "Type of security or operation auctioned.",
+   "name": "instrument",
+   "title": "Instrument",
+   "type": "String",
+   "values": {
+    "BNIB": "Bank Negara Interbank Bills (BNIB)",
+    "BNIBF-DB": "Bank Negara Interbank Bills FC (BNIBF-DB)",
+    "BNIBFI-DB": "Bank Negara Interbank Bills FC-Islamic (BNIBFI-DB)",
+    "BNIBI": "Bank Negara Interbank Bills-Islamic (BNIBI)",
+    "CP": "Commercial Papers (CP)",
+    "GII": "Government Investment Issues (GII)",
+    "ICP": "Islamic Commercial Papers (ICP)",
+    "IMTN": "Islamic Medium-Term Notes (IMTN)",
+    "MGS": "Malaysian Government Securities (MGS)",
+    "MITB": "Malaysian Islamic Treasury Bills (MITB)",
+    "MMTB": "Money Market Tenders (Borrowing) (MMTB)",
+    "MMTMO": "Money Market Tenders (Murabahah)-MA (MMTMO)",
+    "MMTO": "Money Market Tenders, Overnight (MMTO)",
+    "MMTQ": "Money Market Tenders (Qard) (MMTQ)",
+    "MTB": "Malaysian Treasury Bills (MTB)",
+    "MTN": "Medium-Term Notes (MTN)",
+    "REPO": "Repos (REPO)",
+    "REVCCM": "Reverse CCM (REVCCM)",
+    "REVREPO": "Reverse Repos (REVREPO)",
+    "REVSBBA": "Reverse Sell-Buy-Back Agreements (REVSBBA)",
+    "SMGS": "MGS Switch Auctions (SMGS)",
+    "SPK": "Government Housing Sukuk (SPK)"
+   }
+  },
+  {
+   "description": "Stock code for the security. Empty for repos, reverse repos, reverse SBBA and reverse CCM, and switch auctions.",
+   "name": "stock_code",
+   "title": "Stock Code",
+   "type": "String"
+  },
+  {
+   "description": "Issuer of the security, as coded.",
+   "name": "issuer",
+   "title": "Issuer",
+   "type": "String",
+   "values": {
+    "BNM": "Bank Negara Malaysia",
+    "GOVERNMENT": "Government of Malaysia",
+    "HLBANK": "Hong Leong Bank Berhad",
+    "HLFG": "Hong Leong Financial Group Berhad",
+    "HLIBB": "Hong Leong Islamic Bank Berhad",
+    "KINSTEEL": "Kinsteel Berhad",
+    "PUTRAJAYA": "Putrajaya Holdings Sdn Bhd",
+    "TRANSAIR": "Transmile Air Services Sdn Bhd"
+   }
+  },
+  {
+   "description": "Facility agent for the auction, as coded.",
+   "name": "facility_agent",
+   "title": "Facility Agent",
+   "type": "String",
+   "values": {
+    "BNM": "Bank Negara Malaysia",
+    "CHARTERED": "Standard Chartered Bank Malaysia Berhad",
+    "CIMBINV": "CIMB Investment Bank Berhad",
+    "HLINV": "Hong Leong Investment Bank Berhad",
+    "RHBINV": "RHB Investment Bank Berhad"
+   }
+  },
+  {
+   "description": "Date the security or operation matures, in YYYY-MM-DD format.",
+   "name": "maturity_date",
+   "title": "Maturity Date",
+   "type": "String"
+  },
+  {
+   "description": "Conventional or Islamic securities. Empty for repos, reverse repos, money market tenders and switch auctions.",
+   "name": "principle",
+   "title": "Principle",
+   "type": "String",
+   "values": {
+    "CONVENTIONAL": "Conventional",
+    "ISLAMIC": "Islamic"
+   }
+  },
+  {
+   "description": "Amount issued at the auction. In ringgit (RM); values are not scaled to thousands or millions.",
+   "name": "issue_amount",
+   "precision": 0,
+   "title": "Amount Issued",
+   "type": "Float"
+  },
+  {
+   "description": "Total amount bid at the auction. In ringgit (RM); values are not scaled to thousands or millions.",
+   "name": "amount_bid",
+   "precision": 0,
+   "title": "Amount Bid",
+   "type": "Float"
+  },
+  {
+   "description": "Amount of bids accepted. In ringgit (RM); values are not scaled to thousands or millions.",
+   "name": "amount_accepted",
+   "precision": 0,
+   "title": "Amount Accepted",
+   "type": "Float"
+  },
+  {
+   "description": "Number of bids received.",
+   "name": "bids",
+   "title": "Number of Bids",
+   "type": "Integer"
+  },
+  {
+   "description": "Amount bid divided by the amount issued, as published. It is a ratio or rate, so never sum it across rows.",
+   "name": "bid_to_cover",
+   "precision": 2,
+   "title": "Bid-to-Cover Ratio",
+   "type": "Float"
+  },
+  {
+   "description": "Cut-off, in percent, as published. It is a ratio or rate, so never sum it across rows.",
+   "name": "cut_off",
+   "precision": 2,
+   "title": "Cut-Off (%)",
+   "type": "Float"
+  },
+  {
+   "description": "Highest yield accepted at the auction. In percent per annum, as published; empty where not given. It is a ratio or rate, so never sum it across rows.",
+   "name": "high_yield",
+   "precision": 2,
+   "title": "High Yield",
+   "type": "Float"
+  },
+  {
+   "description": "Lowest yield accepted at the auction. In percent per annum, as published; empty where not given. It is a ratio or rate, so never sum it across rows.",
+   "name": "low_yield",
+   "precision": 2,
+   "title": "Low Yield",
+   "type": "Float"
+  },
+  {
+   "description": "Average yield accepted at the auction. In percent per annum, as published; empty where not given. It is a ratio or rate, so never sum it across rows.",
+   "name": "average_yield",
+   "precision": 2,
+   "title": "Average Yield",
+   "type": "Float"
+  },
+  {
+   "description": "Coupon or profit rate of the security. In percent per annum, as published; empty where not given. It is a ratio or rate, so never sum it across rows.",
+   "name": "coupon",
+   "precision": 3,
+   "title": "Coupon",
+   "type": "Float"
+  }
+ ],
+ "first_obs": "29 Aug 2003",
+ "frequency": "EVENT",
+ "last_obs": "30 Nov 2026",
+ "last_updated": "2026-11-26T18:01:06+08:00",
+ "methodology": null,
+ "methodology_pending": true,
+ "next_update": null,
+ "notes": null,
+ "partial_note": null,
+ "status": "active",
+ "title": "Auction Results"
+}

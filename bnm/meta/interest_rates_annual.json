@@ -1,0 +1,124 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Annual Interest Rates",
+  "url": "https://data.bnm.gov.my/data-catalogue/interest_rates_annual",
+  "year": "2026"
+ },
+ "coverage": "Commercial banks and investment banks",
+ "data_as_of": "2025-01-01T00:00:00+08:00",
+ "definitions": [
+  {
+   "definition": "Main reference rate for floating-rate loans from 1983 to 2014, covering cost of funds, SRR cost, liquidity risk premium, operating costs and profit margin.",
+   "term": "Base Lending Rate (BLR)"
+  },
+  {
+   "definition": "Reference rate for new retail floating-rate loans and financing from 2 January 2015 to 31 July 2022, set by each institution from its benchmark cost of funds and Statutory Reserve Requirement (SRR) cost. Credit risk, liquidity risk premium, operating costs and profit margin are reflected in the spread above it.",
+   "term": "Base Rate (BR)"
+  },
+  {
+   "definition": "Reference rate for new retail floating-rate loans and financing from 1 August 2022. It is the same for all institutions and equal to the OPR, so it is not published separately.",
+   "term": "Standardised Base Rate (SBR)"
+  },
+  {
+   "definition": "Average rate charged on all outstanding loans, not only on new lending.",
+   "term": "Average lending rate (ALR)"
+  },
+  {
+   "definition": "Average across institutions, weighted by each institution's deposits or outstanding loans or financing. Reference rates are weighted by the outstanding loans or financing priced on them.",
+   "term": "Weighted average rate"
+  }
+ ],
+ "description": "Annual deposit and lending rates of commercial banks and investment banks.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "value": 2
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/interest_rates_annual.csv",
+   "n_cols": 4,
+   "n_rows": 652,
+   "size_bytes": 33553,
+   "url": "https://data.bnm.gov.my/dataset/interest_rates_annual.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/interest_rates_annual.parquet",
+   "n_cols": 4,
+   "n_rows": 652,
+   "size_bytes": 6066,
+   "url": "https://data.bnm.gov.my/dataset/interest_rates_annual.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The reference year of the observation, recorded as a complete calendar date in the ISO 8601-1:2019 extended format (yyyy-mm-dd). By convention, each year is represented by its first day.",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "Type of banking institution quoting the rate.",
+   "name": "institution",
+   "title": "Institution",
+   "type": "String",
+   "values": {
+    "commercial_banks": "Commercial Banks",
+    "investment_banks": "Investment Banks"
+   }
+  },
+  {
+   "description": "Type of deposit or lending rate. Codes beginning with `weighted_` are the weighted-average versions of the corresponding rates. Investment banks report only fixed deposit and average lending rates.",
+   "name": "rate",
+   "title": "Rate",
+   "type": "String",
+   "values": {
+    "average_lending_rate": "Average Lending Rate (ALR)",
+    "base_lending_rate": "Base Lending Rate (BLR)",
+    "base_rate": "Base Rate (BR)",
+    "fixed_deposit_12m": "Fixed Deposit: 12 Months",
+    "fixed_deposit_1m": "Fixed Deposit: 1 Month",
+    "fixed_deposit_3m": "Fixed Deposit: 3 Months",
+    "fixed_deposit_6m": "Fixed Deposit: 6 Months",
+    "fixed_deposit_9m": "Fixed Deposit: 9 Months",
+    "savings_deposit": "Savings Deposit",
+    "weighted_average_lending_rate": "Weighted Average Lending Rate",
+    "weighted_base_lending_rate": "Weighted Average Base Lending Rate",
+    "weighted_base_rate": "Weighted Average Base Rate",
+    "weighted_fixed_deposit_12m": "Weighted Average Fixed Deposit: 12 Months",
+    "weighted_fixed_deposit_1m": "Weighted Average Fixed Deposit: 1 Month",
+    "weighted_fixed_deposit_3m": "Weighted Average Fixed Deposit: 3 Months",
+    "weighted_fixed_deposit_6m": "Weighted Average Fixed Deposit: 6 Months",
+    "weighted_fixed_deposit_9m": "Weighted Average Fixed Deposit: 9 Months",
+    "weighted_savings_deposit": "Weighted Average Savings Deposit"
+   }
+  },
+  {
+   "description": "Rate for the institution type, as published. In percent per annum, as published. It is a ratio or rate, so never sum it across rows.",
+   "name": "value",
+   "precision": 2,
+   "title": "Value",
+   "type": "Float"
+  }
+ ],
+ "first_obs": "1980",
+ "frequency": "YEARLY",
+ "last_obs": "2025",
+ "last_updated": "2026-01-30T16:00:00+08:00",
+ "methodology": "This dataset contains the annual average rates of commercial banks and investment banks from 1980. Each annual figure is the average of the year's monthly average rates. The dataset covers fixed deposit rates at tenures of 1 to 12 months, the savings deposit rate, the reference rates for floating-rate loans (the Base Lending Rate (BLR) and the Base Rate (BR)) and the average lending rate (ALR) on outstanding loans. Fixed deposits of more than 12 months carry negotiated rates and are not included. Investment banks report fixed deposit rates and the ALR only.",
+ "methodology_pending": false,
+ "next_update": "2027-01-29T16:00:00+08:00",
+ "notes": "1. The BLR was the main reference rate for floating-rate loans from 1983 to 2014. Under the Reference Rate Framework, the BR replaced the BLR for new retail floating-rate loans from 2 January 2015. The Standardised Base Rate (SBR), equal to the Overnight Policy Rate (OPR), replaced the BR from 1 August 2022. Existing loans continue to be referenced to the BLR and BR, so both are still published.\n2. Commercial bank rates are published from 1980. Investment bank rates are published from 1984 for the ALR and from 1989 for fixed deposits.\n3. Rates are simple averages. Weighted averages are published from 2022, and for the ALR from 1999; the BR is published from 2022.\n4. Annual averages of the 6-, 9- and 12-month fixed deposit rates are not published for 2000, and those for 2001 differ from the mean of the monthly rates.\n5. Figures for the latest two years are subject to revision.",
+ "partial_note": null,
+ "status": "active",
+ "title": "Annual Interest Rates"
+}

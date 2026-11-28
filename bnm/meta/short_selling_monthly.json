@@ -1,0 +1,88 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Monthly Short Selling",
+  "url": "https://data.bnm.gov.my/data-catalogue/short_selling_monthly",
+  "year": "2026"
+ },
+ "coverage": null,
+ "data_as_of": "2026-10-01T00:00:00+08:00",
+ "definitions": null,
+ "description": "Monthly amount of ringgit bonds and sukuk sold short, in total and by remaining maturity.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "maturity_level": 0,
+    "value": 2
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/short_selling_monthly.csv",
+   "n_cols": 4,
+   "n_rows": 664,
+   "size_bytes": 20995,
+   "url": "https://data.bnm.gov.my/dataset/short_selling_monthly.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/short_selling_monthly.parquet",
+   "n_cols": 4,
+   "n_rows": 664,
+   "size_bytes": 8877,
+   "url": "https://data.bnm.gov.my/dataset/short_selling_monthly.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The reference month of the observation, recorded as a complete calendar date in the ISO 8601-1:2019 extended format (yyyy-mm-dd). By convention, each month is represented by its first day.",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "Remaining maturity of the securities sold short; `total` covers all maturities. Totals are stored alongside their parts, so filter on `maturity_level` to avoid double counting: `maturity_level == 1` gives the parts that add up to `total`.",
+   "name": "maturity",
+   "title": "Remaining Maturity",
+   "type": "String",
+   "values": {
+    "10y_and_above": "10 Years and Above",
+    "1y_3y": "1 to Below 3 Years",
+    "3y_5y": "3 to Below 5 Years",
+    "5y_10y": "5 to Below 10 Years",
+    "below_1y": "Below 1 Year",
+    "total": "Total"
+   }
+  },
+  {
+   "description": "Depth of `maturity` in its hierarchy (levels 0–1 in this dataset): 0 is a total, 1 the parts of that total. Summing across levels double counts; the description of `maturity` says which rows add up.",
+   "name": "maturity_level",
+   "title": "Maturity Level",
+   "type": "Integer"
+  },
+  {
+   "description": "Amount of securities sold short in the month. In ringgit (RM), to the sen; values are not scaled to thousands or millions.",
+   "name": "value",
+   "precision": 2,
+   "title": "Value",
+   "type": "Float"
+  }
+ ],
+ "first_obs": "Oct 2005",
+ "frequency": "MONTHLY",
+ "last_obs": "Oct 2026",
+ "last_updated": "2026-11-10T21:00:04+08:00",
+ "methodology": null,
+ "methodology_pending": true,
+ "next_update": "2026-12-01T12:00:00+08:00",
+ "notes": null,
+ "partial_note": null,
+ "status": "active",
+ "title": "Monthly Short Selling"
+}

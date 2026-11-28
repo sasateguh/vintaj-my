@@ -1,0 +1,123 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "New Issues of Debt Securities",
+  "url": "https://data.bnm.gov.my/data-catalogue/new_debt_securities_issues",
+  "year": "2026"
+ },
+ "coverage": null,
+ "data_as_of": "2026-11-27T00:00:00+08:00",
+ "definitions": null,
+ "description": "New issues of ringgit bonds, sukuk, notes, commercial papers and bills, one row per security, with its issuer, instrument, maturity date, coupon and issue size.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "coupon": 2,
+    "issue_size": 0
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/new_debt_securities_issues.csv",
+   "n_cols": 11,
+   "n_rows": 36,
+   "size_bytes": 4979,
+   "url": "https://data.bnm.gov.my/dataset/new_debt_securities_issues.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/new_debt_securities_issues.parquet",
+   "n_cols": 11,
+   "n_rows": 36,
+   "size_bytes": 9215,
+   "url": "https://data.bnm.gov.my/dataset/new_debt_securities_issues.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The date the security was issued, in YYYY-MM-DD format",
+   "name": "date",
+   "title": "Issue Date",
+   "type": "Date"
+  },
+  {
+   "description": "Time of issue, in HH:MM:SS format, as given.",
+   "name": "issue_time",
+   "title": "Issue Time",
+   "type": "String"
+  },
+  {
+   "description": "Stock code for the security. With `date`, it identifies a row.",
+   "name": "stock_code",
+   "title": "Stock Code",
+   "type": "String"
+  },
+  {
+   "description": "Short name of the security, as given.",
+   "name": "short_name",
+   "title": "Short Name",
+   "type": "String"
+  },
+  {
+   "description": "Name of the security, as described.",
+   "name": "description",
+   "title": "Description",
+   "type": "String"
+  },
+  {
+   "description": "Issuer of the security, in short form, as given.",
+   "name": "issuer",
+   "title": "Issuer",
+   "type": "String"
+  },
+  {
+   "description": "Type of security, coded as in Daily Bond and Sukuk Trades (e.g. MITB, IMTN, CP, ICP).",
+   "name": "instrument",
+   "title": "Instrument",
+   "type": "String"
+  },
+  {
+   "description": "Date the security matures, in YYYY-MM-DD format.",
+   "name": "maturity_date",
+   "title": "Maturity Date",
+   "type": "String"
+  },
+  {
+   "description": "Lead arranger of the issue.",
+   "name": "lead_arranger",
+   "title": "Lead Arranger",
+   "type": "String"
+  },
+  {
+   "description": "Coupon or profit rate of the security; zero for securities without a coupon, such as bills and commercial papers. In percent per annum, as published. It is a ratio or rate, so never sum it across rows.",
+   "name": "coupon",
+   "precision": 2,
+   "title": "Coupon",
+   "type": "Float"
+  },
+  {
+   "description": "Size of the issue. In ringgit (RM); values are not scaled to thousands or millions.",
+   "name": "issue_size",
+   "precision": 0,
+   "title": "Issue Size",
+   "type": "Float"
+  }
+ ],
+ "first_obs": "13 Oct 2026",
+ "frequency": "EVENT",
+ "last_obs": "27 Nov 2026",
+ "last_updated": "2026-11-25T18:02:05+08:00",
+ "methodology": null,
+ "methodology_pending": true,
+ "next_update": null,
+ "notes": null,
+ "partial_note": null,
+ "status": "active",
+ "title": "New Issues of Debt Securities"
+}

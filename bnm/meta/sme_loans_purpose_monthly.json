@@ -1,0 +1,168 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Monthly SME Loans/Financing by Purpose",
+  "url": "https://data.bnm.gov.my/data-catalogue/sme_loans_purpose_monthly",
+  "year": "2026"
+ },
+ "coverage": "Commercial banks, Islamic banks, investment banks and development financial institutions",
+ "data_as_of": "2026-09-01T00:00:00+08:00",
+ "definitions": [
+  {
+   "definition": "Loans/financing granted to customers to finance general contracting, including civil engineering work, special contracting work, construction of industrial buildings and factories, infrastructure, commercial complexes and residential dwellings, and other construction activity.",
+   "term": "Construction"
+  },
+  {
+   "definition": "Loans/financing granted to finance the purchase of other fixed assets not classified elsewhere, excluding transport vehicles.",
+   "term": "Other Fixed Assets excluding Transport Vehicles"
+  },
+  {
+   "definition": "Purposes not classified elsewhere in the classes or sub-classes of purpose, including loans/financing for mergers and acquisitions and for further on-lending.",
+   "term": "Other Purposes"
+  },
+  {
+   "definition": "Loans/financing granted to finance the purchase of motor vehicles other than passenger cars.",
+   "term": "Other Transport Vehicles excluding Passenger Cars"
+  },
+  {
+   "definition": "Purchase of fixed assets other than land and buildings that are used or to be used in the borrower's business activity. Includes machinery and equipment for use in the production or supply of goods or services, for administrative purposes, for sale in the ordinary course of business or for rental to others.",
+   "term": "Purchase of Fixed Assets Other Than Land and Buildings"
+  },
+  {
+   "definition": "Loans/financing granted for the purchase, or the refinancing of the purchase, of non-residential property: property not used for human dwelling. Includes industrial buildings, factories, land, commercial complexes, warehouses, small office/flexible office (SoFo) and small office/versatile office (SoVo) units, and other structures not meant for human dwelling.",
+   "term": "Purchase of Non-Residential Property"
+  },
+  {
+   "definition": "Loans/financing for the purchase of motor vehicles which are used primarily to carry a limited number of people, and includes multipurpose vehicles fitted to carry passengers (and not goods) but excluding buses and minibuses.",
+   "term": "Purchase of Passenger Cars"
+  },
+  {
+   "definition": "Loans/financing granted for the purchase, or the refinancing of the purchase, of residential property for human dwelling, including housing loans/financing sold to Cagamas with recourse, classified by house price band.",
+   "term": "Purchase of Residential Property"
+  },
+  {
+   "definition": "Loans/financing granted to finance purchases of securities in both the primary and secondary markets, including loans granted to replace a loan previously granted by another party for the purchase of securities.",
+   "term": "Purchase of Securities"
+  },
+  {
+   "definition": "Loans/financing granted for the purposes of financing the purchases of motor vehicles for transportation of goods and/or passengers.",
+   "term": "Purchase of Transport Vehicles"
+  },
+  {
+   "definition": "Gross loans/financing outstanding, including housing loans/financing sold to Cagamas.",
+   "term": "Total Loans/Financing"
+  },
+  {
+   "definition": "Loans/financing granted to a business to facilitate its daily business undertakings or transactions (for example, operating expenses, purchases of inventory and receivables financing), generally not to finance the purchase of long-term assets or investments.",
+   "term": "Working Capital"
+  },
+  {
+   "definition": "Outstanding credit extended to customers through credit and charge cards issued by a reporting institution, including cash withdrawals through such cards.",
+   "term": "Total Loans/Financing, of which Credit Card Card"
+  }
+ ],
+ "description": "Monthly statistics on loans/financing outstanding in the banking system and development financial institutions, granted to small and medium enterprises (SMEs), by purpose.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "institution_level": 0,
+    "outstanding": 2,
+    "purpose_level": 0
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/sme_loans_purpose_monthly.csv",
+   "n_cols": 6,
+   "n_rows": 4095,
+   "size_bytes": 278773,
+   "url": "https://data.bnm.gov.my/dataset/sme_loans_purpose_monthly.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/sme_loans_purpose_monthly.parquet",
+   "n_cols": 6,
+   "n_rows": 4095,
+   "size_bytes": 41534,
+   "url": "https://data.bnm.gov.my/dataset/sme_loans_purpose_monthly.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The reference month of the observation, recorded as a complete calendar date in the ISO 8601-1:2019 extended format (yyyy-mm-dd). By convention, each month is represented by its first day.",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "Type of lender: all financial institutions covered (`financial_institutions`) and their parts, commercial banks, Islamic banks, investment banks and development financial institutions. Unlike most banking tables, the total includes development financial institutions. Codes are hierarchical. Totals and subtotals are stored alongside their parts, so filter on `institution_level` to avoid double counting: `institution_level == 1` gives the parts that add up to `financial_institutions`.",
+   "name": "institution",
+   "title": "Institution",
+   "type": "String",
+   "values": {
+    "commercial_banks": "Commercial Banks",
+    "development_financial_institutions": "Development Financial Institutions",
+    "financial_institutions": "Financial Institutions",
+    "investment_banks": "Investment Banks",
+    "islamic_banks": "Islamic Banks"
+   }
+  },
+  {
+   "description": "Depth of `institution` in its hierarchy (levels 0–1 in this dataset): 0 is a total, 1 the parts of that total, 2 the parts of those, and so on. Summing across levels double counts; the description of `institution` says which rows add up.",
+   "name": "institution_level",
+   "title": "Institution Level",
+   "type": "Integer"
+  },
+  {
+   "description": "Purpose of the SME loan/financing, e.g. working capital, construction or purchase of property, fixed assets or securities. `total_of_which_credit_card` is the credit card portion of the total. Codes are hierarchical: a child's code is usually its parent's code plus a suffix (e.g. `fixed_assets` > `fixed_assets_vehicles`); children of a single total have no prefix. Codes ending in `_others` (e.g. `fixed_assets_vehicles_others`) are the remainder of their parent. Totals and subtotals are stored alongside their parts, so filter on `purpose_level` to avoid double counting: `purpose_level == 1` gives the parts that add up to `total`. Codes containing `_of_which_` (e.g. `total_of_which_credit_card`) are memo ('of which') items: a subset of their parent shown for information. They have no level (`purpose_level` is empty) and are not part of any sum.",
+   "name": "purpose",
+   "title": "Purpose",
+   "type": "String",
+   "values": {
+    "construction": "Construction",
+    "fixed_assets": "Purchase of Fixed Assets other than Land and Building",
+    "fixed_assets_others": "Others (Fixed Assets)",
+    "fixed_assets_vehicles": "Purchase of Transport Vehicles",
+    "fixed_assets_vehicles_cars": "Purchase of Passenger Cars",
+    "fixed_assets_vehicles_others": "Others (Transport Vehicles)",
+    "non_residential_property": "Purchase of Non-Residential Property",
+    "other_purposes": "Other Purposes",
+    "residential_property": "Purchase of Residential Property",
+    "securities": "Purchase of Securities",
+    "total": "Total",
+    "total_of_which_credit_card": "of which: Credit Card",
+    "working_capital": "Working Capital"
+   }
+  },
+  {
+   "description": "Depth of `purpose` in its hierarchy (levels 0–3 in this dataset): 0 is a total, 1 the parts of that total, 2 the parts of those, and so on. Summing across levels double counts; the description of `purpose` says which rows add up. Memo ('of which') items have no level: the value is empty.",
+   "name": "purpose_level",
+   "title": "Purpose Level",
+   "type": "Integer"
+  },
+  {
+   "description": "SME loans/financing outstanding at the end of the month (a stock, not a flow). In ringgit (RM), to the sen; values are not scaled to thousands or millions.",
+   "name": "outstanding",
+   "precision": 2,
+   "title": "Loans Outstanding",
+   "type": "Float"
+  }
+ ],
+ "first_obs": "Jul 2021",
+ "frequency": "MONTHLY",
+ "last_obs": "Sep 2026",
+ "last_updated": "2026-10-30T16:00:00+08:00",
+ "methodology": "This dataset covers the banking system, comprising commercial banks, Islamic banks and investment banks, as well as development financial institutions (DFIs). It provides monthly statistics on total outstanding loans and financing to small and medium enterprises (SMEs) at month-end, classified by purpose.\n\nThe statistics are compiled in accordance with the reporting requirements introduced in August 2022, which has been revised and expanded the coverage of loan/financing statistics to better reflect developments in the financial sector. The requirements set out more accurate data definitions and reporting methodologies, which enhance data quality, granularity and comparability to support data analysis and informed decision-making. The revised series has been extended back to July 2021 to provide a reasonable time series for the analysis of historical trends.",
+ "methodology_pending": false,
+ "next_update": "2026-11-30T16:00:00+08:00",
+ "notes": "1. Series begin in July 2021, the earliest month compiled under the reporting requirements introduced in August 2022. Most loan/financing series show a level shift against data before July 2021 owing to changes in data definitions and reporting methodology, although underlying growth trends remain largely consistent.\n2. Subtotals may not add up to the grand total due to rounding.\n3. Data in Ringgit Malaysia (RM) as reported by reporting institutions.\n4. Small and medium enterprises (SMEs), which encompass micro, small and medium enterprises, are defined in accordance with the Guideline for SME Definition published by SME Corporation Malaysia.\n5. In this dataset, Credit Card refers to a credit facility type instead of purpose. The data is accounted for across different purpose categories, including 'Working Capital' and 'Other Purposes', and subsequently, in the total outstanding loan/financing. Under the latest loan/financing reporting since August 2022, the data was retained to ensure availability of the data and continuity from past series, despite the structural break in the dataset. Beginning with the reporting of May 2023 data, the table format was revised to clearly reflect the category as a memorandum item separate from purpose.\n6. Latest 6-month data are refreshed monthly, and 12-month data are refreshed on an annual basis in January publication (December data) in order to take into account any historical resubmission performed by reporting institutions.",
+ "partial_note": null,
+ "status": "active",
+ "title": "Monthly SME Loans/Financing by Purpose"
+}

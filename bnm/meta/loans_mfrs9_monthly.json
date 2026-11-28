@@ -1,0 +1,158 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Monthly MFRS9: Loans/Financing",
+  "url": "https://data.bnm.gov.my/data-catalogue/loans_mfrs9_monthly",
+  "year": "2026"
+ },
+ "coverage": "Commercial banks, Islamic banks and investment banks",
+ "data_as_of": "2026-09-01T00:00:00+08:00",
+ "definitions": [
+  {
+   "definition": "The portion of lifetime expected credit losses that results from default events on a financial instrument that are possible within the 12 months after the reporting date.",
+   "term": "(Stage 1) 12 Months Expected Credit Losses"
+  },
+  {
+   "definition": "Expected credit losses on financial instruments that are not credit-impaired, resulting from all possible default events over the expected life of the financial instrument.",
+   "term": "(Stage 2) Lifetime Expected Credit Losses Not Credit Impaired"
+  },
+  {
+   "definition": "Expected credit losses on credit-impaired financial instruments, resulting from all possible default events over the expected life of the financial instrument. Includes purchased or originated credit-impaired (POCI) financial assets: assets purchased or originated with evidence of credit deterioration before acquisition or origination, and credit-impaired on initial recognition.",
+   "term": "(Stage 3) Lifetime Expected Credit Losses Credit Impaired"
+  },
+  {
+   "definition": "Loans/financing under lifetime expected credit losses (ECL), credit-impaired, as a proportion of total gross loans/financing outstanding.",
+   "term": "Ratio of Gross Impaired Loan/Financing to Gross Total Financing"
+  },
+  {
+   "definition": "Loans/financing under lifetime ECL, credit-impaired, net of lifetime ECL credit-impaired provisions, as a proportion of total gross loans/financing outstanding net of lifetime ECL credit-impaired provisions.",
+   "term": "Ratio of Net Impaired Loan/Financing to Net Total Loan/Financing"
+  },
+  {
+   "definition": "Gross loans/financing outstanding, including housing loans/financing sold to Cagamas.",
+   "term": "Total Loans/Financing"
+  },
+  {
+   "definition": "All loss allowances made for loans/financing as defined under MFRS 9.",
+   "term": "Total Provisions"
+  }
+ ],
+ "description": "Monthly statistics on loans/financing outstanding in the banking system by Malaysian Financial Reporting Standard 9 (MFRS 9) stage, with total provisions and gross and net impaired loans/financing ratios.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "gross_impaired_ratio": 1,
+    "institution_level": 0,
+    "loans": 2,
+    "net_impaired_ratio": 1,
+    "provisions": 2,
+    "stage_level": 0
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/loans_mfrs9_monthly.csv",
+   "n_cols": 9,
+   "n_rows": 1008,
+   "size_bytes": 61009,
+   "url": "https://data.bnm.gov.my/dataset/loans_mfrs9_monthly.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/loans_mfrs9_monthly.parquet",
+   "n_cols": 9,
+   "n_rows": 1008,
+   "size_bytes": 18369,
+   "url": "https://data.bnm.gov.my/dataset/loans_mfrs9_monthly.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The reference month of the observation, recorded as a complete calendar date in the ISO 8601-1:2019 extended format (yyyy-mm-dd). By convention, each month is represented by its first day.",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "Reporting institutions: the banking system total (`banking_system`) and its parts, namely commercial banks, Islamic banks and investment banks. Codes are hierarchical. Totals and subtotals are stored alongside their parts, so filter on `institution_level` to avoid double counting: `institution_level == 1` gives the parts that add up to `banking_system`.",
+   "name": "institution",
+   "title": "Institution",
+   "type": "String",
+   "values": {
+    "banking_system": "Banking System",
+    "commercial_banks": "Commercial Banks",
+    "investment_banks": "Investment Banks",
+    "islamic_banks": "Islamic Banks"
+   }
+  },
+  {
+   "description": "Depth of `institution` in its hierarchy (levels 0–1 in this dataset): 0 is a total, 1 the parts of that total, 2 the parts of those, and so on. Summing across levels double counts; the description of `institution` says which rows add up.",
+   "name": "institution_level",
+   "title": "Institution Level",
+   "type": "Integer"
+  },
+  {
+   "description": "MFRS 9 impairment stage of the gross loans/financing: Stage 1 (no significant increase in credit risk since origination), Stage 2 (significant increase in credit risk) and Stage 3 (credit-impaired). The three stages add up to `total`. Codes are hierarchical. Totals and subtotals are stored alongside their parts, so filter on `stage_level` to avoid double counting: `stage_level == 1` gives the parts that add up to `total`.",
+   "name": "stage",
+   "title": "Stage",
+   "type": "String",
+   "values": {
+    "stage_1": "Stage 1",
+    "stage_2": "Stage 2",
+    "stage_3": "Stage 3",
+    "total": "Total"
+   }
+  },
+  {
+   "description": "Depth of `stage` in its hierarchy (levels 0–1 in this dataset): 0 is a total, 1 the parts of that total, 2 the parts of those, and so on. Summing across levels double counts; the description of `stage` says which rows add up.",
+   "name": "stage_level",
+   "title": "Stage Level",
+   "type": "Integer"
+  },
+  {
+   "description": "Gross loans/financing outstanding at end of month, for the stage in that row. In ringgit (RM), to the sen; values are not scaled to thousands or millions.",
+   "name": "loans",
+   "precision": 2,
+   "title": "Gross Loans/Financing",
+   "type": "Float"
+  },
+  {
+   "description": "Total provisions (loss allowances) held against loans/financing at end of month. Published for the `total` stage row only; empty on the Stage 1–3 rows. In ringgit (RM), to the sen; values are not scaled to thousands or millions.",
+   "name": "provisions",
+   "precision": 2,
+   "title": "Total Provisions",
+   "type": "Float"
+  },
+  {
+   "description": "Impaired (Stage 3) loans/financing as a share of gross loans/financing. Published for the `total` stage row only; empty on the Stage 1–3 rows. In percent, as published (12.5 means 12.5%). It is a ratio or rate, so never sum it across rows.",
+   "name": "gross_impaired_ratio",
+   "precision": 1,
+   "title": "Gross Impaired Ratio",
+   "type": "Float"
+  },
+  {
+   "description": "Impaired loans/financing net of provisions, as a share of gross loans/financing net of provisions. Published for the `total` stage row only; empty on the Stage 1–3 rows. In percent, as published (12.5 means 12.5%). It is a ratio or rate, so never sum it across rows.",
+   "name": "net_impaired_ratio",
+   "precision": 1,
+   "title": "Net Impaired Ratio",
+   "type": "Float"
+  }
+ ],
+ "first_obs": "Jul 2021",
+ "frequency": "MONTHLY",
+ "last_obs": "Sep 2026",
+ "last_updated": "2026-10-30T16:00:00+08:00",
+ "methodology": "This dataset covers the banking system, consisting of commercial banks, Islamic banks and investment banks. It provides monthly statistics on total loans/financing outstanding by stage, together with total provisions and the gross and net impaired loans/financing ratios. The compilation and interpretation of the data are aligned with the classification of exposures under Malaysian Financial Reporting Standard 9 (MFRS 9).\n\nThe statistics are compiled in accordance with the reporting requirements introduced in August 2022, which has been revised and expanded the coverage of loan/financing statistics to better reflect developments in the financial sector. The requirements set out more accurate data definitions and reporting methodologies, which enhance data quality, granularity and comparability to support data analysis and informed decision-making. The revised series has been extended back to July 2021 to provide a reasonable time series for the analysis of historical trends.",
+ "methodology_pending": false,
+ "next_update": "2026-11-30T16:00:00+08:00",
+ "notes": "1. Series begin in July 2021, the earliest month compiled under the reporting requirements introduced in August 2022. Most loan/financing series show a level shift against data before July 2021 owing to changes in data definitions and reporting methodology, although underlying growth trends remain largely consistent.\n2. Subtotals may not add up to the grand total due to rounding.\n3. Data in Ringgit Malaysia (RM) as reported by reporting institutions.\n4. From January 2026 issue, credit impaired loans/financing (Stage 3) includes purchased or originated credit impaired financial asset (POCI). This refers to the financial asset that was purchased or originated with evidence of credit deterioration prior to acquisition or origination, and was credit impaired upon initial recognition.\n5. Latest 6-month data are refreshed monthly, and 12-month data are refreshed on an annual basis in January publication (December data) in order to take into account any historical resubmission performed by reporting institutions.",
+ "partial_note": null,
+ "status": "active",
+ "title": "Monthly MFRS9: Loans/Financing"
+}

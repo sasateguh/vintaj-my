@@ -1,0 +1,108 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Monthly Credit Card Balances",
+  "url": "https://data.bnm.gov.my/data-catalogue/credit_card_balances_monthly",
+  "year": "2026"
+ },
+ "coverage": "Reporting entities as per methodology section",
+ "data_as_of": "2026-09-01T00:00:00+08:00",
+ "definitions": [
+  {
+   "definition": "Payment card issued with a line of credit or financing, including financing based on Shariah principles, that enables the cardholder to make purchases or other transactions. Any amount utilised but not fully settled by the specified payment date may be subject to interest, profit or other charges.",
+   "term": "Credit Card"
+  },
+  {
+   "definition": "Outstanding balances of credit cardholders including billed and unbilled amounts and partially settled balances from previous due dates, as at the end of reporting month. Includes finance charges, late payment charges, fees and other charges.",
+   "term": "Current balances"
+  },
+  {
+   "definition": "Outstanding balances of credit cardholders who have defaulted on the minimum monthly repayment by the payment due date, as at the end of reporting month.",
+   "term": "Overdue balances"
+  }
+ ],
+ "description": "Monthly credit card balances and total credit lines extended to cardholders.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "balances": 2,
+    "credit_line": 2,
+    "status_level": 0
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/credit_card_balances_monthly.csv",
+   "n_cols": 5,
+   "n_rows": 1185,
+   "size_bytes": 44779,
+   "url": "https://data.bnm.gov.my/dataset/credit_card_balances_monthly.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/credit_card_balances_monthly.parquet",
+   "n_cols": 5,
+   "n_rows": 1185,
+   "size_bytes": 14868,
+   "url": "https://data.bnm.gov.my/dataset/credit_card_balances_monthly.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The reference month of the observation, recorded as a complete calendar date in the ISO 8601-1:2019 extended format (yyyy-mm-dd). By convention, each month is represented by its first day.",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "How long the balance has been outstanding: current (not overdue), or overdue for up to 3 months, 3 to 6 months, or more than 6 months. The `total` row carries only the credit line. Codes are hierarchical. Totals and subtotals are stored alongside their parts, so filter on `status_level` to avoid double counting: `status_level == 1` gives the parts that add up to `total`.",
+   "name": "status",
+   "title": "Repayment Status",
+   "type": "String",
+   "values": {
+    "current": "Current",
+    "overdue_3m_to_6m": "Overdue 3 to 6 Months",
+    "overdue_over_6m": "Overdue More than 6 Months",
+    "overdue_up_to_3m": "Overdue up to 3 Months",
+    "total": "Total"
+   }
+  },
+  {
+   "description": "Depth of `status` in its hierarchy (levels 0–1 in this dataset): 0 is a total, 1 the parts of that total, 2 the parts of those, and so on. Summing across levels double counts; the description of `status` says which rows add up.",
+   "name": "status_level",
+   "title": "Repayment Status Level",
+   "type": "Integer"
+  },
+  {
+   "description": "Outstanding balances (billed and unbilled) due from the reporting institution's cardholders as at end of the reporting month. It includes interest finance charges, late payment charges, fees and other charges for the status in that row. Empty on the `total` row, as BNM publishes no total. In ringgit (RM), to the sen; values are not scaled to thousands or millions.",
+   "name": "balances",
+   "precision": 2,
+   "title": "Outstanding Balances",
+   "type": "Float"
+  },
+  {
+   "description": "Amount of credit lines granted to the cardholders including credit lines of inactive accounts, as at the end of the reporting month. Published as a total only, so it appears on the `total` row only. In ringgit (RM), to the sen; values are not scaled to thousands or millions.",
+   "name": "credit_line",
+   "precision": 2,
+   "title": "Credit Line Extended",
+   "type": "Float"
+  }
+ ],
+ "first_obs": "Jan 2007",
+ "frequency": "MONTHLY",
+ "last_obs": "Sep 2026",
+ "last_updated": "2026-10-30T16:00:00+08:00",
+ "methodology": "BNM compiles statistics on credit card balances based on data reported by credit card issuers, comprising commercial banks, Islamic banks, development financial institutions and non-bank issuers.\n\nThe dataset covers credit card balances and total credit lines extended to cardholders at the end of reporting month. Credit card balances are classified into current balances and overdue balances, with overdue balances further classified by the length of the overdue period.",
+ "methodology_pending": false,
+ "next_update": "2026-11-30T16:00:00+08:00",
+ "notes": "1. Figures for the latest two years are subject to revision.",
+ "partial_note": null,
+ "status": "active",
+ "title": "Monthly Credit Card Balances"
+}

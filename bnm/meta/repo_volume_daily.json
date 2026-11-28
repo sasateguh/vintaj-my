@@ -1,0 +1,87 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Daily Repo Volume",
+  "url": "https://data.bnm.gov.my/data-catalogue/repo_volume_daily",
+  "year": "2026"
+ },
+ "coverage": null,
+ "data_as_of": "2026-11-26T00:00:00+08:00",
+ "definitions": [
+  {
+   "definition": "Sale of securities with an agreement to buy them back at a set price on a later date; in effect, a loan secured on the securities.",
+   "term": "Repurchase agreement (repo)"
+  },
+  {
+   "definition": "Outright sale of securities with a separate agreement to buy them back on a later date.",
+   "term": "Sell-buy-back agreement (SBBA)"
+  }
+ ],
+ "description": "Daily value of repurchase (repo) and sell-buy-back agreements, by type of security: government securities, BNM securities and others.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "value": 0
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/repo_volume_daily.csv",
+   "n_cols": 3,
+   "n_rows": 17688,
+   "size_bytes": 563399,
+   "url": "https://data.bnm.gov.my/dataset/repo_volume_daily.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/repo_volume_daily.parquet",
+   "n_cols": 3,
+   "n_rows": 17688,
+   "size_bytes": 112775,
+   "url": "https://data.bnm.gov.my/dataset/repo_volume_daily.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The reference date of the observation, recorded as a complete calendar date in the ISO 8601-1:2019 extended format (yyyy-mm-dd).",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "Type of security in the agreements. The three types add up to the total volume.",
+   "name": "instrument",
+   "title": "Instrument",
+   "type": "String",
+   "values": {
+    "bnm_securities": "BNM Securities",
+    "government_securities": "Government Securities",
+    "others": "Others"
+   }
+  },
+  {
+   "description": "Value of repo and sell-buy-back agreements in the type of security on the day. In ringgit (RM); values are not scaled to thousands or millions.",
+   "name": "value",
+   "precision": 0,
+   "title": "Value",
+   "type": "Float"
+  }
+ ],
+ "first_obs": "11 Dec 2001",
+ "frequency": "DAILY",
+ "last_obs": "26 Nov 2026",
+ "last_updated": "2026-11-27T08:00:03+08:00",
+ "methodology": "This dataset holds the value of repo and sell-buy-back agreements for each business day with deals from 11 December 2001, by type of security: government securities, BNM securities and others. The deals themselves are in Daily Repo Transactions, and monthly volumes in Monthly Repo Volume.\n\nThe volumes are published through the Bond Info Hub with a lag of one business day, in RM million, to two decimals; they are given here in ringgit.",
+ "methodology_pending": false,
+ "next_update": "2026-11-30T10:00:00+08:00",
+ "notes": "1. A day with no deals has no rows; on a day with deals, each type of security has a row, at zero where it had none.\n2. The volumes may differ from the sum of the deals in Daily Repo Transactions.",
+ "partial_note": null,
+ "status": "active",
+ "title": "Daily Repo Volume"
+}

@@ -1,0 +1,96 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Monthly Foreign Currency Market Turnover",
+  "url": "https://data.bnm.gov.my/data-catalogue/fx_market_turnover_monthly",
+  "year": "2026"
+ },
+ "coverage": null,
+ "data_as_of": "2026-09-01T00:00:00+08:00",
+ "definitions": [
+  {
+   "definition": "Transaction settled within two business days of the deal.",
+   "term": "Spot"
+  },
+  {
+   "definition": "Foreign exchange swap: a spot transaction combined with a reversing forward transaction.",
+   "term": "Swap"
+  },
+  {
+   "definition": "A currency traded and settled only onshore. Offshore trading of the ringgit is not permitted under Malaysia's foreign exchange policy.",
+   "term": "Non-internationalised currency"
+  },
+  {
+   "definition": "Offshore forward contract on the ringgit, cash-settled in another currency, usually the US dollar. Licensed onshore banks may not facilitate ringgit NDF transactions.",
+   "term": "Non-deliverable forward (NDF)"
+  }
+ ],
+ "description": "Monthly turnover of foreign currency market transactions in Malaysia, by instrument, in US dollars.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "value": 2
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/fx_market_turnover_monthly.csv",
+   "n_cols": 3,
+   "n_rows": 708,
+   "size_bytes": 22785,
+   "url": "https://data.bnm.gov.my/dataset/fx_market_turnover_monthly.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/fx_market_turnover_monthly.parquet",
+   "n_cols": 3,
+   "n_rows": 708,
+   "size_bytes": 10243,
+   "url": "https://data.bnm.gov.my/dataset/fx_market_turnover_monthly.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The reference month of the observation, recorded as a complete calendar date in the ISO 8601-1:2019 extended format (yyyy-mm-dd). By convention, each month is represented by its first day.",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "Type of foreign exchange transaction.",
+   "name": "instrument",
+   "title": "Instrument",
+   "type": "String",
+   "values": {
+    "forward": "Forward",
+    "options": "Options",
+    "spot": "Spot",
+    "swap": "Swap"
+   }
+  },
+  {
+   "description": "Value of transactions in the month. In US dollars (USD); values are not scaled to thousands or millions.",
+   "name": "value",
+   "precision": 2,
+   "title": "Value",
+   "type": "Float"
+  }
+ ],
+ "first_obs": "Jan 2012",
+ "frequency": "MONTHLY",
+ "last_obs": "Sep 2026",
+ "last_updated": "2026-10-30T16:00:00+08:00",
+ "methodology": "Turnover in the Malaysian foreign exchange market is compiled from internal systems: the value of foreign exchange transactions in the month, by instrument, in US dollar equivalent.\n\nThe ringgit is non-internationalised: it is traded and settled only in Malaysia, under the regulation of BNM, and offshore trading is not permitted. Offshore instruments such as non-deliverable forwards (NDFs) are indicative and settled in foreign currencies, so BNM has full oversight over trading of the ringgit.",
+ "methodology_pending": false,
+ "next_update": "2026-11-30T16:00:00+08:00",
+ "notes": "1. Figures for the latest two years are subject to revision.",
+ "partial_note": null,
+ "status": "active",
+ "title": "Monthly Foreign Currency Market Turnover"
+}

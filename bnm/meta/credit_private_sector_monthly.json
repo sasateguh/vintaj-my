@@ -1,0 +1,113 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Monthly Credit to the Private Non-Financial Sector",
+  "url": "https://data.bnm.gov.my/data-catalogue/credit_private_sector_monthly",
+  "year": "2026"
+ },
+ "coverage": "Loans/financing extended by commercial banks, Islamic banks, investment banks and development financial institutions, as well as corporate bonds issued by all reporting private non-financial corporations.",
+ "data_as_of": "2026-09-01T00:00:00+08:00",
+ "definitions": [
+  {
+   "definition": "All conventional and Islamic bonds issued by private non-financial corporations. This includes both bonds with maturity of more than a year and shorter-term commercial papers. This excludes the issuances by Cagamas, the Government, financial institutions, and non-bank financial institutions.",
+   "term": "Corporate Bonds"
+  },
+  {
+   "definition": "Outstanding loans/financing (including loans sold to Cagamas with recourse, from December 1996 onwards) extended by banking institutions and development financial institutions to the private non-financial sector.",
+   "term": "Loans/financing"
+  },
+  {
+   "definition": "Loans/financing to households cover all resident and non-resident individuals, excluding loans/financing to individual businesses.",
+   "term": "Loans/financing to Household"
+  },
+  {
+   "definition": "Loans/financing to businesses cover all resident and non-resident non-financial corporations, including both privately owned and publicly owned corporations. Also includes loans to individual businesses.",
+   "term": "Loans/financing to Business"
+  },
+  {
+   "definition": "Loans/financing to households and businesses plus corporate bonds.",
+   "term": "Total Credit to the Private Non-Financial Sector"
+  },
+  {
+   "definition": "Outstanding loans/financing to businesses plus outstanding corporate bonds issued by the private non-financial sector.",
+   "term": "Of which: Credit to Businesses"
+  }
+ ],
+ "description": "Monthly statistics on credit to the private non-financial sector, consisting of outstanding loans/financing to household and business, as well as outstanding corporate bonds issued by the private non-financial sector.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "component_level": 0,
+    "outstanding": 2
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/credit_private_sector_monthly.csv",
+   "n_cols": 4,
+   "n_rows": 378,
+   "size_bytes": 16824,
+   "url": "https://data.bnm.gov.my/dataset/credit_private_sector_monthly.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/credit_private_sector_monthly.parquet",
+   "n_cols": 4,
+   "n_rows": 378,
+   "size_bytes": 7071,
+   "url": "https://data.bnm.gov.my/dataset/credit_private_sector_monthly.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The reference month of the observation, recorded as a complete calendar date in the ISO 8601-1:2019 extended format (yyyy-mm-dd). By convention, each month is represented by its first day.",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "Component of credit to the private non-financial sector: loans (split into households and businesses) and corporate bonds. `total_of_which_business_credit` is credit to businesses (business loans plus corporate bonds), a memo item that cuts across the hierarchy. Codes are hierarchical: a child's code is usually its parent's code plus a suffix (e.g. `loans` > `loans_household`); children of a single total have no prefix. Totals and subtotals are stored alongside their parts, so filter on `component_level` to avoid double counting: `component_level == 1` gives the parts that add up to `total`. Codes containing `_of_which_` (e.g. `total_of_which_business_credit`) are memo ('of which') items: a subset of their parent shown for information. They have no level (`component_level` is empty) and are not part of any sum.",
+   "name": "component",
+   "title": "Component",
+   "type": "String",
+   "values": {
+    "corporate_bonds": "Corporate Bonds",
+    "loans": "Outstanding Loans to the Private Non-Financial Sector",
+    "loans_business": "Business Loans",
+    "loans_household": "Household Loans",
+    "total": "Total Credit to the Private Non-Financial Sector",
+    "total_of_which_business_credit": "Of which: Credit to Businesses"
+   }
+  },
+  {
+   "description": "Depth of `component` in its hierarchy (levels 0–2 in this dataset): 0 is a total, 1 the parts of that total, 2 the parts of those, and so on. Summing across levels double counts; the description of `component` says which rows add up. Memo ('of which') items have no level: the value is empty.",
+   "name": "component_level",
+   "title": "Component Level",
+   "type": "Integer"
+  },
+  {
+   "description": "Amount outstanding at the end of the month. In ringgit (RM), to the sen; values are not scaled to thousands or millions.",
+   "name": "outstanding",
+   "precision": 2,
+   "title": "Amount Outstanding",
+   "type": "Float"
+  }
+ ],
+ "first_obs": "Jul 2021",
+ "frequency": "MONTHLY",
+ "last_obs": "Sep 2026",
+ "last_updated": "2026-10-30T16:00:00+08:00",
+ "methodology": "This dataset covers outstanding loans/financing extended to household and business in the banking system, comprising commercial banks, Islamic banks and investment banks, as well as development financial institutions (DFIs).\n\nThis dataset also covers outstanding corporate bonds issued by the private non-financial sector, including conventional and Islamic short-term papers in addition to longer-term bonds and sukuk. Issuances by Cagamas, the Government, financial institutions, and non-bank financial institutions are excluded.\n\nThe loan and financing statistics are compiled under the reporting requirements introduced in August 2022, which revised and expanded the coverage of the statistics to better reflect developments in the financial sector. The revised requirements introduce more precise data definitions and reporting methodologies, improving the quality, granularity and comparability of the data. The revised series extends back to July 2021.",
+ "methodology_pending": false,
+ "next_update": "2026-11-30T16:00:00+08:00",
+ "notes": "1. Series begin in July 2021, the earliest month compiled under the reporting requirements introduced in August 2022. Most loan/financing series show a level shift against data before July 2021 owing to changes in data definitions and reporting methodology, although underlying growth trends remain largely consistent. Starting with the publication of December 2022, credit to the private non-financial sector was introduced to enhance the quality of data on financing channelled towards the generation of domestic economic activity. This replaces the previous data on net financing to the private sector.\n2. Subtotals may not add up to the grand total due to rounding.\n3. Data in Ringgit Malaysia (RM) as reported by reporting institutions.\n4. Private Non-Financial Sector refers to all resident and non-resident households and non-financial corporations (both private-owned and public-owned). This excludes financial institutions, non-bank financial institutions, government, and other entities.\n5. (a) Loans/financing: Latest 6-month data are refreshed monthly, and 12-month data are refreshed on an annual basis in January publication (December data) in order to take into account any historical resubmission performed by reporting institutions. (b) Corporate bonds: Figures for the latest two years are subject to revision.",
+ "partial_note": null,
+ "status": "active",
+ "title": "Monthly Credit to the Private Non-Financial Sector"
+}

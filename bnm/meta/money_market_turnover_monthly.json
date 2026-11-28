@@ -1,0 +1,125 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Monthly Money Market Turnover",
+  "url": "https://data.bnm.gov.my/data-catalogue/money_market_turnover_monthly",
+  "year": "2026"
+ },
+ "coverage": null,
+ "data_as_of": "2026-09-01T00:00:00+08:00",
+ "definitions": [
+  {
+   "definition": "Negotiable instrument of deposit whose rate is reset periodically against a reference rate.",
+   "term": "Floating rate negotiable instrument of deposit (FRNID)"
+  },
+  {
+   "definition": "Deposit under a profit-sharing contract: the depositor provides the capital and the institution manages it. Profits are shared at an agreed ratio and losses are borne by the depositor.",
+   "term": "Mudharabah deposit"
+  },
+  {
+   "definition": "Deposit structured as a sale of commodities to the institution at cost plus an agreed profit, paid on a deferred basis at maturity.",
+   "term": "Commodity Murabahah deposit"
+  },
+  {
+   "definition": "Deposit under an agency contract: the institution invests the funds as the depositor's agent for a fee.",
+   "term": "Wakalah deposit"
+  },
+  {
+   "definition": "Deposit under a safekeeping contract, repayable in full on demand. Any return is at the institution's discretion.",
+   "term": "Wadiah deposit"
+  }
+ ],
+ "description": "Monthly turnover in the conventional and Islamic money markets, by instrument and counterparty.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "value": 2
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/money_market_turnover_monthly.csv",
+   "n_cols": 5,
+   "n_rows": 3186,
+   "size_bytes": 183499,
+   "url": "https://data.bnm.gov.my/dataset/money_market_turnover_monthly.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/money_market_turnover_monthly.parquet",
+   "n_cols": 5,
+   "n_rows": 3186,
+   "size_bytes": 26389,
+   "url": "https://data.bnm.gov.my/dataset/money_market_turnover_monthly.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The reference month of the observation, recorded as a complete calendar date in the ISO 8601-1:2019 extended format (yyyy-mm-dd). By convention, each month is represented by its first day.",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "Conventional or Islamic money market.",
+   "name": "market",
+   "title": "Market",
+   "type": "String",
+   "values": {
+    "conventional": "Conventional",
+    "islamic": "Islamic"
+   }
+  },
+  {
+   "description": "Money market instrument. Each instrument belongs to one market: `deposits`, `bankers_acceptances` and `nids` are conventional; the rest are Islamic.",
+   "name": "instrument",
+   "title": "Instrument",
+   "type": "String",
+   "values": {
+    "bankers_acceptances": "Bankers' Acceptances",
+    "commodity_murabahah_deposits": "Commodity Murabahah Deposits",
+    "deposits": "Deposits",
+    "islamic_bankers_acceptances": "Islamic Bankers' Acceptances",
+    "islamic_nids": "Islamic Negotiable Instruments of Deposit",
+    "mudharabah_deposits": "Mudharabah Deposits",
+    "nids": "Negotiable Instruments of Deposit",
+    "other_deposits": "Other Deposits",
+    "wakalah_deposits": "Wakalah Deposits"
+   }
+  },
+  {
+   "description": "Whether the transaction was with another bank (interbank) or with a corporate counterparty.",
+   "name": "counterparty",
+   "title": "Counterparty",
+   "type": "String",
+   "values": {
+    "corporate": "Corporate",
+    "interbank": "Interbank"
+   }
+  },
+  {
+   "description": "Value of transactions in the month. In ringgit (RM), to the sen; values are not scaled to thousands or millions.",
+   "name": "value",
+   "precision": 2,
+   "title": "Value",
+   "type": "Float"
+  }
+ ],
+ "first_obs": "Jan 2012",
+ "frequency": "MONTHLY",
+ "last_obs": "Sep 2026",
+ "last_updated": "2026-10-30T16:00:00+08:00",
+ "methodology": "This dataset holds turnover in the conventional and Islamic money markets.\n\nMoney market turnover is compiled from internal systems on a trade-date basis, recording each transaction in the month in which it is dealt rather than the month in which it settles. Turnover is the value of transactions in the month, by instrument and by counterparty, interbank or corporate.",
+ "methodology_pending": false,
+ "next_update": "2026-11-30T16:00:00+08:00",
+ "notes": "1. Interbank turnover covers ringgit transactions only and excludes transactions with BNM.\n2. Negotiable instruments of deposit include floating rate negotiable instruments of deposit (FRNIDs), and Islamic negotiable instruments of deposit include Islamic FRNIDs.\n3. Other deposits in the Islamic money market include Wadiah deposits.\n4. Figures for the latest two years are subject to revision.",
+ "partial_note": null,
+ "status": "active",
+ "title": "Monthly Money Market Turnover"
+}

@@ -1,0 +1,116 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Monthly Debt Securities Outstanding by Issuer",
+  "url": "https://data.bnm.gov.my/data-catalogue/bond_outstanding_issuer_monthly",
+  "year": "2026"
+ },
+ "coverage": null,
+ "data_as_of": "2026-11-01T00:00:00+08:00",
+ "definitions": null,
+ "description": "Monthly amount of debt securities outstanding at the end of each month, by currency, conventional and Islamic, and type of issuer.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "amount": 0,
+    "issuer_level": 0,
+    "principle_level": 0
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/bond_outstanding_issuer_monthly.csv",
+   "n_cols": 7,
+   "n_rows": 8624,
+   "size_bytes": 379967,
+   "url": "https://data.bnm.gov.my/dataset/bond_outstanding_issuer_monthly.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/bond_outstanding_issuer_monthly.parquet",
+   "n_cols": 7,
+   "n_rows": 8624,
+   "size_bytes": 41152,
+   "url": "https://data.bnm.gov.my/dataset/bond_outstanding_issuer_monthly.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The reference month of the observation, recorded as a complete calendar date in the ISO 8601-1:2019 extended format (yyyy-mm-dd). By convention, each month is represented by its first day.",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "Currency in which the securities are denominated.",
+   "name": "currency",
+   "title": "Currency",
+   "type": "String",
+   "values": {
+    "cny": "Chinese Yuan",
+    "myr": "Ringgit",
+    "sgd": "Singapore Dollar",
+    "usd": "US Dollar"
+   }
+  },
+  {
+   "description": "Conventional or Islamic securities; `total` is the two together. Totals are stored alongside their parts, so filter on `principle_level` to avoid double counting: `principle_level == 1` gives the parts that add up to `total`.",
+   "name": "principle",
+   "title": "Principle",
+   "type": "String",
+   "values": {
+    "conventional": "Conventional",
+    "islamic": "Islamic",
+    "total": "Total"
+   }
+  },
+  {
+   "description": "Depth of `principle` in its hierarchy (levels 0–1 in this dataset): 0 is the total, 1 its parts. Summing across levels double counts.",
+   "name": "principle_level",
+   "title": "Principle Level",
+   "type": "Integer"
+  },
+  {
+   "description": "Type of issuer of the securities: the government, BNM or others (all other issuers); `total` covers all issuers. Totals are stored alongside their parts, so filter on `issuer_level` to avoid double counting: `issuer_level == 1` gives the parts that add up to `total`.",
+   "name": "issuer",
+   "title": "Issuer Type",
+   "type": "String",
+   "values": {
+    "bnm": "BNM",
+    "government": "Government",
+    "others": "Others",
+    "total": "Total"
+   }
+  },
+  {
+   "description": "Depth of `issuer` in its hierarchy (levels 0–1 in this dataset): 0 is the total, 1 its parts. Summing across levels double counts.",
+   "name": "issuer_level",
+   "title": "Issuer Type Level",
+   "type": "Integer"
+  },
+  {
+   "description": "Amount of securities outstanding in the currency, principle and issuer type, at the end of the month. In the units of the currency (e.g. ringgit (RM) for ringgit securities, US dollars (USD) for US dollar securities); values are not scaled to thousands or millions.",
+   "name": "amount",
+   "precision": 0,
+   "title": "Amount",
+   "type": "Float"
+  }
+ ],
+ "first_obs": "Dec 1987",
+ "frequency": "MONTHLY",
+ "last_obs": "Nov 2026",
+ "last_updated": "2026-11-27T21:00:28+08:00",
+ "methodology": "This dataset holds the amount of debt securities outstanding at the end of each month, by currency, conventional and Islamic, and type of issuer (the government, BNM and others), with their totals, as published. Ringgit securities are covered from December 1987, US dollar securities from August 2009, Singapore dollar securities from March 2011 to August 2020, and Chinese yuan securities from October 2011 to September 2017.\n\nThe outstanding amounts are published on the Bond Info Hub, in millions, to two decimals; they are given here in the units of their currency.",
+ "methodology_pending": false,
+ "next_update": "2026-11-30T22:00:00+08:00",
+ "notes": "1. Only December figures are given for 1987 to 1992; figures are monthly from January 1993.\n2. Conventional and Islamic securities have rows only for the months they are given in a currency: ringgit Islamic securities from September 1997, US dollar Islamic securities from March 2011, Singapore dollar securities Islamic only, and Chinese yuan Islamic securities to October 2014 and conventional securities from September 2014. An issuer type with nothing outstanding is given as 0.\n3. There is no total across currencies.\n4. The current month's figures are month to date and are revised each business day until the month ends.",
+ "partial_note": null,
+ "status": "active",
+ "title": "Monthly Debt Securities Outstanding by Issuer"
+}

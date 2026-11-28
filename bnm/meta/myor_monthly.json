@@ -1,0 +1,110 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Monthly Overnight Rate (MYOR and MYOR-i)",
+  "url": "https://data.bnm.gov.my/data-catalogue/myor_monthly",
+  "year": "2026"
+ },
+ "coverage": null,
+ "data_as_of": "2026-10-01T00:00:00+08:00",
+ "definitions": [
+  {
+   "definition": "BNM's reference rate for overnight ringgit interbank funds, published with the aggregate volume of the transactions behind it. MYOR-i is its Islamic counterpart.",
+   "term": "Malaysia Overnight Rate (MYOR)"
+  },
+  {
+   "definition": "Index of the rate compounded day by day, set at 1 on the rate's launch date. The change in the index between two dates gives the compounded return over that period.",
+   "term": "Compounded index"
+  }
+ ],
+ "description": "Monthly Malaysia Overnight Rate (MYOR) and its Islamic counterpart (MYOR-i), as the month's average and at the end of the month, with the month's aggregate volume and the compounded index at the end of the month.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "aggregate_volume": 2,
+    "index_end_of_period": 10,
+    "reference_rate_average": 5,
+    "reference_rate_end_of_period": 2
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/myor_monthly.csv",
+   "n_cols": 6,
+   "n_rows": 118,
+   "size_bytes": 6417,
+   "url": "https://data.bnm.gov.my/dataset/myor_monthly.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/myor_monthly.parquet",
+   "n_cols": 6,
+   "n_rows": 118,
+   "size_bytes": 7689,
+   "url": "https://data.bnm.gov.my/dataset/myor_monthly.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The reference month of the observation, recorded as a complete calendar date in the ISO 8601-1:2019 extended format (yyyy-mm-dd). By convention, each month is represented by its first day.",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "Malaysia Overnight Rate (`myor`) or its Islamic counterpart (`myor_i`).",
+   "name": "rate",
+   "title": "Rate",
+   "type": "String",
+   "values": {
+    "myor": "MYOR",
+    "myor_i": "MYOR-i"
+   }
+  },
+  {
+   "description": "The mean of the month's daily reference rates. In percent per annum, as published. It is a ratio or rate, so never sum it across rows.",
+   "name": "reference_rate_average",
+   "precision": 5,
+   "title": "Reference Rate, Average",
+   "type": "Float"
+  },
+  {
+   "description": "The last published reference rate of the month. In percent per annum, as published. It is a ratio or rate, so never sum it across rows.",
+   "name": "reference_rate_end_of_period",
+   "precision": 2,
+   "title": "Reference Rate, End of Period",
+   "type": "Float"
+  },
+  {
+   "description": "Sum of the month's daily aggregate volumes. In ringgit (RM), to the sen; values are not scaled to thousands or millions.",
+   "name": "aggregate_volume",
+   "precision": 2,
+   "title": "Aggregate Volume",
+   "type": "Float"
+  },
+  {
+   "description": "The last published compounded index of the month, set at 1 on the rate's launch date. It is an index, so never sum it across rows.",
+   "name": "index_end_of_period",
+   "precision": 10,
+   "title": "Index, End of Period",
+   "type": "Float"
+  }
+ ],
+ "first_obs": "Sep 2021",
+ "frequency": "MONTHLY",
+ "last_obs": "Oct 2026",
+ "last_updated": "2026-11-03T10:02:08+08:00",
+ "methodology": "MYOR is the volume-weighted average rate of unsecured overnight ringgit interbank transactions. MYOR-i is the volume-weighted average rate of return on Shariah-compliant unsecured overnight ringgit interbank placements.\n\nThese monthly figures are derived from the daily MYOR and MYOR-i. For each month and rate, the average is the mean of the month's daily reference rates, the end-of-period rate and index are the month's last published values, and the aggregate volume is the sum of the month's daily volumes.\n\nMYOR begins on 23 September 2021 and MYOR-i on 24 March 2022. Each business day's rates are published on the next business day.\n\nThis monthly dataset is provided for analytical purposes.",
+ "methodology_pending": false,
+ "next_update": "2026-12-01T12:00:00+08:00",
+ "notes": "1. The first month of each rate covers only the days from its launch: September 2021 for MYOR and March 2022 for MYOR-i.\n2. Only complete months are included.",
+ "partial_note": null,
+ "status": "active",
+ "title": "Monthly Overnight Rate (MYOR and MYOR-i)"
+}

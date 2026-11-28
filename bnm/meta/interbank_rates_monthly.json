@@ -1,0 +1,114 @@
+{
+ "catalogue_type": "TABLE",
+ "cite": {
+  "author": "Bank Negara Malaysia",
+  "instructions": "Please cite this dataset as follows.",
+  "title": "Monthly Interbank Money Market Rates",
+  "url": "https://data.bnm.gov.my/data-catalogue/interbank_rates_monthly",
+  "year": "2026"
+ },
+ "coverage": null,
+ "data_as_of": "2026-09-01T00:00:00+08:00",
+ "definitions": [
+  {
+   "definition": "Market in which banking institutions lend and borrow short-term funds among themselves, from overnight to 12 months.",
+   "term": "Interbank money market"
+  },
+  {
+   "definition": "Interbank funds lent for one business day.",
+   "term": "Overnight money"
+  },
+  {
+   "definition": "BNM's policy rate, set by its Monetary Policy Committee, with effect from 26 April 2004. BNM's money market operations keep the overnight interbank rate close to it.",
+   "term": "Overnight Policy Rate (OPR)"
+  },
+  {
+   "definition": "Average for the trading days of the month.",
+   "term": "Monthly rates"
+  }
+ ],
+ "description": "Monthly low, high and average interbank money market rates, by tenure.",
+ "display_options": {
+  "freeze_columns": [
+   "date"
+  ],
+  "precision": {
+   "default": 4,
+   "specific": {
+    "average": 2,
+    "high": 2,
+    "low": 2
+   }
+  }
+ },
+ "download": {
+  "csv": {
+   "link": "https://data.bnm.gov.my/dataset/interbank_rates_monthly.csv",
+   "n_cols": 5,
+   "n_rows": 1461,
+   "size_bytes": 43520,
+   "url": "https://data.bnm.gov.my/dataset/interbank_rates_monthly.csv"
+  },
+  "parquet": {
+   "link": "https://data.bnm.gov.my/dataset/interbank_rates_monthly.parquet",
+   "n_cols": 5,
+   "n_rows": 1461,
+   "size_bytes": 14518,
+   "url": "https://data.bnm.gov.my/dataset/interbank_rates_monthly.parquet"
+  }
+ },
+ "fields": [
+  {
+   "description": "The reference month of the observation, recorded as a complete calendar date in the ISO 8601-1:2019 extended format (yyyy-mm-dd). By convention, each month is represented by its first day.",
+   "name": "date",
+   "title": "Date",
+   "type": "Date"
+  },
+  {
+   "description": "Tenure of the interbank placement.",
+   "name": "tenure",
+   "title": "Tenure",
+   "type": "String",
+   "values": {
+    "12m": "12 Months",
+    "1m": "1 Month",
+    "1w": "1 Week",
+    "3m": "3 Months",
+    "6m": "6 Months",
+    "overnight": "Overnight"
+   }
+  },
+  {
+   "description": "Lowest rate for the tenure in the month, as published. In percent per annum, as published. It is a ratio or rate, so never sum it across rows.",
+   "name": "low",
+   "precision": 2,
+   "title": "Low",
+   "type": "Float"
+  },
+  {
+   "description": "Highest rate for the tenure in the month, as published. In percent per annum, as published. It is a ratio or rate, so never sum it across rows.",
+   "name": "high",
+   "precision": 2,
+   "title": "High",
+   "type": "Float"
+  },
+  {
+   "description": "Average rate for the tenure in the month, as published. In percent per annum, as published. It is a ratio or rate, so never sum it across rows.",
+   "name": "average",
+   "precision": 2,
+   "title": "Average",
+   "type": "Float"
+  }
+ ],
+ "first_obs": "Jan 1997",
+ "frequency": "MONTHLY",
+ "last_obs": "Sep 2026",
+ "last_updated": "2026-10-30T16:00:00+08:00",
+ "methodology": "This dataset holds, for tenures from overnight to 12 months, the lowest, highest and average rate for each month from January 1997. Daily rates are published in the interbank money market statistics.\n\nInterbank money market rates are compiled from interbank deposit transactions in internal systems. The daily rate for each tenure is the average of the rates dealt that day, weighted by the volume of transactions at each rate, and the monthly average is the mean of the daily rates over the trading days of the month.",
+ "methodology_pending": false,
+ "next_update": "2026-11-30T16:00:00+08:00",
+ "notes": "1. Rates in 1997 and 1998 reflect the Asian financial crisis. The overnight rate reached a high of 50% and the 1-week rate 35% in July 1997.\n2. A rate is published only for months with trading at that tenure. The 6-month and 12-month rates are available from March and April 2020 respectively, in months with trading, and the 3-month rate is absent in some months, mostly in 2006–2008, 2015–2016 and 2020.\n3. In some months only the range or only the average is published for a tenure.\n4. Figures for the latest two years are subject to revision.",
+ "partial_note": null,
+ "status": "active",
+ "title": "Monthly Interbank Money Market Rates"
+}
