@@ -87,6 +87,12 @@ published number as it stood on a past date, to find which values were revised, 
 | institutions-and-access-branches-and-atms | 1 |
 | monetary-system-sources-uses-of-funds | 1 |
 
+## Data descriptor
+
+A short paper describing the source, the method and the validation of this release is included as
+`kertas/vintaj-my-deskriptor-en.pdf` (Bahasa Melayu: `kertas/vintaj-my-deskriptor-ms.pdf`). Its numbers come from
+`kertas/ukuran.json`, generated from the files of this release.
+
 ## Files
 
 | Path | Content |
@@ -171,6 +177,9 @@ dibuang dan disemak), `bnm/katalog.parquet`, `bnm/meta` (definisi dataset) dan l
 **Cara dikumpul.** Setiap fail dataset diminta setiap 3 jam dengan permintaan HTTP bersyarat; fail baharu disimpan sekali
 mengikut SHA-256; definisi dataset direkod sehari sekali. Masa ialah masa tangkapan. Sebelum setiap keluaran, setiap versi
 dibina semula dari sejarah dan dibanding baris demi baris dengan fail asal.
+
+**Deskriptor data.** Kertas ringkas tentang sumber, kaedah dan pengesahan keluaran ini: `kertas/vintaj-my-deskriptor-ms.pdf`
+(Inggeris: `kertas/vintaj-my-deskriptor-en.pdf`).
 
 **Had.** Tiada vintaj sebelum 2026-11-28 21:47 UTC. Revisi dikesan dari data, bukan dari nota keluaran; rujuk portal untuk
 angka rasmi.
